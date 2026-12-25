@@ -12,7 +12,11 @@ The scene is built for right-to-left and mirrored for English (`DIR` in the scri
 
 Type: one scale of seven steps (`--fs-*` in the "type" block of `src/home.html`). Arabic is set in Alexandria, English in Inter.
 
-Sections: the glass system (five systems, four layers), a dive through its screen into the first project, seven projects, more projects, four services, "build your system", from idea to launch, the shop front, free tools, questions, contact sentence, footer.
+Sections: the glass system (five systems, four layers), a dive through its screen into the first project, seven projects, more projects (a torch over the drawings), four services, "build your system", from idea to launch, the shop front, free tools, the project file (questions), contact sentence, footer.
+
+**More projects, the torch** (`torch` in `src/home.html`). A dark room where each design shows as a drawing and the light turns it into the real one. It sweeps by itself first, then the visitor moves it. To add a project: put a 1600×860 shot in `assets/img/work/` and a 390×780 one in `assets/img/phone/` (originals in `src/pictures/`), add an entry to `SETS` with the boxes of its drawing, and add its `<article class="set">` and button in `#rest`. The last set is KODEA's own five posts; replace or add client posts there when they are available. The drawings are illustrative and the page says so.
+
+**The project file** (`folder` in `src/home.html`, logic in "the project file" of the first script). The questions are ordinary `<details>` in `#qa`; the 3D page is drawn from their text, and `<mark>` is the sentence the pen highlights. Keep `<summary>…</summary><p>…</p>` as it is, search engines' FAQ data is read from it. `FIRST` holds which questions come first for each situation. Ticked questions and the visitor's own go into one WhatsApp message.
 
 **Projects.** Each has its own camera and props: `SHOTS` (angles) and `SCENERY` (objects). Pictures are WebP copies in `assets/img`; the originals are in `src/pictures`. Reporto and Edu Master screens are illustrations drawn in the page and labelled so.
 The dive works because the last frame of the glass system and the first frame of the projects show the same crop of the same picture (`fill()` and `ASIDE`). Change the first project's screen and both ends follow.

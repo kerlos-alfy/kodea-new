@@ -123,24 +123,23 @@ h1 span, [data-title] span { display: block; width: max-content; }
 .jump button:hover, .jump button[aria-current="true"] { color: var(--ivory); }
 .jump button[aria-current="true"]::after { transform: none; }
 
-.rest { position: relative; z-index: 2; padding: clamp(90px, 14vh, 170px) var(--pad) clamp(90px, 14vh, 160px); background: var(--bg); }
-.rest { overflow: hidden; }
-.rest-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.turn { display: flex; gap: 8px; }
-.turn button { width: 50px; height: 50px; padding: 0; border: 1px solid rgba(247, 245, 240, .3); border-radius: 12px; background: none; color: var(--ivory); cursor: pointer; transition: background-color .2s ease, color .2s ease; }
-.turn button:hover { background: var(--ivory); color: var(--ink); }
-.turn svg { display: block; width: 22px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-/* lit screens standing on the floor; the one in the middle faces you */
-.rail { display: flex; gap: clamp(8px, 1vw, 18px); margin-inline: calc(var(--pad) * -1); padding: clamp(24px, 4vh, 44px) max(var(--pad), calc(50vw - min(38vw, 340px))) 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x mandatory; cursor: grab; }
-.rail::-webkit-scrollbar { display: none; }
-.rail.is-held { cursor: grabbing; scroll-snap-type: none; user-select: none; }
-.shot { flex: none; width: min(76vw, 680px); scroll-snap-align: center; text-decoration: none; transform: perspective(1500px) translateZ(calc(var(--far, 0) * -190px)) rotateY(calc(var(--turn, 0) * 30deg)); opacity: calc(1 - var(--far, 0) * .5); transform-origin: 50% 60%; }
-.shot .cap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; padding-inline: 6px; opacity: calc(1 - var(--far, 0) * 1.6); }
-.shot .cap span { color: var(--soft); }
-.shot .pane { display: block; margin: 14px 0 86px; padding: 9px; border-radius: 20px; background: linear-gradient(160deg, #3a3532, #171413 40%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 0 0 1px #000, 0 0 90px -20px rgba(255, 75, 43, .3); -webkit-box-reflect: below 12px linear-gradient(transparent 78%, rgba(0, 0, 0, .2)); }
-.shot img { display: block; width: 100%; height: auto; border-radius: 12px; }
-@media (hover: hover) { .shot:hover .cap b { color: #ff8a70; } }
-.rest-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
+/* ---------- more projects: a torch over the drawings ---------- */
+.rest { position: relative; background: var(--bg); } .rest.is-waiting { background: none; } .rest.is-waiting .set { visibility: hidden; }
+.rest .stage { position: relative; min-height: 620px; touch-action: pan-y; }
+@media (hover: hover) { #stage6 { cursor: none; } #stage6 a, #stage6 button { cursor: pointer; } .flat #stage6 { cursor: auto; } }
+#stage6::after { content: ""; position: absolute; z-index: 2; inset: 0; background: linear-gradient(to left, rgba(12, 11, 11, .8) 6%, rgba(12, 11, 11, 0) 40%), linear-gradient(transparent 76%, #0c0b0b 98%); pointer-events: none; }
+[dir="ltr"] #stage6::after { background: linear-gradient(to right, rgba(12, 11, 11, .8) 6%, rgba(12, 11, 11, 0) 40%), linear-gradient(transparent 76%, #0c0b0b 98%); }
+.rest-words { position: absolute; z-index: 4; inset-inline-start: var(--pad); top: 46%; width: min(27vw, 430px); transform: translateY(-50%); pointer-events: none; }
+.sets { display: grid; margin-top: clamp(20px, 4vh, 44px); }
+.set { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(22px); transition: opacity .16s ease, transform .8s var(--ease), visibility 0s .16s; }
+.set.is-past { transform: translateY(-22px); }
+.set.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .45s ease .2s, transform .8s var(--ease) .14s, visibility 0s; }
+.set h3 { margin: 0; font: var(--w-head) var(--fs-sub)/var(--lh-sub) var(--face); }
+.set p { margin-top: .3rem; color: var(--soft); max-width: 24em; }
+.set .go { display: inline-block; margin-top: 1.1rem; padding: .35em 0 .1em; font-size: var(--fs-ui); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--orange); pointer-events: auto; transition: color .2s ease; }
+.set .go:hover { color: var(--orange); }
+.torch-note { margin-top: clamp(22px, 4.4vh, 46px); color: #a09b94; font-size: var(--fs-note); min-height: 3.6em; max-width: 24em; }
+.rest-foot { position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; padding: clamp(26px, 5vh, 54px) var(--pad) clamp(90px, 14vh, 150px); }
 .also { color: var(--soft); max-width: 46em; }
 .also b { color: var(--ivory); font-weight: 600; }
 
@@ -151,8 +150,8 @@ h1 span, [data-title] span { display: block; width: max-content; }
 .work .d { margin-top: .4rem;  }
   .work .go, .work .note { margin-top: .8rem; }
   #stage2::after { height: 56%; background: linear-gradient(transparent, rgba(12, 11, 11, .94) 48%); }
-  .turn { display: none; }
-  .shot .pane { margin-bottom: 60px; padding: 6px; border-radius: 15px; } .shot img { border-radius: 10px; }
+  .rest-words { inset-inline: var(--pad); width: auto; top: auto; bottom: 84px; transform: none; } .sets { margin-top: 10px; } .set p { margin-top: 0; } .set .go { margin-top: .5rem; } .torch-note { margin-top: .9rem; min-height: 3.7em; max-width: none; }
+  #stage6::after, [dir="ltr"] #stage6::after { inset: 0; height: auto; background: linear-gradient(transparent 50%, rgba(12, 11, 11, .94) 66%); }
 }
 
 /* ---------- the services ---------- */
@@ -338,7 +337,7 @@ select.blank { padding-inline-end: .95em; background: url("data:image/svg+xml,%3
 .flat .front { display: none; }
 
 /* ---------- free tools and questions, on paper ---------- */
-.paper { position: relative; z-index: 2; background: #efece6; color: var(--ink); padding: clamp(110px, 17vh, 190px) var(--pad) calc(7vw + clamp(80px, 12vh, 140px)); clip-path: polygon(0 0, 100% 7vw, 100% 100%, 0 100%); margin-top: -1px; }
+.paper { position: relative; z-index: 2; background: #efece6; color: var(--ink); padding: clamp(110px, 17vh, 190px) var(--pad) clamp(90px, 14vh, 160px); clip-path: polygon(0 0, 100% 7vw, 100% 100%, 0 100%); margin-top: -1px; }
 [dir="ltr"] .paper { clip-path: polygon(0 7vw, 100% 0, 100% 100%, 0 100%); }
 .paper p { margin-top: .35rem; color: #57534e; }
 .paper .note { color: #6b665f; }
@@ -427,21 +426,41 @@ select.blank { padding-inline-end: .95em; background: url("data:image/svg+xml,%3
   .verdict { grid-template-columns: minmax(0, 1fr); margin-top: 4px; } .points { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .is-busy .scan { animation: none; } }
-.faq { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 20px clamp(30px, 6vw, 110px); margin-top: clamp(90px, 15vh, 180px); }
-.qa { interpolate-size: allow-keywords; border-bottom: 1px solid rgba(17, 17, 17, .18); }
-.qa details { border-top: 1px solid rgba(17, 17, 17, .18); }
-.qa summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 0; font-size: var(--fs-lead); cursor: pointer; list-style: none; }
-.qa summary::-webkit-details-marker { display: none; }
-.qa summary:hover { color: #c22f12; }
-.qa i { flex: none; position: relative; width: 20px; height: 20px; border-radius: 50%; transition: background-color .25s ease, transform .4s var(--ease); }
-.qa i::before, .qa i::after { content: ""; position: absolute; left: 2px; top: 9px; width: 16px; height: 2px; background: currentColor; transition: opacity .2s ease; } .qa i::after { transform: rotate(90deg); }
-.qa [open] i { background: var(--orange); transform: scale(.7); } .qa [open] i::before, .qa [open] i::after { opacity: 0; }
-.qa p { padding-bottom: 22px; max-width: 46em; }
-.qa details::details-content { height: 0; overflow: clip; transition: height .35s var(--ease), content-visibility .35s allow-discrete; }
-.qa details[open]::details-content { height: auto; }
+/* ---------- the project file ---------- */
+.file { position: relative; z-index: 1; padding-bottom: calc(7vw + 26px); background: var(--bg); }
+.file .stage { min-height: 640px; }
+.file-words { position: absolute; z-index: 4; inset-inline-start: var(--pad); top: 53%; width: min(29vw, 460px); transform: translateY(-50%); }
+.stand { margin: 14px 0 0; padding: 0; border: 0; } .stand legend { padding: 0; color: var(--soft); }
+.stand div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.stand button { min-height: 44px; padding: 6px 12px; border: 1px solid rgba(247, 245, 240, .28); border-radius: 11px; background: none; color: var(--ivory); font-size: var(--fs-ui); font-weight: 600; line-height: 1.5; cursor: pointer; transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+.stand button:hover { border-color: var(--ivory); } .stand button[aria-pressed="true"] { background: var(--ivory); border-color: var(--ivory); color: var(--ink); }
+.qa { margin-top: clamp(14px, 2.4vh, 24px); border-bottom: 1px solid rgba(247, 245, 240, .16); }
+.q { display: flex; align-items: flex-start; border-top: 1px solid rgba(247, 245, 240, .16); } .q details { flex: 1; min-width: 0; }
+.q summary { min-height: 46px; padding: 11px 0; color: #c6c0b7; font-size: var(--fs-ui); font-weight: 500; line-height: 1.6; cursor: pointer; list-style: none; transition: color .2s ease; } .q summary::-webkit-details-marker { display: none; }
+.q summary:hover { color: var(--ivory); } .q [open] summary { color: var(--ivory); font-weight: 700; }
+.q p { padding-bottom: 20px; max-width: 46em; color: var(--soft); } .q mark { background: none; color: var(--ivory); box-shadow: inset 0 -.18em rgba(255, 75, 43, .75); }
+.own-tick { flex: none; display: grid; place-items: center; width: 46px; height: 46px; margin-inline-end: -10px; padding: 0; border: 0; background: none; cursor: pointer; }
+.own-tick::before { content: ""; grid-area: 1 / 1; width: 22px; height: 22px; border: 1.5px solid #8f8a83; border-radius: 6px; transition: background-color .2s ease, border-color .2s ease; } .own-tick:hover::before { border-color: var(--ivory); }
+.own-tick svg { grid-area: 1 / 1; z-index: 1; width: 16px; fill: none; stroke: var(--ink); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; } .own-tick[aria-pressed="true"]::before { background: var(--orange); border-color: var(--orange); } .own-tick[aria-pressed="true"] svg { opacity: 1; }
+.qa.is-short .q:nth-child(n+6) { display: none; }
+.file .more { margin-top: 4px; padding: 8px 0; border: 0; background: none; color: var(--soft); font-size: var(--fs-ui); text-decoration: underline; text-underline-offset: .4em; text-decoration-thickness: 1px; cursor: pointer; }
+.file-send { display: flex; align-items: center; gap: 12px; margin-top: 10px; } .file-send input { flex: 1; min-width: 0; height: 52px; padding: 0 2px; border: 0; border-bottom: 1.5px solid #8f8a83; border-radius: 0; background: none; color: var(--ivory); font: 500 var(--fs-ui)/1.6 var(--face); } .file-send input::placeholder { color: #a09b94; opacity: 1; } .file-send input:focus { outline: 0; border-color: var(--orange); }
+.file-send .btn { flex: none; } .file-nav { display: none; }
+.has-scene .q p { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+#stage7::after { content: ""; position: absolute; z-index: 2; inset: 0; height: auto; background: linear-gradient(to left, rgba(12, 11, 11, .94) 24%, rgba(12, 11, 11, 0) 44%), linear-gradient(transparent 82%, #0c0b0b 99%), linear-gradient(#0c0b0b, transparent 16%); pointer-events: none; }
+[dir="ltr"] #stage7::after { background: linear-gradient(to right, rgba(12, 11, 11, .94) 24%, rgba(12, 11, 11, 0) 44%), linear-gradient(transparent 82%, #0c0b0b 99%), linear-gradient(#0c0b0b, transparent 16%); }
+#stage7.is-page { cursor: pointer; }
+@media (min-width: 900px) and (max-height: 740px) { .stand legend { display: none; } .stand button { min-height: 40px; } .q summary { min-height: 40px; padding: 7px 0; } .own-tick { height: 40px; } }
 @media (max-width: 899px) {
   .found { grid-template-columns: minmax(0, 1fr); } .found button, .found li > div { min-height: 54px; }
-  .faq { grid-template-columns: minmax(0, 1fr); }
+  .file .stage { min-height: 0; } .file h2 { position: absolute; z-index: 4; top: calc(84px - var(--page, 78svh)); inset-inline: 0; }
+  .file-words { position: relative; top: auto; width: auto; margin-inline: var(--pad); inset: auto; transform: none; margin-top: calc(var(--page, 78svh) - 100svh); }
+  .has-scene .qa, .has-scene #moreQ, .has-scene .stand legend { display: none; }
+  .stand { margin: 0 calc(var(--pad) * -1); } .stand div { display: flex; margin: 0; padding-inline: var(--pad); overflow-x: auto; scrollbar-width: none; } .stand div::-webkit-scrollbar { display: none; } .stand button { flex: none; }
+  .has-scene .file-nav { display: flex; align-items: center; gap: 8px; margin-top: 12px; } .file-nav button { min-height: 48px; border: 1px solid rgba(247, 245, 240, .28); border-radius: 12px; background: none; color: var(--ivory); font-size: var(--fs-ui); font-weight: 600; cursor: pointer; } .file-nav .step { flex: none; width: 52px; padding: 0; } .file-nav .step svg { display: block; width: 22px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; } [dir="ltr"] .file-nav .step svg { transform: scaleX(-1); }
+  .file-nav #mine { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 8px; } #mine i { flex: none; width: 20px; height: 20px; border: 1.5px solid #a09b94; border-radius: 6px; } #mine[aria-pressed="true"] { border-color: var(--orange); } #mine[aria-pressed="true"] i { border-color: var(--orange); background: var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4.500 4.500L19 7'/%3E%3C/svg%3E") center / 15px no-repeat; }
+  #mine:disabled { opacity: .5; cursor: default; } .file-send { flex-wrap: wrap; gap: 6px 12px; } .file-send input { flex-basis: 100%; } .file-send .btn { flex: 1; }
+  #stage7::after, [dir="ltr"] #stage7::after { background: linear-gradient(#0c0b0b 60px, transparent 190px), linear-gradient(transparent calc(var(--page, 78svh) - 74px), #0c0b0b calc(var(--page, 78svh) - 10px)); }
   .ask { border-radius: 18px; padding: 7px 7px 7px 16px; } .paper .ask .btn { min-height: 50px; padding: 0 18px; border-radius: 13px; }
 }
 
@@ -545,10 +564,10 @@ body, button, input, select, textarea { font-family: var(--face); }
 body { font-size: var(--fs-body); font-weight: 400; line-height: var(--lh-body); }
 h1, h2[data-title] { font: var(--w-head) var(--fs-display)/var(--lh-display) var(--face); letter-spacing: var(--track-display); }
 h2:not([data-title]), .work h3, .work h3[lang="en"], .work h3[lang="ar"], .say-it, .end .motto { font: var(--w-head) var(--fs-title)/var(--lh-title) var(--face); letter-spacing: var(--track-title); }
-.serv h3, .shot b, .dom h3, .steps h3, .qa summary { font: var(--w-head) var(--fs-sub)/var(--lh-sub) var(--face); letter-spacing: var(--track-title); }
+.serv h3, .dom h3, .steps h3 { font: var(--w-head) var(--fs-sub)/var(--lh-sub) var(--face); letter-spacing: var(--track-title); }
 .work .q, .contact h2, .tag { font: var(--w-sub) var(--fs-lead)/var(--lh-lead) var(--face); letter-spacing: 0; }
 .say p, .work .d, .serv p, .maker p, .more-line, .also, .path p, .paper p { text-wrap: pretty; font-size: var(--fs-body); line-height: var(--lh-body); }
-.btn, .pick button, .jump button, .top .lang, .serv li, .shot .cap span, .work .kind, .work .go { font-size: var(--fs-ui); line-height: 1.6; }
+.btn, .pick button, .jump button, .top .lang, .serv li, .work .kind, .work .go { font-size: var(--fs-ui); line-height: 1.6; }
 .btn, .work .go, .pick button, .jump button, .top .lang { font-weight: 600; }
 .serv li, .more-line { font-weight: 500; }
 .hint, .work .note, .contact small, .end .foot, .paper .note { font-size: var(--fs-note); line-height: 1.75; }
@@ -572,16 +591,21 @@ html[dir="ltr"] .say-it { line-height: 1.85; max-width: 28em; }
 
 @media (prefers-reduced-motion: reduce) { .say, #scene, .btn { transition-duration: .01s; } }
 
-[dir="ltr"] .turn svg { transform: scaleX(-1); }
 @media (min-width: 900px) and (max-width: 1180px) { .maker { width: 37vw; top: 54%; } .maker h3 { margin-top: 12px; } .extras { margin-top: 10px; } .kinds { column-gap: 14px; } }
 
 /* ---------- without the 3D library: the same words and pictures, laid flat ---------- */
 .flat #scene, .flat .builder, .flat .pick, .flat .jump, .flat .hint, .flat .menu a[href="#build"], .flat .say .more-line, .flat .say a[href="#build"] { display: none; }
-.flat .film, .flat .works, .flat .services { height: auto; margin: 0; }
+.flat .film, .flat .works, .flat .services, .flat .rest { height: auto; margin: 0; }
+.flat #stage6 { height: auto; min-height: 0; padding: 60px var(--pad) 10px; } .flat .rest-words { position: static; width: auto; transform: none; } .flat .torch-note { display: none; }
+.flat .sets { grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 48px 40px; } .flat .set { grid-area: auto; opacity: 1; visibility: visible; transform: none; }
+.flat .set::before { content: ""; display: block; aspect-ratio: 160 / 86; margin-bottom: 18px; border-radius: 12px; background: var(--shot) center top / cover no-repeat; }
+.flat .set:nth-of-type(1) { --shot: url("assets/img/work/hango.webp"); } .flat .set:nth-of-type(2) { --shot: url("assets/img/work/aroos.webp"); } .flat .set:nth-of-type(3) { --shot: url("assets/img/work/anba-moussa.webp"); }
+.flat .set:nth-of-type(4)::before { background: url("assets/img/work/post-think.webp") left center / auto 100% no-repeat, url("assets/img/work/post-build.webp") right center / auto 100% no-repeat; }
 .flat #stage { background: radial-gradient(closest-side, transparent 55%, var(--bg)), url("assets/img/steps/4.webp"); background-color: var(--bg); background-position: calc(50% - 25vw * var(--dir, 1)) 55%; background-size: min(54vw, 860px) min(45vw, 717px); background-repeat: no-repeat; }
 .flat[dir="ltr"] #stage { --dir: -1; }
 .flat #stage2, .flat #stage3 { position: static; height: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 48px 40px; padding: 110px var(--pad) 60px; overflow: visible; }
 .flat .stage::after { display: none; }
+.flat .file { padding: 90px var(--pad) calc(7vw + 70px); } .flat .file .stage { display: none; } .flat .file-words, .flat .file h2 { position: static; width: auto; max-width: 860px; margin: 0; transform: none; } .flat .stand { margin: 18px 0 0; } .flat .stand div { display: flex; flex-wrap: wrap; padding: 0; } .flat .qa.is-short .q { display: flex; } .flat #moreQ { display: none; }
 .flat .work, .flat .serv { position: static; width: auto; display: block; opacity: 1; visibility: visible; transform: none; }
 .flat .serv ul { margin-top: 18px; }
 .flat body #stage3 { color: var(--ivory); }
@@ -602,7 +626,7 @@ function sceneFailed() {
 addEventListener('unhandledrejection', sceneFailed); addEventListener('error', (e) => { if (e.error) sceneFailed(); });
 </script>
 <script defer src="assets/js/three.js" onerror="sceneFailed()"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://kodeaa.com/#kodea", "name": "KODEA", "alternateName": "كوديا", "url": "https://kodeaa.com/", "description": "كوديا وكالة رقمية متكاملة. نصمّم ونطوّر المواقع والمتاجر والتطبيقات، ونبني أنظمة لإدارة أعمال الشركات في مصر والخليج.", "logo": "https://kodeaa.com/assets/img/favicon_512.png", "image": "https://kodeaa.com/assets/img/share-ar.jpg", "email": "hello@kodeaa.com", "telephone": ["+971507024241", "+201211147966"], "areaServed": ["EG", "AE", "SA", "KW", "QA", "BH", "OM"], "availableLanguage": ["ar", "en"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "هل يمكن أن نبدأ بخدمة واحدة؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، يمكنك اختيار مهمة محدّدة، من مراجعة تجربة المستخدم إلى حملة إعلانية أو ربط برنامجين. نوضّح لك ما تعتمد عليه المهمة قبل التعاقد."}}, {"@type": "Question", "name": "كم سيكلّف مشروعي؟", "acceptedAnswer": {"@type": "Answer", "text": "يتأثر السعر بنطاق العمل واللغات والمحتوى والوظائف وعمليات الربط المطلوبة. يوضّح عرض السعر ما يشمله العمل والإضافات الاختيارية والمصروفات المتكررة."}}, {"@type": "Question", "name": "كم يستغرق التنفيذ؟", "acceptedAnswer": {"@type": "Answer", "text": "نتفق على مواعيد التسليم بعد تحديد النطاق والمسؤول عن توفير المواد واعتماد العمل. وإذا كان لديك موعد إطلاق ثابت، أخبرنا به مبكرًا لنرتّب أولويات الإصدار الأول."}}, {"@type": "Question", "name": "هل يمكنكم العمل مع البرامج التي نستخدمها حاليًا؟", "acceptedAnswer": {"@type": "Answer", "text": "نراجع الأدوات ووسائل الربط والصلاحيات التي توفّرها. وإذا كانت هناك قيود أو تكاليف إضافية، نشرحها لك قبل اقتراح المسار المناسب."}}, {"@type": "Question", "name": "لمن تعود ملكية الملفات والحسابات؟", "acceptedAnswer": {"@type": "Answer", "text": "يحدّد عرض العمل والاتفاق الملفات والكود المصدري وصلاحيات الحسابات وحقوق الاستخدام التي يشملها التسليم. وقد تخضع بعض المواد والبرامج الخارجية لتراخيص خاصة بها."}}, {"@type": "Question", "name": "هل تقدّمون دعمًا بعد الإطلاق؟", "acceptedAnswer": {"@type": "Answer", "text": "نقدّم خدمات الصيانة والاستضافة وإدارة الحملات وتحسين المنتجات. وتحدّد اتفاقية الدعم المهام المشمولة وقنوات التواصل وأوقات الاستجابة المتفق عليها."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://kodeaa.com/#kodea", "name": "KODEA", "alternateName": "كوديا", "url": "https://kodeaa.com/", "description": "كوديا وكالة رقمية متكاملة. نصمّم ونطوّر المواقع والمتاجر والتطبيقات، ونبني أنظمة لإدارة أعمال الشركات في مصر والخليج.", "logo": "https://kodeaa.com/assets/img/favicon_512.png", "image": "https://kodeaa.com/assets/img/share-ar.jpg", "email": "hello@kodeaa.com", "telephone": ["+971507024241", "+201211147966"], "areaServed": ["EG", "AE", "SA", "KW", "QA", "BH", "OM"], "availableLanguage": ["ar", "en"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "هل يمكن أن نبدأ بخدمة واحدة؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، يمكنك اختيار مهمة محدّدة، من مراجعة تجربة المستخدم إلى حملة إعلانية أو ربط برنامجين. نوضّح لك ما تعتمد عليه المهمة قبل التعاقد."}}, {"@type": "Question", "name": "كم سيكلّف مشروعي؟", "acceptedAnswer": {"@type": "Answer", "text": "يتأثر السعر بنطاق العمل واللغات والمحتوى والوظائف وعمليات الربط المطلوبة. يوضّح عرض السعر ما يشمله العمل والإضافات الاختيارية والمصروفات المتكررة."}}, {"@type": "Question", "name": "كم يستغرق التنفيذ؟", "acceptedAnswer": {"@type": "Answer", "text": "نتفق على مواعيد التسليم بعد تحديد النطاق والمسؤول عن توفير المواد واعتماد العمل. وإذا كان لديك موعد إطلاق ثابت، أخبرنا به مبكرًا لنرتّب أولويات الإصدار الأول."}}, {"@type": "Question", "name": "هل يمكنكم العمل مع البرامج التي نستخدمها حاليًا؟", "acceptedAnswer": {"@type": "Answer", "text": "نراجع الأدوات ووسائل الربط والصلاحيات التي توفّرها. وإذا كانت هناك قيود أو تكاليف إضافية، نشرحها لك قبل اقتراح المسار المناسب."}}, {"@type": "Question", "name": "لمن تعود ملكية الملفات والحسابات؟", "acceptedAnswer": {"@type": "Answer", "text": "يحدّد عرض العمل والاتفاق الملفات والكود المصدري وصلاحيات الحسابات وحقوق الاستخدام التي يشملها التسليم. وقد تخضع بعض المواد والبرامج الخارجية لتراخيص خاصة بها."}}, {"@type": "Question", "name": "هل تقدّمون دعمًا بعد الإطلاق؟", "acceptedAnswer": {"@type": "Answer", "text": "نقدّم خدمات الصيانة والاستضافة وإدارة الحملات وتحسين المنتجات. وتحدّد اتفاقية الدعم المهام المشمولة وقنوات التواصل وأوقات الاستجابة المتفق عليها."}}, {"@type": "Question", "name": "هل سنتمكّن من إدارة الموقع بأنفسنا؟", "acceptedAnswer": {"@type": "Answer", "text": "إذا كان فريقك يحتاج إلى تعديل الخدمات أو نشر المقالات أو تحديث المنتجات، نحدّد هذه المهام والتدريب اللازم لها ضمن نطاق المشروع."}}, {"@type": "Question", "name": "هل يمكنكم تحسين موقعنا الحالي؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. نراجع رحلة العميل والمحتوى والحالة التقنية والبيانات المتاحة، ثم نشرح ما يستحق الاحتفاظ به وما يحتاج إلى تطوير ومتى تكون إعادة البناء مجدية."}}, {"@type": "Question", "name": "هل تعملون بالعربية والإنجليزية؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. نختار اللغة المناسبة لكل جمهور ونتفق على مصطلحات نشاطك ونراجع تجربة العميل كاملة بكل لغة."}}, {"@type": "Question", "name": "ماذا أتوقّع بعد أول محادثة؟", "acceptedAnswer": {"@type": "Answer", "text": "إذا كانت المتطلبات واضحة، يمكننا تحديد نطاق العمل والتكلفة والمراحل. وإذا بقي قرار أساسي مفتوحًا، نوضّح ما يحتاج إلى تحقّق وما إذا كانت مراجعة قصيرة أو تجربة أولية ستساعدك على اتخاذه."}}]}]}</script>
 </head>
 <body>
     <header class="top">
@@ -644,14 +668,19 @@ addEventListener('unhandledrejection', sceneFailed); addEventListener('error', (
     <nav class="jump" aria-label="المشاريع"><button type="button">Reporto</button><button type="button">Edu Master</button><button type="button">MentionReady</button><button type="button">NOVYX</button><button type="button">HQ Coating</button><button type="button">OptimoMania</button><button type="button">كنترول أويل</button></nav>
   </div>
 </section>
-<section class="rest" id="rest">
-  <div class="rest-head"><h2>مشاريع أخرى</h2><div class="turn"><button type="button" data-go="-1" aria-label="المشروع السابق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" data-go="1" aria-label="المشروع التالي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div></div>
-  <div class="rail" id="rail" role="group" aria-label="مشاريع أخرى">
-    <a class="shot" href="https://hango.kodeaa.com/" target="_blank" rel="noopener" draggable="false"><span class="cap"><b>HanGo</b><span>أثاث حسب الطلب</span></span><span class="pane"><img src="assets/img/work/hango.webp" width="1600" height="860" alt="" loading="lazy" draggable="false"></span></a>
-    <a class="shot" href="https://aroowselkhaleeg.com/" target="_blank" rel="noopener" draggable="false"><span class="cap"><b>عروس الخليج</b><span>الأفراح والمناسبات في الكويت</span></span><span class="pane"><img src="assets/img/work/aroos.webp" width="1600" height="860" alt="" loading="lazy" draggable="false"></span></a>
-    <a class="shot" href="https://anbamoussa.org/" target="_blank" rel="noopener" draggable="false"><span class="cap"><b>جمعية الأنبا موسى الأسود</b><span>التنمية المجتمعية في مصر</span></span><span class="pane"><img src="assets/img/work/anba-moussa.webp" width="1600" height="860" alt="" loading="lazy" draggable="false"></span></a>
-    <a class="shot" href="https://kw-stars.com/" target="_blank" rel="noopener" draggable="false"><span class="cap"><b>نجوم الكويت</b><span>الإعلانات المحلية في الكويت</span></span><span class="pane"><img src="assets/img/work/kuwait-stars.webp" width="1600" height="860" alt="" loading="lazy" draggable="false"></span></a>
-    <a class="shot" href="https://scanme.kodeaa.com/" target="_blank" rel="noopener" draggable="false"><span class="cap"><b>SCAN ME</b><span>بطاقات التعريف برمز QR</span></span><span class="pane"><img src="assets/img/work/scanme.webp" width="1600" height="860" alt="" loading="lazy" draggable="false"></span></a>
+<section class="rest takes-over" id="rest" aria-labelledby="restTitle">
+  <div class="stage" id="stage6">
+    <div class="rest-words">
+      <h2 id="restTitle">مشاريع أخرى</h2>
+      <div class="sets">
+        <article class="set"><h3>HanGo</h3><p>أثاث حسب الطلب</p><a class="go" href="https://hango.kodeaa.com/" target="_blank" rel="noopener">زيارة الموقع</a></article>
+        <article class="set"><h3>عروس الخليج</h3><p>الأفراح والمناسبات في الكويت</p><a class="go" href="https://aroowselkhaleeg.com/" target="_blank" rel="noopener">زيارة الموقع</a></article>
+        <article class="set"><h3>جمعية الأنبا موسى الأسود</h3><p>التنمية المجتمعية في مصر</p><a class="go" href="https://anbamoussa.org/" target="_blank" rel="noopener">زيارة الموقع</a></article>
+        <article class="set"><h3>منشورات كوديا</h3><p>خمسة منشورات من هويتنا نحن، بأسلوب واحد.</p></article>
+      </div>
+      <p class="torch-note"><span id="torchNote" role="status"></span> <span>الرسم توضيحي، رسمناه من شكل التصميم الحقيقي.</span></p>
+    </div>
+    <nav class="jump" id="setJump" aria-label="مشاريع أخرى"><button type="button">HanGo</button><button type="button">عروس الخليج</button><button type="button">جمعية الأنبا موسى الأسود</button><button type="button">منشورات كوديا</button></nav>
   </div>
   <div class="rest-foot"><p class="also">عملاء وتعاونات أخرى: <b>SoundGrace</b>، <b>COZYN</b>، <b>مكتب فاروق روفائيل</b>، <b>Holy Smokes</b>.</p><a class="btn" href="#contact">حدّثنا عن مشروعك</a></div>
 </section>
@@ -746,18 +775,30 @@ addEventListener('unhandledrejection', sceneFailed); addEventListener('error', (
     <div class="dom-send" id="eyesSend" hidden><a class="btn" data-home="eyes" href="#contact" target="_blank" rel="noopener">أرسل النتيجة إلى كوديا</a><p class="note">نراجعها معك ونقترح ما يستحق البدء به.</p></div>
   </form>
 </section>
-<section class="faq" id="faq" aria-labelledby="faqTitle">
-  <h2 id="faqTitle">أسئلة قبل أن نبدأ</h2>
-  <div class="qa">
-      <details name="faq"><summary>هل يمكن أن نبدأ بخدمة واحدة؟<i aria-hidden="true"></i></summary><p>نعم، يمكنك اختيار مهمة محدّدة، من مراجعة تجربة المستخدم إلى حملة إعلانية أو ربط برنامجين. نوضّح لك ما تعتمد عليه المهمة قبل التعاقد.</p></details>
-      <details name="faq"><summary>كم سيكلّف مشروعي؟<i aria-hidden="true"></i></summary><p>يتأثر السعر بنطاق العمل واللغات والمحتوى والوظائف وعمليات الربط المطلوبة. يوضّح عرض السعر ما يشمله العمل والإضافات الاختيارية والمصروفات المتكررة.</p></details>
-      <details name="faq"><summary>كم يستغرق التنفيذ؟<i aria-hidden="true"></i></summary><p>نتفق على مواعيد التسليم بعد تحديد النطاق والمسؤول عن توفير المواد واعتماد العمل. وإذا كان لديك موعد إطلاق ثابت، أخبرنا به مبكرًا لنرتّب أولويات الإصدار الأول.</p></details>
-      <details name="faq"><summary>هل يمكنكم العمل مع البرامج التي نستخدمها حاليًا؟<i aria-hidden="true"></i></summary><p>نراجع الأدوات ووسائل الربط والصلاحيات التي توفّرها. وإذا كانت هناك قيود أو تكاليف إضافية، نشرحها لك قبل اقتراح المسار المناسب.</p></details>
-      <details name="faq"><summary>لمن تعود ملكية الملفات والحسابات؟<i aria-hidden="true"></i></summary><p>يحدّد عرض العمل والاتفاق الملفات والكود المصدري وصلاحيات الحسابات وحقوق الاستخدام التي يشملها التسليم. وقد تخضع بعض المواد والبرامج الخارجية لتراخيص خاصة بها.</p></details>
-      <details name="faq"><summary>هل تقدّمون دعمًا بعد الإطلاق؟<i aria-hidden="true"></i></summary><p>نقدّم خدمات الصيانة والاستضافة وإدارة الحملات وتحسين المنتجات. وتحدّد اتفاقية الدعم المهام المشمولة وقنوات التواصل وأوقات الاستجابة المتفق عليها.</p></details>
+</div>
+<section class="file" id="faq" aria-labelledby="faqTitle">
+  <div class="stage" id="stage7"></div>
+  <div class="file-words">
+    <h2 id="faqTitle">أسئلة قبل أن نبدأ</h2>
+    <fieldset class="stand" id="stand"><legend>أين أنت الآن؟</legend><div><button type="button" aria-pressed="false">لديّ فكرة فقط</button><button type="button" aria-pressed="false">لديّ موقع قديم</button><button type="button" aria-pressed="false">نعمل ببرامج حاليًا</button><button type="button" aria-pressed="false">لديّ موعد إطلاق</button></div></fieldset>
+    <div class="file-nav"><button type="button" class="step" id="pagePrev" aria-label="السؤال السابق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" id="mine" aria-pressed="false" disabled><i aria-hidden="true"></i>هذا السؤال يهمّني</button><button type="button" class="step" id="pageNext" aria-label="السؤال التالي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+    <p class="only-read" role="status" id="pageRead"></p>
+    <div class="qa is-short" id="qa">
+      <div class="q"><details name="faq"><summary>هل يمكن أن نبدأ بخدمة واحدة؟</summary><p>نعم، <mark>يمكنك اختيار مهمة محدّدة</mark>، من مراجعة تجربة المستخدم إلى حملة إعلانية أو ربط برنامجين. نوضّح لك ما تعتمد عليه المهمة قبل التعاقد.</p></details><button type="button" class="own-tick" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.500 4.500L19 7"/></svg></button></div>
+      <div class="q"><details name="faq"><summary>كم سيكلّف مشروعي؟</summary><p>يتأثر السعر بنطاق العمل واللغات والمحتوى والوظائف وعمليات الربط المطلوبة. <mark>يوضّح عرض السعر ما يشمله العمل</mark> والإضافات الاختيارية والمصروفات المتكررة.</p></details><button type="button" class="own-tick" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.500 4.500L19 7"/></svg></button></div>
+      <div class="q"><details name="faq"><summary>كم يستغرق التنفيذ؟</summary><p>نتفق على مواعيد التسليم بعد تحديد النطاق والمسؤول عن توفير المواد واعتماد العمل. وإذا كان لديك موعد إطلاق ثابت، <mark>أخبرنا به مبكرًا لنرتّب أولويات الإصدار الأول</mark>.</p></details><button type="button" class="own-tick" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.500 4.500L19 7"/></svg></button></div>
+      <div class="q"><details name="faq"><summary>هل يمكنكم العمل مع البرامج التي نستخدمها حاليًا؟</summary><p><mark>نراجع الأدوات ووسائل الربط والصلاحيات</mark> التي توفّرها. وإذا كانت هناك قيود أو تكاليف إضافية، نشرحها لك قبل اقتراح المسار المناسب.</p></details><button type="button" class="own-tick" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.500 4.500L19 7"/></svg></button></div>
+      <div class="q"><details name="faq"><summary>لمن تعود ملكية الملفات والحسابات؟</summary><p>يحدّد عرض العمل والاتفاق <mark>الملفات والكود المصدري وصلاحيات الحسابات وحقوق الاستخدام</mark> التي يشملها التسليم. وقد تخضع بعض المواد والبرامج الخارجية لتراخيص خاصة بها.</p></details><button type="button" class="own-tick" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.500 4.500L19 7"/></svg></button></div>
+      <div class="q"><details name="faq"><summary>هل تقدّمون دعمًا بعد الإطلاق؟</summary><p><mark>نقدّم خدمات الصيانة والاستضافة وإدارة الحملات</mark> وتحسين المنتجات. وتحدّد اتفاقية الدعم المهام المشمولة وقنوات التواصل وأوقات الاستجابة المتفق عليها.</p></details><button type="button" class="own-tick" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.500 4.500L19 7"/></svg></button></div>
+      <div class="q"><details name="faq"><summary>هل سنتمكّن من إدارة الموقع بأنفسنا؟</summary><p>إذا كان فريقك يحتاج إلى تعديل الخدمات أو نشر المقالات أو تحديث المنتجات، <mark>نحدّد هذه المهام والتدريب اللازم لها</mark> ضمن نطاق المشروع.</p></details><button type="button" class="own-tick" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.500 4.500L19 7"/></svg></button></div>
+      <div class="q"><details name="faq"><summary>هل يمكنكم تحسين موقعنا الحالي؟</summary><p>نعم. نراجع رحلة العميل والمحتوى والحالة التقنية والبيانات المتاحة، ثم <mark>نشرح ما يستحق الاحتفاظ به وما يحتاج إلى تطوير</mark> ومتى تكون إعادة البناء مجدية.</p></details><button type="button" class="own-tick" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.500 4.500L19 7"/></svg></button></div>
+      <div class="q"><details name="faq"><summary>هل تعملون بالعربية والإنجليزية؟</summary><p>نعم. نختار اللغة المناسبة لكل جمهور ونتفق على مصطلحات نشاطك و<mark>نراجع تجربة العميل كاملة بكل لغة</mark>.</p></details><button type="button" class="own-tick" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.500 4.500L19 7"/></svg></button></div>
+      <div class="q"><details name="faq"><summary>ماذا أتوقّع بعد أول محادثة؟</summary><p>إذا كانت المتطلبات واضحة، <mark>يمكننا تحديد نطاق العمل والتكلفة والمراحل</mark>. وإذا بقي قرار أساسي مفتوحًا، نوضّح ما يحتاج إلى تحقّق وما إذا كانت مراجعة قصيرة أو تجربة أولية ستساعدك على اتخاذه.</p></details><button type="button" class="own-tick" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.500 4.500L19 7"/></svg></button></div>
+    </div>
+    <button type="button" class="more" id="moreQ">كل الأسئلة</button>
+    <div class="file-send"><input id="ownQ" type="text" maxlength="90" autocomplete="off" placeholder="لديك سؤال آخر؟ اكتبه هنا" aria-label="لديك سؤال آخر؟ اكتبه هنا"><a class="btn" id="fileSend" href="https://wa.me/971507024241" target="_blank" rel="noopener">اسألنا على واتساب</a></div>
   </div>
 </section>
-</div>
 <section class="contact" id="contact">
   <h2>أكمل الجملة، ونكمل معك المشروع</h2>
   <form id="brief">
@@ -811,23 +852,25 @@ if (window.kodeaFor) {
   document.querySelectorAll('a.lang').forEach((x) => { x.href += location.search; });
 }
 
-/* ---------- further work: a rail of standing screens ---------- */
+/* ---------- the project file: the visitor's situation, the questions that matter, one message ---------- */
 {
-  const rail = $('#rail'), shots = $$('.shot'); let queued = false, live = false;
-  const middle = () => { const r = rail.getBoundingClientRect(); return r.left + r.width / 2; };
-  const offsets = () => { const m = middle(), left = rail.getBoundingClientRect().left; return shots.map((s) => left + s.offsetLeft - rail.offsetLeft - rail.scrollLeft + s.offsetWidth / 2 - m); };
-  const pose = () => { queued = false; offsets().forEach((d, i) => { const n = clamp(d / shots[i].offsetWidth, -1.4, 1.4); shots[i].style.setProperty('--turn', (-n).toFixed(3)); shots[i].style.setProperty('--far', Math.min(1, Math.abs(n)).toFixed(3)); }); };
-  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(pose); } };
-  const nearest = () => { const d = offsets().map(Math.abs); return d.indexOf(Math.min(...d)); };
-  const go = (i, smooth = true) => rail.scrollBy({ left: offsets()[clamp(i, 0, shots.length - 1)], behavior: smooth && !calm ? 'smooth' : 'instant' });
-  rail.addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
-  $$('.turn button').forEach((b) => b.addEventListener('click', () => { const n = nearest() + +b.dataset.go; go(n < 0 ? shots.length - 1 : n >= shots.length ? 0 : n); }));
-  let from = null, moved = 0;
-  rail.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button) return; from = { x: e.clientX, s: rail.scrollLeft }; moved = 0; });
-  addEventListener('pointermove', (e) => { if (!from) return; moved = e.clientX - from.x; if (Math.abs(moved) > 5) { rail.classList.add('is-held'); rail.scrollLeft = from.s - moved; } });
-  addEventListener('pointerup', () => { if (!from) return; from = null; if (Math.abs(moved) > 5) { const n = nearest(), d = offsets()[n], pick = Math.abs(moved) > 60 && Math.abs(d) < 40 ? n : clamp(n, 0, shots.length - 1); go(pick); setTimeout(() => rail.classList.remove('is-held'), 420); } });
-  rail.addEventListener('click', (e) => { if (Math.abs(moved) > 5) { e.preventDefault(); moved = 0; } }, true);
-  new IntersectionObserver((es) => { if (es[0].isIntersecting && !live) { live = true; go(1, false); } ask(); }, { rootMargin: '300px' }).observe(rail);
+  const qs = $$('#qa .q'), stands = $$('#stand button'), box = $('#qa'), mine = $('#mine'), own = $('#ownQ'), sendIt = $('#fileSend'), moreQ = $('#moreQ'), ALL = [1, 2, 0, 3, 4, 5, 6, 7, 8, 9];
+  const FIRST = [[9, 1, 0, 2, 4], [7, 6, 1, 5, 4], [3, 1, 5, 4, 0], [2, 9, 0, 1, 8]], ask = (i) => qs[i].querySelector('summary').textContent, scene = () => document.documentElement.classList.contains('has-scene');
+  const file = window.kodeaFile = { order: ALL, stand: -1, picked: [], own: '', page: -1, watch: null, standText: () => stands[file.stand]?.textContent || '', read: (i) => ({ ask: ask(i), runs: [...qs[i].querySelector('p').childNodes].map((n) => [n.textContent, n.nodeName === 'MARK']) }) };
+  const write = () => {
+    const list = [...file.picked.map(ask), file.own].filter(Boolean), lines = []; if (file.stand >= 0) lines.push(`${'وضعي الآن: '}${file.standText()}.`); if (list.length) lines.push(list.length > 1 ? 'هذه الأسئلة تهمّني:' : 'هذا السؤال يهمّني:', ...list.map((s, n) => list.length > 1 ? `${n + 1}. ${s}` : s)); else lines.push('لديّ سؤال قبل أن نبدأ.');
+    sendIt.href = hello(...lines); sendIt.textContent = list.length > 1 ? 'أرسل أسئلتي على واتساب' : list.length ? 'أرسل سؤالي على واتساب' : 'اسألنا على واتساب';
+  };
+  const marks = () => { qs.forEach((q, i) => q.querySelector('.own-tick').setAttribute('aria-pressed', String(file.picked.includes(i)))); mine.disabled = file.page < 0; mine.setAttribute('aria-pressed', String(file.picked.includes(file.page))); };
+  file.tick = (i) => { if (i < 0) return; file.picked = file.picked.includes(i) ? file.picked.filter((n) => n !== i) : [...file.picked, i]; marks(); write(); file.watch?.('tick', i); };
+  file.go = (i, quiet) => { file.page = i; qs.forEach((q, n) => { q.firstElementChild.open = n === i; }); if (file.order.indexOf(i) > 4) all(true); marks(); if (scene() && innerWidth < 900) $('#pageRead').textContent = i < 0 ? '' : `${ask(i)} ${qs[i].querySelector('p').textContent}`; if (!quiet) file.watch?.('page', i); };
+  file.step = (d) => { const n = file.order.indexOf(file.page) + d; if (n >= -1) file.go(n < 0 ? -1 : file.order[n % file.order.length]); };
+  const all = (v) => { box.classList.toggle('is-short', !v); moreQ.hidden = v; }; moreQ.addEventListener('click', () => { all(true); qs[file.order[5]].querySelector('summary').focus(); });
+  qs.forEach((q, i) => { const s = q.querySelector('summary'), b = q.querySelector('.own-tick'); b.setAttribute('aria-label', `${'يهمّني: '}${ask(i)}`); b.addEventListener('click', () => file.tick(i)); s.addEventListener('click', (e) => { if (!scene()) return; e.preventDefault(); file.go(i); }); });
+  const arrange = () => box.append(...file.order.map((i) => qs[i]));
+  stands.forEach((b, i) => b.addEventListener('click', () => { file.stand = i; stands.forEach((x, n) => x.setAttribute('aria-pressed', String(n === i))); file.order = [...FIRST[i], ...ALL.filter((n) => !FIRST[i].includes(n))]; arrange(); all(false); write(); if (scene()) file.go(file.order[0], true); file.watch?.('stand'); }));
+  mine.addEventListener('click', () => file.tick(file.page)); $('#pageNext').addEventListener('click', () => file.step(1)); $('#pagePrev').addEventListener('click', () => file.step(-1));
+  own.addEventListener('input', () => { file.own = own.value.trim(); write(); file.watch?.('own'); }); arrange(); write(); marks();
 }
 
 /* ---------- from idea to launch: the line fills as you scroll ---------- */
@@ -1580,7 +1623,7 @@ function drawLessons(g, w, h) {
   ['مقدمة', 'بنية الصفحة', 'التنسيق', 'مشروع صغير'].forEach((s, i) => { const y = 562 + i * 92; box(g, 28, y, w - 56, 78, 20, i === 2 ? '#20243a' : '#fff'); t2(g, s, w - 54, y + 48, 24, 700, i === 2 ? IVORY : INK); disc(g, 66, y + 39, 16, i < 2 ? '#6d83ff' : i === 2 ? IVORY : '#d5cfc3'); });
 }
 /* ================= the work: one lit screen per project, the camera walks from one to the next ================= */
-const worksEl = $('#works'), stage2 = $('#stage2'), scenes = $$('.work'), jumps = $$('.jump button');
+const worksEl = $('#works'), stage2 = $('#stage2'), scenes = $$('.work'), jumps = $$('#stage2 .jump button');
 const STEP = 11, SW = 3.72, SH = 2.0, SY = 1.24;
 const hall = new THREE.Scene(); hall.background = new THREE.Color().setRGB(0.0265, 0.0252, 0.0247, THREE.LinearSRGBColorSpace); hall.fog = new THREE.Fog(hall.background, 9, 17.5);
 hall.environment = scene.environment; hall.environmentIntensity = 0.75; { const l = new THREE.DirectionalLight('#fff6ec', 1.5); l.position.set(-DIR * 3, 4, 5); hall.add(l); }
@@ -2401,7 +2444,255 @@ const shop = (() => {
   $('#signSave').addEventListener('click', () => picture().toBlob(async (b) => { const file = new File([b], 'kodea-shop.jpg', { type: 'image/jpeg' }); if (touch && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); } catch {} return; } const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }, 'image/jpeg', .92));
   if (window.kodeaFor) { const b = window.kodeaFor; pick.name = field.value = b.name; pick.trade = b.kind; pick.kind = [1, 0, 2, 3, 3, 3][b.kind]; pick.color = b.color; pick.style = b.style; if (b.kind > 2) kinds[3].textContent = voice().type; paint(); }
   views[0].setAttribute('aria-pressed', 'true'); show5(0); press(); order(); turnable(stage5, () => true, false);
-  return { draw, street, cam, pick, again, picture, take, go, goLive, live, get view() { return view5; }, get mode() { return mode; }, set hour(v) { hour = v; held5 = true; tellHour(); } };
+  return { draw, strike, street, cam, pick, again, picture, take, go, goLive, live, get view() { return view5; }, get mode() { return mode; }, set hour(v) { hour = v; held5 = true; tellHour(); } };
+})();
+
+/* ================= more projects: a torch turns the drawing into the real thing ================= */
+const restEl = $('#rest'), stage6 = $('#stage6'), sets = $$('.set'), setBtns = $$('#setJump button'), torchNote = $('#torchNote');
+const torch = (() => {
+  // plan: boxes over the drawing, measured on the real picture. [x, y, w, h, name, picture?]
+  const SETS = [
+    { tint: '#8d63d6', panels: [
+      { w: SW, h: SH, x: 0, y: SY, z: 0, r: .07, px: [1600, 860], src: 'work/hango.webp', plan: [[0, 0, 1600, 72, 'header'], [146, 176, 246, 50, 'h2'], [146, 258, 370, 96, 'service 1'], [146, 382, 370, 96, 'service 2'], [812, 181, 636, 563, 'image  8 : 7', 1]] },
+      { w: .86, h: 1.72, x: DIR * 1.62, y: 1.0, z: .7, yaw: -DIR * .12, r: .1, px: [390, 780], src: 'phone/hango.webp', plan: [[0, 0, 390, 60, 'header'], [10, 92, 240, 82, 'service'], [12, 306, 366, 324, 'image', 1]] }] },
+    { tint: '#d9a05c', panels: [
+      { w: SW, h: SH, x: 0, y: SY, z: 0, r: .07, px: [1600, 860], src: 'work/aroos.webp', plan: [[0, 0, 1600, 97, 'header'], [4, 101, 1592, 640, 'cover  100%', 1], [1136, 274, 314, 236, 'logo'], [1196, 574, 254, 90, 'button'], [1262, 806, 178, 50, 'h2']] },
+      { w: .86, h: 1.72, x: -DIR * 1.62, y: 1.0, z: .7, yaw: DIR * .12, r: .1, px: [390, 780], src: 'phone/aroos.webp', plan: [[0, 0, 390, 98, 'header'], [20, 234, 168, 98, 'slide', 1], [202, 234, 168, 98, 'slide', 1], [30, 468, 330, 66, 'h2'], [56, 562, 106, 110, 'icon'], [240, 562, 106, 110, 'icon']] }] },
+    { tint: '#3f78d0', panels: [
+      { w: SW, h: SH, x: 0, y: SY, z: 0, r: .07, px: [1600, 860], src: 'work/anba-moussa.webp', plan: [[0, 0, 1600, 88, 'header'], [4, 92, 1592, 650, 'hero  100%'], [706, 138, 188, 156, 'logo', 1], [410, 366, 780, 200, 'h1'], [510, 574, 578, 38, 'p'], [702, 624, 194, 64, 'button']] },
+      { w: .86, h: 1.72, x: DIR * 1.62, y: 1.0, z: .7, yaw: -DIR * .12, r: .1, px: [390, 780], src: 'phone/anba-moussa.webp', plan: [[0, 0, 390, 74, 'header'], [120, 136, 150, 122, 'logo', 1], [24, 316, 342, 88, 'h1'], [110, 494, 168, 58, 'button'], [60, 700, 270, 80, 'h2']] }] },
+    { tint: '#ff4b2b', posts: true, panels: [
+      { src: 'work/post-think.webp', plan: [[50, 150, 620, 330, 'headline'], [368, 158, 352, 522, 'shape', 1], [50, 756, 620, 104, 'footer']] },
+      { src: 'work/post-build.webp', plan: [[50, 250, 400, 160, 'headline'], [520, 212, 148, 148, 'dot  1 : 1'], [4, 570, 712, 326, 'pattern', 1]] },
+      { src: 'work/post-grow.webp', plan: [[50, 326, 420, 160, 'headline'], [500, 4, 216, 162, 'dot', 1], [50, 756, 620, 104, 'footer']] },
+      { src: 'work/post-creative.webp', plan: [[50, 308, 430, 160, 'headline'], [336, 158, 380, 606, 'shape', 1], [50, 756, 620, 104, 'footer']] },
+      { src: 'work/post-ai.webp', plan: [[50, 290, 380, 160, 'headline'], [488, 188, 228, 396, 'frame'], [416, 560, 300, 336, 'pattern', 1]] }] },
+  ];
+  const tall = innerWidth < 900;
+  SETS[3].panels.forEach((q, i) => { const n = i - 2, row = i < 3; Object.assign(q, tall ? { w: .98, h: 1.225, x: row ? (i - 1) * 1.08 : (i - 3.5) * 1.08, y: row ? 2.02 : .7, z: row ? 0 : .1 } : { w: .92, h: 1.15, x: n * .965 + .04, y: 1.12 + [.1, -.1, .14, -.08, .06][i], z: Math.abs(n) * .16, yaw: -n * .13 }, { r: .035, px: [720, 900] }); });
+
+  const room = new THREE.Scene(); room.background = hall.background; room.environment = scene.environment; room.environmentIntensity = .2;
+  const cam = new THREE.PerspectiveCamera(30, 1, .1, 60), TZ = 3.6, GAP = 9.5, MASK = { x: -3.6, y: -.15, w: 7.2, h: 3.15 };
+  const U = { S: { value: new THREE.Vector3(0, 1.2, 0) }, T: { value: new THREE.Vector3(0, .4, TZ) }, R: { value: .7 }, power: { value: 0 }, clock: { value: 0 } };
+
+  // the studio wall and floor, plain until the light finds them
+  const plaster = (() => { const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'); g.fillStyle = '#8a8178'; g.fillRect(0, 0, 512, 512); let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 1500; i++) { const r = 4 + rnd() * 34, x = rnd() * 512, y = rnd() * 512; g.fillStyle = rnd() > .5 ? `rgba(255,248,238,${rnd() * .05})` : `rgba(20,14,10,${rnd() * .06})`; for (const [dx, dy] of [[0, 0], [512, 0], [-512, 0], [0, 512], [0, -512]]) { g.beginPath(); g.ellipse(x + dx, y + dy, r, r * (.2 + rnd() * .1), .2, 0, 7); g.fill(); } } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(9, 3.4); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; })();
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(30, 9), new THREE.MeshStandardMaterial({ map: plaster, bumpMap: plaster, bumpScale: 3, roughness: .92, envMapIntensity: .25 })); back.position.set(0, 4.5, -1.15); back.receiveShadow = true; room.add(back);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 14), new THREE.MeshStandardMaterial({ color: '#2a2521', roughness: .62, envMapIntensity: .3 })); floor.rotation.x = -Math.PI / 2; floor.position.set(0, -.004, 5.85); floor.receiveShadow = true; room.add(floor);
+  const lamp = new THREE.SpotLight('#ffeeda', 0, 14, .2, .55, 1.6); lamp.castShadow = true; lamp.shadow.mapSize.set(touch ? 512 : 1024, touch ? 512 : 1024); lamp.shadow.camera.near = .6; lamp.shadow.camera.far = 8; lamp.shadow.bias = -.0006; lamp.shadow.radius = 5; room.add(lamp, lamp.target);
+
+  /* a panel shows the drawing in the dark and the real picture wherever the light has been */
+  const VERT = 'varying vec2 q; varying vec3 vW; void main(){ q=uv; vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }';
+  const FRAG = `uniform sampler2D map,over,mask; uniform vec2 texel; uniform vec3 S,T,tint; uniform vec4 area; uniform float R,power,done,have,echo,near,clock; varying vec2 q; varying vec3 vW;
+    float lum(vec2 p){ return dot(texture2D(map,p,.6).rgb,vec3(.3,.59,.11)); }
+    void main(){
+      vec3 w=vec3(vW.x,abs(vW.y),vW.z); float t=(w.z-T.z)/(S.z-T.z); vec2 c=mix(T,S,t).xy; float r=R*t, d=length(w.xy-c), disk=1.-smoothstep(r*.9,r,d), spot=disk*power, hot=exp(-d*d/(r*r)*1.5)*power;
+      vec2 e=texel*1.3; float a1=lum(q+vec2(-e.x,-e.y)),a2=lum(q+vec2(0.,-e.y)),a3=lum(q+vec2(e.x,-e.y)),b1=lum(q+vec2(-e.x,0.)),b3=lum(q+vec2(e.x,0.)),c1=lum(q+vec2(-e.x,e.y)),c2=lum(q+vec2(0.,e.y)),c3=lum(q+vec2(e.x,e.y));
+      float edge=smoothstep(.05,.42,length(vec2(a3+2.*b3+c3-a1-2.*b1-c1,c1+2.*c2+c3-a1-2.*a2-a3)))*have;
+      vec4 o=texture2D(over,q); vec3 wire=mix(vec3(.013,.0115,.0105)+vec3(.62,.585,.53)*edge*.62,o.rgb,o.a*.94);
+      vec3 real=texture2D(map,q).rgb;
+      // where the light has passed, seen from the torch, so nearer panels keep their own trace
+      float k=1.-t; vec2 m0=vec2(w.x/(.4*k+t),(w.y-.24*k)/(.1*k+t)); float m=texture2D(mask,(m0-area.xy)/area.zw).r;
+      float past=smoothstep(.2,.8,m), lit=max(past,spot), show=mix(lit,1.-spot,done)*have, rim=max(disk*(1.-disk)*power,past*(1.-past)*(1.-disk)*(1.-done))*4.*have;
+      vec3 col=mix(wire*(.62+1.5*hot),real*(.34+.62*hot+.52*done),show)+vec3(1.,.13,.03)*rim*.5*(.4+power);
+      col*=near; if(echo>.5) gl_FragColor=vec4(col*.8,near*.17*pow(clamp(1.-q.y,0.,1.),2.2)); else gl_FragColor=vec4(col,1.);
+    }`;
+  const drawPlan = (px, plan) => {
+    const k = px[0] > 1000 ? .75 : px[0] > 500 ? .7 : 1.1, c = document.createElement('canvas'); c.width = px[0] * k; c.height = px[1] * k; const g = c.getContext('2d'), u = px[0] > 1000 ? 1.4 : px[0] > 500 ? 1.15 : .72; g.scale(k, k);
+    g.fillStyle = 'rgba(247,245,240,.16)'; const gap = 40 * u; for (let y = gap / 2; y < px[1]; y += gap) for (let x = gap / 2; x < px[0]; x += gap) g.fillRect(x, y, 2 * u, 2 * u);
+    plan.forEach(([x, y, w, h, name, pic]) => {
+      g.strokeStyle = 'rgba(247,245,240,.62)'; g.lineWidth = 2.6 * u; g.setLineDash(pic ? [] : [13 * u, 9 * u]); g.strokeRect(x + 2, y + 2, w - 4, h - 4); g.setLineDash([]);
+      if (pic) { g.strokeStyle = 'rgba(247,245,240,.2)'; g.lineWidth = 2 * u; g.beginPath(); g.moveTo(x, y); g.lineTo(x + w, y + h); g.moveTo(x + w, y); g.lineTo(x, y + h); g.stroke(); }
+      g.fillStyle = FIRE; [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].forEach(([a, b]) => g.fillRect(clamp(a, 5 * u, px[0] - 5 * u) - 5 * u, clamp(b, 5 * u, px[1] - 5 * u) - 5 * u, 10 * u, 10 * u));
+      g.font = `500 ${22 * u}px "JetBrains Mono", Consolas, monospace`; g.textAlign = 'left'; g.direction = 'ltr'; g.textBaseline = 'middle'; const lw = g.measureText(name).width + 20 * u, lh = 34 * u, ly = y > lh + 4 ? y - lh : y + 8 * u; g.fillRect(clamp(x, 0, px[0] - lw), ly, lw, lh); g.fillStyle = '#160a06'; g.fillText(name, clamp(x, 0, px[0] - lw) + 10 * u, ly + lh / 2 + u);
+    });
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+  };
+  const groups = SETS.map((s, i) => {
+    const g = new THREE.Group(), tint = new THREE.Color(s.tint), c = document.createElement('canvas'); c.width = 512; c.height = 224; const pen = c.getContext('2d'); pen.fillRect(0, 0, 512, 224); const mask = new THREE.CanvasTexture(c), done = { value: 0 }, near = { value: 1 }, points = [], parts = [];
+    s.panels.forEach((q) => {
+      const p = standing(q.w, q.h, q.r, .045), own = { map: { value: dark }, over: { value: dark }, mask: { value: mask }, texel: { value: new THREE.Vector2(1 / q.px[0], 1 / q.px[1]).multiplyScalar(q.px[0] > 1000 ? 1 : .8) }, tint: { value: tint }, area: { value: new THREE.Vector4(MASK.x, MASK.y, MASK.w, MASK.h) }, done, near, have: { value: 0 }, ...U };
+      const mat = new THREE.ShaderMaterial({ uniforms: { ...own, echo: { value: 0 } }, vertexShader: VERT, fragmentShader: FRAG }), twin = new THREE.ShaderMaterial({ uniforms: { ...own, echo: { value: 1 } }, vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, side: THREE.DoubleSide });
+      p.g.children[1].material = mat; p.g.children[0].castShadow = true; p.under.children[0].material = twin; const yaw = DIR * (q.yaw || 0); p.g.position.set(DIR * q.x, q.y, q.z); p.under.position.set(DIR * q.x, -q.y, q.z); p.g.rotation.y = p.under.rotation.y = yaw; g.add(p.g, p.under);
+      const t = 1 - q.z / TZ, kx = .4 * (1 - t) + t, ky = .1 * (1 - t) + t; for (let a = 0; a < 9; a++) for (let b = 0; b < 6; b++) points.push([(DIR * q.x + (a / 8 - .5) * q.w * .94) / kx, (q.y + (b / 5 - .5) * q.h * .92 - .24 * (1 - t)) / ky, 0]);
+      parts.push({ q, own, set(tx) { tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; own.map.value = tx; this.at = 0; }, at: -1 });
+    });
+    const aura = new THREE.Mesh(new THREE.PlaneGeometry(10, 6.4), new THREE.MeshBasicMaterial({ map: halo, color: tint, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 })); aura.position.set(0, SY + .1, -1.1); g.add(aura);
+    const xs = points.map((p) => p[0]), ys = points.map((p) => p[1]); g.position.x = DIR * i * GAP; room.add(g);
+    return { s, g, pen, mask, done, near, points, parts, aura, asked: false, seen: 0, run: 0, over: false, mid: s.panels.reduce((m, q) => [Math.min(m[0], DIR * q.x - q.w / 2), Math.max(m[1], DIR * q.x + q.w / 2)], [9, -9]).reduce((a, b) => a + b) / 2, box: [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)] };
+  });
+  const load = (i) => { const o = groups[i]; if (!o || o.asked) return; o.asked = true; typeReady.then(() => o.parts.forEach((p) => { p.own.over.value = drawPlan(p.q.px, p.q.plan); })); o.parts.forEach((p) => picture(p.q.src, p)); };
+
+  /* the torch itself, its beam, and the dust it finds in the air */
+  const handle = new THREE.Group(), rubber = new THREE.MeshPhysicalMaterial({ color: '#191614', roughness: .48, metalness: .5, clearcoat: .4, envMapIntensity: 2.6 }); handle.add(lathe([[0, -.7], [.066, -.7], [.074, -.68], [.074, -.06], [.09, .02], [.132, .16], [.138, .26], [.12, .262], [.112, .2], [0, .18]], rubber));
+  for (let i = 0; i < 9; i++) { const r = bit(new THREE.TorusGeometry(.0745, .006, 8, 48), rubber, 0, -.62 + i * .05, 0); r.rotation.x = Math.PI / 2; handle.add(r); } { const r = bit(new THREE.TorusGeometry(.134, .009, 10, 60), lacquer, 0, .17, 0); r.rotation.x = Math.PI / 2; handle.add(r, bit(new RoundedBoxGeometry(.05, .1, .03, 3, .012), lacquer, 0, -.1, .078)); }
+  const lens = bit(new THREE.CircleGeometry(.112, 40), new THREE.MeshBasicMaterial({ color: '#000' }), 0, .215, 0); lens.rotation.x = -Math.PI / 2; handle.add(lens); room.add(handle);
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 64, 1, true).translate(0, .5, 0), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: U,
+    vertexShader: 'uniform float R; varying float y; varying float f; void main(){ y=uv.y; float r=mix(.11,R,y); vec3 p=vec3(position.x*r,position.y,position.z*r); vec4 v=modelViewMatrix*vec4(p,1.); vec3 n=normalize((modelViewMatrix*vec4(position.x,0.,position.z,0.)).xyz); f=abs(dot(n,normalize(-v.xyz))); gl_Position=projectionMatrix*v; }',
+    fragmentShader: 'uniform float power; varying float y; varying float f; void main(){ gl_FragColor=vec4(vec3(1.,.87,.7)*power*pow(clamp(f,0.,1.),2.4)*mix(.2,.018,sqrt(clamp(y,0.,1.))),1.); }' })); beam.frustumCulled = false; room.add(beam);
+  const dust = (() => { const n = touch ? 160 : 320, p = new Float32Array(n * 3), k = new Float32Array(n); for (let i = 0; i < n; i++) { p.set([(Math.random() - .5) * 6.4, Math.random() * 2.9, Math.random() * 3.5], i * 3); k[i] = Math.random(); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('k', new THREE.BufferAttribute(k, 1));
+    const m = new THREE.Points(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { ...U, px: { value: 1 } }, vertexShader: 'uniform vec3 S,T; uniform float R,power,clock,px; attribute float k; varying float a; void main(){ vec3 p=position+vec3(sin(clock*.21+k*40.)*.22,sin(clock*.17+k*70.)*.16,cos(clock*.13+k*30.)*.2); float t=(p.z-T.z)/(S.z-T.z); float d=length(p.xy-mix(T,S,t).xy)/max(.02,mix(.11,R,t)); a=power*(1.-smoothstep(.55,1.,d))*(.25+.75*k); vec4 v=modelViewMatrix*vec4(p,1.); gl_Position=projectionMatrix*v; gl_PointSize=px*(.012+.016*k)/-v.z; }', fragmentShader: 'varying float a; void main(){ float d=length(gl_PointCoord-.5); gl_FragColor=vec4(vec3(1.,.9,.76)*a*smoothstep(.5,.1,d)*.8,1.); }' })); m.frustumCulled = false; room.add(m); return m; })();
+
+  let midX = groups[0].mid, to = 0, at = 0, from = 0, turnAt = -9, clockNow = 0, lastHand = -9, wake = -1, last = 0, told = '';
+  const goal = new THREE.Vector3(0, 1.2, 0), ray = new THREE.Raycaster(), spotOn = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), P2 = new THREE.Vector2(), UP = new THREE.Vector3(0, 1, 0), dirV = new THREE.Vector3(), hit = new THREE.Vector3();
+  const tell = () => { const o = groups[to], w = o.over ? (touch ? 'هذه هي النسخة الحقيقية. مرّر إصبعك لترى الرسم تحتها.' : 'هذه هي النسخة الحقيقية. حرّك الكشّاف لترى الرسم تحتها.') : (touch ? 'مرّر إصبعك على الرسم.' : 'حرّك الكشّاف على الرسم.'); if (w !== told) { told = w; torchNote.textContent = w; } };
+  const words6 = () => { sets.forEach((s, i) => { s.classList.toggle('is-on', i === to); s.classList.toggle('is-past', i < to); s.inert = i !== to; }); setBtns.forEach((b, i) => b.setAttribute('aria-current', String(i === to))); const b = setBtns[to], bar = b.parentElement; if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: b.offsetLeft - bar.clientWidth / 2 + b.offsetWidth / 2, behavior: calm ? 'auto' : 'smooth' }); tell(); };
+  const go = (i) => { if (i === to) return; from = at; to = i; turnAt = clockNow; lastHand = clockNow - 1.2; load(i); load((i + 1) % groups.length); words6(); };
+  setBtns.forEach((b, i) => b.addEventListener('click', () => go(i))); words6();
+  const point = (e) => { if (e.target.closest?.('a, button')) return; const r = stage6.getBoundingClientRect(); P2.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); ray.setFromCamera(P2, cam); if (ray.ray.intersectPlane(spotOn, hit)) { goal.set(clamp(hit.x, -3.1, 3.1), clamp(hit.y, .1, 2.8), 0); lastHand = clockNow; } };
+  stage6.addEventListener('pointermove', point, { passive: true }); stage6.addEventListener('pointerdown', point, { passive: true });
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); load(0); setTimeout(() => load(1), 1500); } }, { rootMargin: '900px' }).observe(stage6);
+
+  function draw(time) {
+    const dt = clamp(time - last, 0, .1); if (time - last > .5) wake = time + .25; last = clockNow = time; U.clock.value = time;
+    const turnT = calm ? 1 : clamp((time - turnAt) / .95); at = mix(from, to, ease(turnT)); const o = groups[to], ready = o.parts[0].at >= 0;
+    // it goes dark as the section leaves, so the light is off before the next scene starts
+    const b = restEl.getBoundingClientRect().bottom - vh, off = clamp(b / Math.max(1, $('.rest-foot').offsetHeight * .8)), lampOn = calm ? 1 : shop.strike(time - wake, true), dip = turnT < 1 ? Math.pow(Math.abs(turnT * 2 - 1), 2) : 1, free = time - lastHand > (o.over ? 3.4 : 2.2);
+    const R = U.R.value = tall ? .66 : .74, [x0, x1, y0, y1] = o.box;
+    if (free && turnT >= 1 && ready) {
+      if (o.over) goal.set(mix(x0, x1, .5) + (x1 - x0) * .36 * Math.sin(time * .43), mix(y0, y1, .5) + (y1 - y0) * .26 * Math.sin(time * .71), 0);
+      else { o.run += dt / (o.s.posts && tall ? 6.4 : 4.6); const rows = Math.max(2, Math.round((y1 - y0) / (R * 1.12))), k = Math.min(.999, o.run) * rows, row = Math.floor(k), f = ease(k - row); goal.set(mix(x0 + R * .4, x1 - R * .4, row % 2 ? 1 - f : f), mix(y1 - R * .55, y0 + R * .55, clamp((row + clamp((k - row - .8) / .4) ) / (rows - 1))), 0); if (o.run > 1.04) o.seen = 1; }
+    }
+    const S = U.S.value, T = U.T.value; S.lerp(goal, 1 - Math.exp(-dt * (free ? 7 : 13))); T.set(S.x * .4, .24 + S.y * .1, TZ);
+    const quiet = calm && free ? 0 : 1, power = U.power.value = lampOn * off * dip * quiet;
+    groups.forEach((q, i) => {
+      const d = i - at; q.g.visible = Math.abs(d) < .97; if (!q.g.visible) return; q.g.position.x = DIR * d * GAP; q.near.value = off * (1 - clamp(Math.abs(d) * 1.4)); q.g.rotation.y = -DIR * d * .5;
+      q.parts.forEach((p) => { if (p.at >= 0) { p.at = Math.min(1, p.at + dt * 1.6); p.own.have.value = p.at; } });
+      q.done.value = clamp(q.done.value + (q.over ? dt * 1.15 : 0)); const lit = ease(q.done.value); q.aura.material.opacity = .26 * lit * q.near.value;
+    });
+    if (ready && !o.over && turnT >= 1 && power > .5) {
+      const X = (S.x - MASK.x) / MASK.w * 512, Y = (1 - (S.y - MASK.y) / MASK.h) * 224, r = R / MASK.w * 512, l = o.pen.createRadialGradient(X, Y, r * .84, X, Y, r); l.addColorStop(0, '#fff'); l.addColorStop(1, '#000'); o.pen.globalCompositeOperation = 'lighten'; o.pen.fillStyle = l; o.pen.fillRect(X - r, Y - r, r * 2, r * 2); o.mask.needsUpdate = true;
+      let n = 0; o.points.forEach((p) => { if (!p[2] && Math.hypot(p[0] - S.x, p[1] - S.y) < R * .8) p[2] = 1; n += p[2]; }); o.seen = Math.max(o.seen, n / o.points.length);
+      if (o.seen > .93) { o.over = true; tell(); stage6.classList.add('has-real'); }
+    }
+    if (calm && ready && !o.over) { o.over = true; o.done.value = 1; tell(); }
+    lamp.position.copy(T); lamp.target.position.copy(S); lamp.angle = Math.atan(R / (T.z - S.z)) * 1.06; lamp.intensity = 190 * power; dirV.copy(S).sub(T); const len = dirV.length(); dirV.normalize(); handle.position.copy(T).addScaledVector(dirV, -.2); handle.quaternion.setFromUnitVectors(UP, dirV); beam.position.copy(T); beam.quaternion.copy(handle.quaternion); beam.scale.set(1, len, 1); lens.material.color.setRGB(5 * power, 4.3 * power, 3.4 * power); handle.visible = off > .02;
+    pointer.x += (pointer.tx - pointer.x) * .05; pointer.y += (pointer.ty - pointer.y) * .05;
+    const wide = !portrait, fit = wide ? Math.max(1, 1.62 / (vw / vh)) : Math.max(1.1, .95 / (vw / vh)); cam.aspect = vw / vh; midX += (o.mid - midX) * (1 - Math.exp(-dt * 4)); cam.position.set(midX * 1.15 + pointer.x * .12, 1.5 - pointer.y * .05, 8.6 * fit); cam.lookAt(midX, wide ? 1.16 : 1.3, 0); cam.setViewOffset(vw, vh, DIR * (wide ? .165 : .0) * vw, (wide ? -.012 : .165) * vh, vw, vh); cam.updateMatrixWorld(); dust.material.uniforms.px.value = vh * renderer.getPixelRatio() * 1.9;
+    if (power > .01) renderer.shadowMap.needsUpdate = true; view.scene = room; view.camera = cam; composer.render(); view.scene = scene; view.camera = camera;
+  }
+  return { draw, go, room, cam, groups, load, get at() { return to; }, show(i, over) { load(i); from = at = to = i; turnAt = -9; words6(); if (over) { const o = groups[i]; o.over = true; o.done.value = 1; } } };
+})();
+
+/* ================= your project file: an open folder on a lit desk ================= */
+const fileEl = $('#faq'), stage7 = $('#stage7');
+const folder = (() => {
+  const F = window.kodeaFile, desk = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 60), tall = innerWidth < 900; desk.background = new THREE.Color('#0c0b0b'); desk.environment = scene.environment; desk.environmentIntensity = .3; desk.add(cam);
+  const PW = 2.1, PD = 2.9, LW = 2.36, LD = 3.24, XP = -DIR * 1.23, XC = DIR * 1.23, TOP = .112, HINGE = -PD / 2 + .3, W = 840, H = 1160, K = tall ? 1 : 1.35, INKY = '#120d0a', IVY = '#f5efe4', MARK = '#ffa88f';
+  const lie = (geo) => geo.rotateX(-Math.PI / 2), add = (geo, mat, x, y, z, o = desk) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; o.add(m); return m; };
+  const art = (w, h, paint, k = 1) => { const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k); const g = c.getContext('2d', { willReadFrequently: false }), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const go = (...a) => { g.setTransform(k, 0, 0, k, 0, 0); const r = paint(g, w, h, ...a); t.needsUpdate = true; return r; }; return { c, g, t, go }; };
+  const seeded = (n) => () => (n = (n * 16807) % 2147483647) / 2147483647;
+
+  /* the desk: walnut boards */
+  const wood = art(1024, 1024, (g) => { const r = seeded(11); for (let b = 0; b < 4; b++) { const y0 = b * 256, tone = r(); g.fillStyle = `rgb(${66 + tone * 16},${41 + tone * 11},${27 + tone * 8})`; g.fillRect(0, y0, 1024, 256); g.save(); g.beginPath(); g.rect(0, y0, 1024, 256); g.clip(); const knot = r() * 1024, ky = y0 + 60 + r() * 130;
+    for (let i = 0; i < 95; i++) { const y = y0 + r() * 256, a = r(); g.strokeStyle = a > .5 ? `rgba(20,10,5,${.05 + r() * .2})` : `rgba(190,128,84,${.03 + r() * .1})`; g.lineWidth = .6 + r() * 2.4; g.beginPath(); for (let x = 0; x <= 1024; x += 32) { const d = Math.exp(-Math.pow((x - knot) / 150, 2)), yy = y + Math.sin(x / 1024 * Math.PI * 2 + b) * 5 + d * Math.sign(y - ky) * 24 * Math.exp(-Math.abs(y - ky) / 60); x ? g.lineTo(x, yy) : g.moveTo(x, yy); } g.stroke(); }
+    g.restore(); g.fillStyle = 'rgba(8,4,2,.75)'; g.fillRect(0, y0, 1024, 2.4); g.fillStyle = 'rgba(230,170,120,.12)'; g.fillRect(0, y0 + 2.4, 1024, 1.6); } }); wood.go(); wood.t.wrapS = wood.t.wrapT = THREE.RepeatWrapping; wood.t.repeat.set(3.4, 3);
+  add(lie(new THREE.PlaneGeometry(22, 14)), new THREE.MeshPhysicalMaterial({ map: wood.t, bumpMap: wood.t, bumpScale: 1.6, roughness: .5, clearcoat: .22, clearcoatRoughness: .35, envMapIntensity: .8 }), 0, 0, 0).castShadow = false;
+
+  /* the folder: two leaves of heavy orange board, a spine and a tab */
+  const grain = art(256, 256, (g) => { const r = seeded(5); g.fillStyle = '#808080'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${r() > .5 ? '255,255,255' : '0,0,0'},${r() * .16})`; g.fillRect(r() * 256, r() * 256, 1 + r() * 3, 1); } }); grain.go(); grain.t.wrapS = grain.t.wrapT = THREE.RepeatWrapping; grain.t.repeat.set(1.6, 1.6); grain.t.colorSpace = THREE.NoColorSpace;
+  const board = new THREE.MeshPhysicalMaterial({ color: '#d63d1d', roughness: .62, bumpMap: grain.t, bumpScale: .5, clearcoat: .12, clearcoatRoughness: .5, envMapIntensity: .5 }), leaf = () => lie(new THREE.ExtrudeGeometry(roundRect(LW, LD, .08), { depth: .022, bevelEnabled: true, bevelSize: .006, bevelThickness: .006, bevelSegments: 2, curveSegments: 12 }));
+  add(leaf(), board, XP, .01, 0); const cover = new THREE.Group(); cover.position.set(DIR * .05, .012, 0); cover.rotation.z = DIR * .028; desk.add(cover); add(leaf(), board, XC - DIR * .05, 0, 0, cover); add(lie(new THREE.PlaneGeometry(.1, LD - .1)), board, 0, .03, 0);
+  add(new RoundedBoxGeometry(PW, .06, PD, 3, .008), new THREE.MeshStandardMaterial({ color: '#e6dfd2', roughness: .9 }), XP, .076, 0);
+  // a thin stack shows its edges
+  for (let i = 0; i < 3; i++) { const s = add(lie(new THREE.PlaneGeometry(PW, PD)), new THREE.MeshStandardMaterial({ color: '#ece5d8', roughness: .9 }), XP + (i - 1) * .012, .107 + i * .0008, (i - 1) * .01); s.rotation.y = (i - 1) * .006; s.castShadow = false; }
+  const steel = new THREE.MeshPhysicalMaterial({ color: '#cfc7bc', metalness: 1, roughness: .26, envMapIntensity: 2.4 });
+  { const z = HINGE - .13; add(new RoundedBoxGeometry(1.02, .012, .085, 3, .005), steel, XP, TOP + .02, z); [-.4, .4].forEach((x) => { add(new THREE.CylinderGeometry(.05, .05, .02, 28), steel, XP + x, TOP + .028, z); add(new RoundedBoxGeometry(.3, .008, .05, 2, .003), steel, XP + x * .62, TOP + .04, z); }); }
+
+  /* a page is laid out from the words in the document */
+  const X = (x) => RTL ? W - x : x, inkFont = (w, s) => `${w} ${s}px ${RTL ? 'Alexandria' : 'Inter, Alexandria'}`;
+  const words = (runs) => { const o = []; let glue = false; runs.forEach(([s, m]) => { const parts = s.split(/\s+/); parts.forEach((p, i) => { if (i > 0) glue = false; if (!p) return; if (glue && o.length) o[o.length - 1].push([p, m]); else o.push([[p, m]]); glue = true; }); }); return o; };
+  const flow = (g, runs, x, y, width, size, weight, lead, color, draw = true) => { // returns the next y and the marked stretches
+    g.font = inkFont(weight, size); g.direction = RTL ? 'rtl' : 'ltr'; g.textAlign = RTL ? 'right' : 'left'; g.textBaseline = 'alphabetic'; const gap = g.measureText(' ').width, bands = []; let cx = 0, band = null; const shut = () => { if (band) bands.push(band); band = null; };
+    words(runs).forEach((w) => { const ws = w.map(([p]) => g.measureText(p).width), all = ws.reduce((a, b) => a + b, 0); if (cx && cx + all > width) { shut(); cx = 0; y += lead; } w.forEach(([p, m], i) => { if (draw) { g.fillStyle = color; g.fillText(p, X(x + cx), y); } if (m) { if (band && band.y === y) band.b = x + cx + ws[i]; else { shut(); band = { a: x + cx, b: x + cx + ws[i], y, s: size }; } } else shut(); cx += ws[i]; }); cx += gap; });
+    shut(); return [y + lead, bands]; };
+  const line = (g, x1, x2, y, c = 'rgba(35,28,23,.16)', t = 2) => { g.fillStyle = c; g.fillRect(Math.min(X(x1), X(x2)), y, Math.abs(x2 - x1), t); }, text = (g, s, x, y, size, weight, color, end) => { g.font = inkFont(weight, size); g.direction = RTL ? 'rtl' : 'ltr'; g.textAlign = RTL !== !!end ? 'right' : 'left'; g.fillStyle = color; g.fillText(s, X(x), y); };
+  const paper = (g) => { g.fillStyle = IVY; g.fillRect(0, 0, W, H); const r = seeded(3); for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(120,96,70,${r() * .05})`; g.fillRect(r() * W, r() * H, 2 + r() * 16, 1.4); } };
+  const tickMark = (g, x, y, s, c) => { g.strokeStyle = c; g.lineWidth = s * .2; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(x - s * .5, y); g.lineTo(x - s * .12, y + s * .38); g.lineTo(x + s * .62, y - s * .5); g.stroke(); };
+  const M = 74, FOOT = H - 150;
+  const page = (g, _w, _h, id) => {
+    paper(g); const small = tall ? 29 : 28; let bands = [];
+    if (id < 0) { // the cover sheet
+      text(g, 'ملف مشروعك', M, 330, 76, 700, INKY); const name = window.kodeaFor?.name || '', rows = [['الاسم', name], ['وضعنا الآن', F.stand < 0 ? '' : F.standText()], ['التاريخ', new Date().toLocaleDateString(RTL ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' })]];
+      rows.forEach(([a, b], i) => { const y = 480 + i * 118; text(g, a, M, y, 30, 500, '#5b5046'); if (b) text(g, b, M + 220, y, 36, 700, INKY); line(g, M + 210, W - M, y + 20); });
+      flow(g, [['اختر وضعك الآن، فنبدأ بالأسئلة التي تهمّك.', false]], M, tall ? 860 : 900, W - M * 2, 36, 500, 60, '#2e2620'); return bands;
+    }
+    const q = F.read(id), n = F.order.indexOf(id) + 1; text(g, digits7(n) + ' من ' + digits7(F.order.length), W - M, 214, small, 500, '#5b5046', true); text(g, 'ملف مشروعك', M, 214, small, 500, '#5b5046'); line(g, M, W - M, 242);
+    let [y] = flow(g, [[q.ask, false]], M, 336, W - M * 2, 56, 700, 80, INKY); const size = tall ? 40 : 37; [y, bands] = flow(g, q.runs, M, y + 22, W - M * 2, size, 500, size * 1.78, '#221a15');
+    if (tall) return bands; line(g, M, W - M, FOOT - 46); const on = F.picked.includes(id), bx = X(M + 22), by = FOOT + 14; g.strokeStyle = on ? FIRE : '#8b7e70'; g.lineWidth = 4; g.beginPath(); g.roundRect(bx - 21, by - 21, 42, 42, 9); g.stroke(); if (on) tickMark(g, bx, by, 34, FIRE); text(g, 'هذا السؤال يهمّني', M + 62, FOOT + 27, 30, 600, INKY); text(g, 'اقلب الصفحة', W - M, FOOT + 27, 27, 500, '#5b5046', true); return bands;
+  };
+  const digits7 = (n) => RTL ? String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]) : String(n);
+  const bake = (g, bands) => { g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = MARK; bands.forEach((b) => { g.beginPath(); g.roundRect(Math.min(X(b.a - 9), X(b.b + 9)), b.y - b.s * .92, b.b - b.a + 18, b.s * 1.3, 7); g.fill(); }); g.restore(); };
+  const under = art(W, H, page, K), over = art(W, H, page, K), flatMat = (t) => new THREE.MeshStandardMaterial({ map: t, roughness: .86, envMapIntensity: .5 });
+  add(lie(new THREE.PlaneGeometry(PW, PD)), flatMat(under.t), XP, TOP, 0).castShadow = false;
+
+  /* the sheet that turns: it bends from the free end and goes over the fastener */
+  const NX = 6, NY = 26, LEN = PD / 2 - HINGE, sheetGeo = new THREE.PlaneGeometry(PW, LEN, NX, NY), sp = sheetGeo.attributes.position; { const uv = sheetGeo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setY(i, uv.getY(i) * LEN / PD); }
+  const back = new THREE.MeshStandardMaterial({ color: '#ece4d6', emissive: '#e8c79a', emissiveIntensity: .13, roughness: .9, side: THREE.BackSide }), front = flatMat(over.t), turn = new THREE.Group(); front.side = THREE.FrontSide; turn.add(new THREE.Mesh(sheetGeo, front), new THREE.Mesh(sheetGeo, back)); turn.children.forEach((m) => { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; }); turn.children[0].castShadow = false; turn.position.set(XP, TOP + .004, HINGE); turn.visible = false; desk.add(turn);
+  const bend = (t) => { const ds = LEN / NY; for (let i = 0; i <= NX; i++) { let y = 0, z = 0; const x = i / NX - .5, lag = x * DIR * .1; for (let j = 0; j <= NY; j++) { const s = j / NY, a = Math.PI * 1.04 * ease(clamp(t * 1.62 - (1 - s) * .5 + lag * s * Math.sin(Math.PI * clamp(t)))); if (j) { y += Math.sin(a) * ds; z += Math.cos(a) * ds; } sp.setXYZ(j * (NX + 1) + i, x * PW, y, z); } } sp.needsUpdate = true; sheetGeo.computeVertexNormals(); const away = ease(clamp((t - .72) / .28)); turn.position.z = HINGE - away * 2.4; turn.position.y = TOP + .004 + away * .5; };
+
+  /* strokes of the highlighter, and the pen that makes them */
+  const stroke = art(256, 48, (g) => { g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 48); g.fillStyle = MARK; g.beginPath(); g.roundRect(2, 2, 252, 44, 7); g.fill(); const r = seeded(9); for (let i = 0; i < 9; i++) { g.fillStyle = `rgba(255,140,110,${.08 + r() * .14})`; g.fillRect(2, 3 + r() * 40, 252, 1 + r() * 4); } }); stroke.go();
+  const strips = Array.from({ length: 7 }, () => { const m = new THREE.Mesh(lie(new THREE.PlaneGeometry(1, 1)), new THREE.MeshBasicMaterial({ map: stroke.t, transparent: true, blending: THREE.MultiplyBlending, premultipliedAlpha: true, depthWrite: false, toneMapped: false })); m.visible = false; m.renderOrder = 2; desk.add(m); return m; });
+  const pen = new THREE.Group(); { const body = new THREE.MeshPhysicalMaterial({ color: '#1b1816', roughness: .34, clearcoat: .8, clearcoatRoughness: .15, envMapIntensity: 1.6 }), tip = new THREE.MeshStandardMaterial({ color: '#ff5a38', roughness: .7 }); pen.add(lathe([[0, 0], [.024, .004], [.03, .05], [.034, .09]], tip), lathe([[.034, .085], [.05, .1], [.056, .17], [.078, .23], [.082, .3], [.082, 1.12], [.07, 1.17], [0, 1.175]], body), lathe([[.0835, .34], [.0835, .4]], lacquer), lathe([[.0835, 1.0], [.0835, 1.1]], lacquer)); pen.traverse((o) => { o.castShadow = true; }); desk.add(pen); }
+  const UP = new THREE.Vector3(0, 1, 0), leanWrite = new THREE.Quaternion().setFromUnitVectors(UP, new THREE.Vector3(.42, .72, .52).normalize()), rest = { p: new THREE.Vector3(DIR > 0 ? 1.0 : -2.2, .125, 1.27), q: new THREE.Quaternion().setFromUnitVectors(UP, new THREE.Vector3(.97, 0, -.16).normalize()) }; pen.position.copy(rest.p); pen.quaternion.copy(rest.q);
+
+  /* the list on the inside cover */
+  const LWp = 700, LHp = 930, list = art(LWp, LHp, (g) => {
+    const LX = (x) => RTL ? LWp - x : x, put = (s, x, y, size, weight, c) => { g.font = inkFont(weight, size); g.direction = RTL ? 'rtl' : 'ltr'; g.textAlign = RTL ? 'right' : 'left'; g.fillStyle = c; g.fillText(s, LX(x), y); }; g.fillStyle = '#fbf7ee'; g.fillRect(0, 0, LWp, LHp); g.fillStyle = 'rgba(35,28,23,.1)'; for (let y = 226; y < LHp - 40; y += 62) g.fillRect(50, y, LWp - 100, 1.6);
+    put('ما يهمّني', 56, 158, 50, 700, INKY); const items = F.picked.map((i) => F.read(i).ask); if (F.own) items.push(F.own); if (!items.length) { [['ضع علامة على ما يهمّك،', 212 + 62], ['وستجده هنا.', 212 + 124]].forEach(([s, y]) => put(s, 56, y, 32, 500, '#5b5046')); return; }
+    let size = 34, rows; const wrap = () => { g.font = inkFont(600, size); rows = items.map((s) => { const out7 = ['']; s.split(/\s+/).forEach((w) => { const t = out7[out7.length - 1], n = t ? t + ' ' + w : w; if (t && g.measureText(n).width > LWp - 170) out7.push(w); else out7[out7.length - 1] = n; }); return out7; }); return rows.flat().length; }; while (wrap() > 10 && size > 24) size -= 2;
+    let y = 274; rows.forEach((r) => { if (y > LHp - 70) return; tickMark(g, LX(74), y - 10, 28, FIRE); r.forEach((s) => { if (y < LHp - 40) put(s, 112, y, size, 600, INKY); y += 62; }); });
+  }, tall ? .8 : 1.1);
+  { const s = add(lie(new THREE.PlaneGeometry(1.86, 1.86 * LHp / LWp)), flatMat(list.t), XC - DIR * .02, .042, -.18, cover); s.rotation.y = -.035; const wire = new THREE.CatmullRomCurve3([[.05, 0, .16], [.05, 0, -.17], [-.05, 0, -.17], [-.05, 0, .2], [.085, 0, .2], [.085, 0, -.12]].map((p) => new THREE.Vector3(...p)), false, 'catmullrom', .3), c = add(new THREE.TubeGeometry(wire, 80, .009, 8), steel, XC + DIR * .5, .056, -1.36, cover); c.rotation.y = .08; }
+
+  // coffee, still warm
+  const mug = new THREE.Group(), glaze = new THREE.MeshPhysicalMaterial({ color: '#e9e2d6', roughness: .28, clearcoat: .8, clearcoatRoughness: .1, envMapIntensity: .7, side: THREE.DoubleSide }); mug.add(lathe([[0, .02], [.3, .02], [.52, .05], [.54, .075], [.32, .05], [0, .05]], glaze), lathe([[0, .06], [.22, .06], [.3, .14], [.33, .34], [.335, .46], [.315, .46], [.31, .34], [.27, .16], [0, .1]], glaze)); { const c = new THREE.Mesh(lie(new THREE.CircleGeometry(.313, 48)), new THREE.MeshPhysicalMaterial({ color: '#2a1307', roughness: .12, clearcoat: 1, envMapIntensity: 1.4 })); c.position.y = .39; const h = new THREE.Mesh(new THREE.TorusGeometry(.13, .032, 12, 40, Math.PI * 1.25), glaze); h.position.set(-DIR * .36, .27, 0); h.rotation.z = DIR > 0 ? Math.PI * .37 : -Math.PI * .62; mug.add(c, h); } mug.traverse((o) => { o.castShadow = o.receiveShadow = true; }); mug.position.set(-DIR * 3.02, 0, -1.08); desk.add(mug);
+
+  /* window light across the desk */
+  const gobo = art(512, 512, (g) => { g.fillStyle = '#5c5148'; g.fillRect(0, 0, 512, 512); g.filter = 'blur(9px)'; g.translate(256, 256); g.rotate(-.16); g.fillStyle = '#fff'; for (let a = -1; a < 2; a++) for (let b = -2; b < 2; b++) g.fillRect(a * 138 - 60, b * 118 + 8, 122, 102); }); gobo.go();
+  const lamp = new THREE.SpotLight('#ffdfb8', 0, 20, .5, .7, 1.4); lamp.position.set(-DIR * 3.6, 7.4, -3.6); lamp.target.position.set(-DIR * .2, 0, .05); lamp.map = gobo.t; lamp.castShadow = true; lamp.shadow.mapSize.set(touch ? 1024 : 2048, touch ? 1024 : 2048); lamp.shadow.camera.near = 3; lamp.shadow.camera.far = 14; lamp.shadow.bias = -.0004; lamp.shadow.normalBias = .012; lamp.shadow.radius = 4; desk.add(lamp, lamp.target);
+  const fill = new THREE.DirectionalLight('#cfd8ea', 0); fill.position.set(DIR * 4, 5, 5); desk.add(fill);
+
+  let now = -1, wait = null, flip = null, bands = [], total = 0, ink = 0, seen = new Set([-1]), last = 0, shownAt = -1, idle = true, stay = 0, listAt = 0, lit = 0, still = 0; const V3 = new THREE.Vector3(), tipP = new THREE.Vector3(), rank = (i) => F.order.indexOf(i);
+  const world = (x, y) => V3.set(XP + (X(x) / W - .5) * PW, TOP + .003, (y / H - .5) * PD);
+  const settlePage = (id) => { bands = under.go(id); total = bands.reduce((s, b) => s + b.b - b.a + 18, 0); ink = seen.has(id) || calm ? total : -260; now = id; lay(); };
+  const lay = () => { let left = Math.max(ink, 0); strips.forEach((m, i) => { const b = bands[i]; m.visible = !!b && left > 0; if (!m.visible) return; const full = b.b - b.a + 18, w = Math.min(full, left); left -= full; world(b.a - 9 + w / 2, b.y - b.s * .27); m.position.copy(V3); m.scale.set(w / W * PW, 1, b.s * 1.3 / H * PD); }); };
+  const open = (id) => {
+    if (flip) { wait = id; return; } if (id === now) return; if (calm) { settlePage(id); seen.add(id); return; }
+    const on = rank(id) > rank(now) || now < 0; if (on) { over.g.setTransform(K, 0, 0, K, 0, 0); over.g.drawImage(under.c, 0, 0, W, H); if (ink > 0) bake(over.g, bands); over.t.needsUpdate = true; settlePage(id); ink = seen.has(id) ? total : -520; }
+    else { const b = over.go(id); bake(over.g, b); seen.add(id); strips.forEach((m) => { m.visible = m.visible; }); }
+    flip = { on, t: on ? 0 : 1, id }; bend(flip.t); turn.visible = true;
+  };
+  F.watch = (what, id) => { idle = false; if (what === 'page') open(id); if (what === 'stand') { if (now < 0 && !flip && !calm) { under.go(-1); stay = last + .75; wait = F.order[0]; } else { seen = new Set([-1]); open(F.order[0]); if (!flip) under.go(now); } } if (what === 'tick' || what === 'own') { if (what === 'tick' && now >= 0) under.go(now); listAt = 1; } };
+  const lateType = () => { under.go(now); list.go(); }; typeReady.then(() => { settlePage(now); list.go(); }); document.fonts.ready.then(lateType);
+
+  // the page itself can be turned and ticked with a finger or the mouse
+  const ray = new THREE.Raycaster(), P2 = new THREE.Vector2(), top7 = new THREE.Plane(UP, -TOP), at7 = (e) => { const r = stage7.getBoundingClientRect(); P2.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); ray.setFromCamera(P2, cam); if (!ray.ray.intersectPlane(top7, V3)) return null; const u = (V3.x - XP) / PW + .5, v = V3.z / PD + .5; return u < 0 || u > 1 || v < 0 || v > 1 ? null : [RTL ? W - u * W : u * W, v * H]; };
+  let down = null; const free = (e) => !e.target.closest('a, button, input, summary');
+  stage7.addEventListener('pointerdown', (e) => { down = e.button || !free(e) ? null : { x: e.clientX, y: e.clientY }; });
+  stage7.addEventListener('pointerup', (e) => { if (!down) return; const dx = e.clientX - down.x, dy = e.clientY - down.y; down = null; if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) { F.step(dx * DIR > 0 ? 1 : -1); return; } if (Math.hypot(dx, dy) > 9) return; const p = at7(e); if (!p) return; if (!tall && now >= 0 && p[1] > FOOT - 46 && p[0] < W * .62) F.tick(now); else F.step(1); });
+  if (!touch) stage7.addEventListener('pointermove', (e) => { stage7.classList.toggle('is-page', free(e) && !!at7(e)); }, { passive: true });
+
+  function draw(time) {
+    const dt = clamp(time - last, 0, .05); last = time; if (shownAt < 0) shownAt = time;
+    const r = fileEl.getBoundingClientRect(), near = clamp(1.25 - Math.max(r.top, 0) / vh * 1.1); lit += ((calm ? 1 : near) - lit) * (1 - Math.exp(-dt * 5)); lamp.intensity = 78 * lit; fill.intensity = .3 * lit;
+    if (r.top > vh * .35) shownAt = time; if (idle && !calm && time - shownAt > 3.4) { idle = false; F.go(F.order[0]); }
+    if (wait !== null && !flip && time > stay) { const id = wait; wait = null; open(id); }
+    if (flip) { flip.t += dt / 1.05 * (flip.on ? 1 : -1); bend(clamp(flip.t)); if (flip.t >= 1 || flip.t <= 0) { turn.visible = false; if (!flip.on) settlePage(flip.id); flip = null; } }
+    if (listAt) { listAt = 0; list.go(); }
+    // the pen comes in, marks the sentence, and goes back to its place
+    const busy = now >= 0 && ink < total && !(flip && flip.t < .55) && !(flip && !flip.on); let aim = rest.p, turnTo = rest.q;
+    if (busy) { ink = Math.min(total, ink + dt * (ink < 0 ? 620 : 980)); lay(); if (ink >= total) seen.add(now); let k = Math.max(ink, 0), b = bands[0]; for (const q of bands) { b = q; const f = q.b - q.a + 18; if (k <= f) break; k -= f; } if (b) { world(b.a - 9 + Math.min(k, b.b - b.a + 18), b.y - b.s * .3); tipP.copy(V3); if (ink < 0) tipP.y += .5 * clamp(-ink / 260); aim = tipP; turnTo = leanWrite; } }
+    const speed = 1 - Math.exp(-dt * (busy && ink > 0 ? 26 : busy ? 9 : 5)); if (calm) { pen.position.copy(rest.p); pen.quaternion.copy(rest.q); } else { const d = pen.position.distanceTo(aim); pen.position.lerp(aim, speed); if (!busy && d > .3) pen.position.y += dt * 1.6; pen.quaternion.slerp(turnTo, speed); }
+    pointer.x += (pointer.tx - pointer.x) * .04; pointer.y += (pointer.ty - pointer.y) * .04;
+    // how large the page is on the glass, and where it sits, in both layouts
+    let per, cx, cy, tx, tilt; if (portrait) { const pw = Math.min(vw - 34, vh * .6 / 1.34), top = 148; per = pw / PW; cx = vw / 2; cy = top + pw * PD / PW * .49; tx = XP; tilt = .16; fileEl.style.setProperty('--page', Math.round(top + pw * PD / PW * .91) + 'px'); } else { per = Math.min(vw * .56 / 4.84, (vh - 120) / 3.18); cx = vw * (.5 - DIR * .183); cy = vh * .545; tx = 0; tilt = .34; }
+    const d = vh / (2 * Math.tan(Math.PI / 12) * per); cam.aspect = vw / vh; cam.position.set(tx + pointer.x * .22, Math.cos(tilt) * d, Math.sin(tilt) * d + pointer.y * .12); cam.lookAt(tx, 0, 0); cam.setViewOffset(vw, vh, vw / 2 - cx, vh / 2 - cy, vw, vh); cam.updateMatrixWorld();
+    const moving = !!flip || pen.position.distanceTo(rest.p) > .002; if (moving || still < 2) renderer.shadowMap.needsUpdate = true; still = moving ? 0 : still + 1; view.scene = desk; // shadows are drawn again only while something moves
+    view.camera = cam; composer.render(); view.scene = scene; view.camera = camera;
+  }
+  return { draw, desk, cam, get now() { return now; }, get busy() { return !!flip || wait !== null || (now >= 0 && ink < total); } };
 })();
 
 /* ---------- the brief: a sentence the visitor completes ---------- */
@@ -2461,19 +2752,20 @@ if (window.kodeaFor) { const b = window.kodeaFor; kit.kind = b.kind; kit.on = ne
 settle(0); size(); addEventListener('resize', size);
 typeReady.then(() => { settle(current); lateFonts.forEach((go) => go()); titles.forEach((o) => o.measure()); }); // fonts that arrived late
 let p = readScroll(), wv = readWorks(), sv = 0, bv = 0, last = 0, slow = 0, frames = 0, held = false, birth = -1;
-const skip = calm || p > 0.02, contactEl = $('#contact'), paperEl = $('#paper'), toolsEl = $('#tools'), FILMS = [{ el: film, at: stage }, { el: worksEl, at: stage2 }, { el: servEl, at: stage3 }, { el: buildEl, at: stage4 }, { el: frontEl, at: stage5 }]; let playing = FILMS[0], warmed = 0;
+const skip = calm || p > 0.02, contactEl = $('#contact'), paperEl = $('#paper'), toolsEl = $('#tools'), FILMS = [{ el: film, at: stage }, { el: worksEl, at: stage2 }, { el: servEl, at: stage3 }, { el: buildEl, at: stage4 }, { el: frontEl, at: stage5 }, { el: restEl, at: stage6 }, { el: fileEl, at: stage7 }]; let playing = FILMS[0], warmed = 0, heavy = 0;
 document.documentElement.classList.add('has-scene');
 // draw the later scenes once, unseen, so the first real look at them does not stutter
-function warm(n) { const [s, c] = [[hall, eye], [builder.yard, builder.cam], [shop.street, shop.cam]][n], hid = []; s.traverse((o) => { if (!o.visible) { hid.push(o); o.visible = true; } }); renderer.setRenderTarget(composer.renderTarget1); renderer.compile(s, c); renderer.setRenderTarget(null); hid.forEach((o) => { o.visible = false; }); }
+function warm(n) { const [s, c] = [[hall, eye], [builder.yard, builder.cam], [shop.street, shop.cam], [torch.room, torch.cam], [folder.desk, folder.cam]][n], hid = []; s.traverse((o) => { if (!o.visible) { hid.push(o); o.visible = true; } }); renderer.setRenderTarget(composer.renderTarget1); renderer.compile(s, c); renderer.setRenderTarget(null); hid.forEach((o) => { o.visible = false; }); }
 const markers = $$('.menu a[href^="#"]');
 function frame(now) {
   requestAnimationFrame(frame); if (held || document.body.classList.contains('menu-open')) return;
   const s = now / 1000, gapMs = now - last, dt = Math.min(100, gapMs); last = now; if (birth < 0) birth = s;
   // one canvas serves all three films; it changes hands while a solid section covers the window
-  const inView = FILMS.filter((f) => { const b = f.el.getBoundingClientRect(); f.top = b.top; return b.top < innerHeight && b.bottom > 0; }), seen = inView.findLast((f) => f.top <= .5) || inView[0], born = skip ? 9 : s - birth;
+  const dark6 = restEl.getBoundingClientRect().top <= .5, inView = FILMS.filter((f) => { const b = f.el.getBoundingClientRect(); f.top = b.top; if (dark6 && f === FILMS[1]) return false; // the torch room stands in front of the last project
+    return b.top < innerHeight && b.bottom > (f === FILMS[5] ? innerHeight - 1 : 0); }), seen = inView.findLast((f) => f.top <= .5) || inView[0], born = skip ? 9 : s - birth;
   if (born > 4) loadWork(0);
-  if (warmed < 3 && born > 4.4 + warmed) warm(warmed++);
-  [FILMS[1], FILMS[3]].forEach((f) => f.el.classList.toggle('is-waiting', f.el.getBoundingClientRect().top > .5));
+  if (warmed < 5 && born > 4.4 + warmed) warm(warmed++);
+  [FILMS[1], FILMS[3], FILMS[5]].forEach((f) => f.el.classList.toggle('is-waiting', f.el.getBoundingClientRect().top > .5));
   const orange = contactEl.getBoundingClientRect(), onOrange = orange.top + innerWidth * .07 < 40 && orange.bottom > 46;
   const sheetBox = paperEl.getBoundingClientRect(), onPaper = sheetBox.top + innerWidth * .07 < 40 && !onOrange && sheetBox.bottom > 46; handBack(dt / 1000); document.body.classList.toggle('on-paper', onPaper);
   if (seen !== FILMS[2]) setTone(onOrange ? 'fire' : onPaper ? 'light' : 'dark');
@@ -2482,9 +2774,12 @@ function frame(now) {
   document.body.classList.toggle('bar-off', filled || (orange.top < -innerHeight * .08 && orange.bottom > 70));
   if (!seen) return;
   if (seen !== playing) { playing = seen; seen.at.prepend(canvas); FILMS.forEach((f) => { if (f !== FILMS[0]) f.at.classList.toggle('is-ready', f === seen); }); if (seen === FILMS[1]) wv = readWorks(); if (seen === FILMS[2]) sv = readServ(); if (seen === FILMS[3]) bv = readBuild(); if (seen === FILMS[0]) p = readScroll(); }
+  if (heavy) { lighten(heavy); heavy = 0; } // just before drawing: a resized canvas is empty until the next frame
   if (snap) { snap = false; p = readScroll(); wv = readWorks(); sv = readServ(); bv = readBuild(); }
   if (seen === FILMS[1]) { const goal = readWorks(); wv = calm ? goal : wv + (goal - wv) * (1 - Math.exp(-dt / 140)); worksWords(wv); drawWorks(wv, s); }
   else if (seen === FILMS[4]) shop.draw(s);
+  else if (seen === FILMS[5]) torch.draw(s);
+  else if (seen === FILMS[6]) folder.draw(s);
   else if (seen === FILMS[3]) { const goal = readBuild(); bv = calm ? goal : bv + (goal - bv) * (1 - Math.exp(-dt / 140)); builder.draw(bv, s); }
   else if (seen === FILMS[2]) { const goal = readServ(); sv = calm ? goal : sv + (goal - sv) * (1 - Math.exp(-dt / 140)); const tone = service.words(sv); setTone(onOrange ? 'fire' : tone); service.draw(sv, s); }
   else {
@@ -2494,7 +2789,7 @@ function frame(now) {
     switching(s); draw(p, s, born);
   }
   // below about 45 frames a second, give up a little sharpness at a time; longer gaps mean a background tab, not a slow one
-  if (gapMs < 200 && ++frames > 60) { slow += gapMs; if (frames % 45 === 0) { const mean = slow / 45; slow = 0; if (mean > 22) lighten(mean); } }
+  if (gapMs < 200 && ++frames > 60) { slow += gapMs; if (frames % 45 === 0) { const mean = slow / 45; slow = 0; if (mean > 22) heavy = mean; } }
 }
 // extra pixels go first, then half the edge smoothing, and the real glass only if it is still far behind; fewer pixels than the screen has would make the headline jagged
 function lighten(mean) {
@@ -2515,7 +2810,7 @@ function jump(to, hash) {
 $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => { const to = $(a.getAttribute('href')); if (!to || e.metaKey || e.ctrlKey) return; e.preventDefault(); jump(to, a.getAttribute('href')); }));
 window.kodeaBrand = (colors, img) => { wear(colors, img); jump($('#build')); };
 worksWords(wv); draw(p, 0, skip ? 9 : 0); stage.classList.add('is-ready'); requestAnimationFrame(frame);
-window.kodeaStage = { camera, shop, builder, kit, build(q, time = 9, choose) { held = true; playing = null; stage4.prepend(canvas); stage4.classList.add('is-ready'); builder.wake(true); choose?.(builder); builder.draw(q, time); builder.draw(q, time + .02); builder.wake(false); }, service, serve(v, time = 1) { held = true; playing = null; stage3.prepend(canvas); stage3.classList.add('is-ready'); setTone(service.words(v)); service.draw(v, time); }, drawWorks, works(v, time = 1) { held = true; WORKS.forEach((_, i) => loadWork(i)); playing = null; stage2.prepend(canvas); stage2.classList.add('is-ready'); worksWords(v); drawWorks(v, time); }, draw, composer, glass, hold(at, time = 0, born = 9, sys = 0, next = sys, w = 0) { held = true; words(at); settle(sys); if (next !== sys) { slots.forEach((s) => { s.paint(s.b, next); s.u.uWipe.value = w; }); coming = next; wipes = [w, w, w, w]; } draw(at, time, born); }, play() { held = false; settle(current); } };
+window.kodeaStage = { camera, shop, torch, folder, builder, kit, build(q, time = 9, choose) { held = true; playing = null; stage4.prepend(canvas); stage4.classList.add('is-ready'); builder.wake(true); choose?.(builder); builder.draw(q, time); builder.draw(q, time + .02); builder.wake(false); }, service, serve(v, time = 1) { held = true; playing = null; stage3.prepend(canvas); stage3.classList.add('is-ready'); setTone(service.words(v)); service.draw(v, time); }, drawWorks, works(v, time = 1) { held = true; WORKS.forEach((_, i) => loadWork(i)); playing = null; stage2.prepend(canvas); stage2.classList.add('is-ready'); worksWords(v); drawWorks(v, time); }, draw, composer, glass, hold(at, time = 0, born = 9, sys = 0, next = sys, w = 0) { held = true; words(at); settle(sys); if (next !== sys) { slots.forEach((s) => { s.paint(s.b, next); s.u.uWipe.value = w; }); coming = next; wipes = [w, w, w, w]; } draw(at, time, born); }, play() { held = false; settle(current); } };
 </script>
 </body>
 </html>
