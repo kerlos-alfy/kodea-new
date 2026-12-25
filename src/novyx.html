@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="@@LANG@@" dir="@@DIR@@">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+@@HEAD@@
+<meta name="theme-color" content="#efece6">
+<link rel="icon" type="image/png" sizes="32x32" href="@@BASE@@assets/img/favicon_32.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="@@BASE@@assets/fonts/@@FONT@@.woff2">
+<link rel="stylesheet" href="@@BASE@@assets/css/fonts.css">
+<link rel="stylesheet" href="@@BASE@@assets/css/project.css">
+<script>
+document.documentElement.classList.add('has-3d'); // taken back by project.js, or below, where 3D cannot run
+const plain = () => document.documentElement.classList.remove('has-3d');
+/* the client's pages, cut at their own sections. w: width they were taken at, cuts: where each picture starts, stops: the middle of what each question looks at */
+window.PROJECT = { name: 'novyx', base: '@@BASE@@', leader: [.93, .918, .894], sets: {
+  'ar': { w: 1440, cuts: [0, 962, 1906, 2368, 3639, 4407, 5289, 6170, 6700, 7400], stops: [505, 1434, 3080, 4030, 4860, 5740, 505] },
+  'en': { w: 1440, cuts: [0, 1078, 2036, 2498, 3769, 4632, 5514, 6430, 6960, 7660], stops: [505, 1560, 3210, 4205, 5085, 5985, 505] },
+  'ar-m': { w: 430, cuts: [0, 897, 2307, 2647, 4131, 5616, 7100, 8282, 9557, 10670, 11505], stops: [300, 1840, 3500, 7950, 9130, 9960, 300] },
+  'en-m': { w: 430, cuts: [0, 897, 2242, 2582, 4066, 5551, 7035, 8204, 9522, 10749, 11616], stops: [300, 1840, 3435, 7870, 9050, 9925, 300] } } };
+</script>
+<script defer src="@@BASE@@assets/js/three.js" onerror="plain()"></script>
+<script defer src="@@BASE@@assets/js/project.js" onerror="plain()"></script>
+</head>
+<body data-tone="light">
+<header class="top">
+  <a href="@@HOME@@" aria-label="كوديا، الصفحة الرئيسية"><svg viewBox="10 24 1130 306" aria-hidden="true"><path class="mark" fill-rule="evenodd" d="@@SYMBOL@@"/><path class="mark" fill-rule="evenodd" d="@@WORDMARK@@"/><path class="dot" fill="#FF4B2B" d="@@DOT@@"/></svg></a>
+  <nav class="menu" id="menu" aria-label="أقسام الموقع"><a href="@@HOME@@#work">الأعمال</a><a href="@@HOME@@#services">الخدمات</a><a href="@@HOME@@#build">ابنِ نظامك</a><a href="@@HOME@@#tools">أدوات مجانية</a><a class="only-menu" href="#contact">تواصل معنا</a><a class="lang" href="@@OTHER@@" hreflang="@@OTHERLANG@@" lang="@@OTHERLANG@@">@@OTHERNAME@@</a></nav>
+  <div class="top-end"><a class="lang" href="@@OTHER@@" hreflang="@@OTHERLANG@@" lang="@@OTHERLANG@@">@@OTHERNAME@@</a><a class="btn line" href="#contact">تواصل معنا</a><button class="menu-btn" type="button" aria-label="القائمة" aria-controls="menu" aria-expanded="false"><i></i><i></i></button></div>
+</header>
+<main>
+<section class="walk" id="walk">
+  <div class="stage" id="stage">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="intro" id="intro">
+      <p class="kind">موقع استوديو لبناء العلامات</p>
+      <h1 dir="ltr" lang="en">NOVYX</h1>
+      <p class="lead">كيف يقدّم استوديو إبداعي منهجه لعميل جديد؟</p>
+      <p>يصل العميل الجديد ومعه أسئلة، وصفحة NOVYX الرئيسية تجيب عنها واحدًا بعد الآخر. انزل لترى كل سؤال وأين يجد إجابته.</p>
+      <div class="pair"><a class="btn" href="https://novyxbrand.com/@@NOVYX@@" target="_blank" rel="noopener">زيارة الموقع</a><a class="more" href="@@HOME@@#work">كل الأعمال</a></div>
+    </div>
+    <img class="cut first" src="@@BASE@@assets/img/novyx/@@LANG@@-0.webp" width="1280" height="@@FIRST@@" alt="الشاشة الأولى من موقع NOVYX">
+    <div class="asks" id="asks">
+      <h2>ما يسأله العميل، بالترتيب</h2>
+      <ol>
+        <li><h3><button type="button">من أنتم؟</button></h3><div class="say"><div><p>جملة واحدة في أول الشاشة: استوديو يبني أنظمة استراتيجية للعلامات التجارية. وتحتها زر واحد لبدء المشروع.</p></div></div></li>
+        <li><h3><button type="button">كيف تفكّرون؟</button></h3><div class="say"><div><p>قبل أي صورة من الأعمال يشرح الاستوديو منهجه: يبدأ من جوهر النشاط، ثم يحوّله إلى نظام للعلامة.</p></div></div><img class="cut" loading="lazy" src="@@BASE@@assets/img/novyx/@@LANG@@-1.webp" width="1280" height="840" alt="قسم المنهج في موقع NOVYX"></li>
+        <li><h3><button type="button">ماذا صنعتم؟</button></h3><div class="say"><div><p>سبعة مشاريع في شبكة واحدة. تكفي الصورة لتفهم روح كل علامة، والضغط عليها يفتح صفحة المشروع كاملة.</p></div></div><img class="cut" loading="lazy" src="@@BASE@@assets/img/novyx/@@LANG@@-3.webp" width="1280" height="1130" alt="شبكة المشاريع في موقع NOVYX"></li>
+        <li><h3><button type="button">وماذا ستفعلون لي؟</button></h3><div class="say"><div><p>أربعة تخصصات في قائمة تُفتح واحدًا واحدًا، فيقرأ الزائر ما يخصّه ولا يمرّ على الباقي.</p></div></div><img class="cut" loading="lazy" src="@@BASE@@assets/img/novyx/@@LANG@@-4.webp" width="1280" height="683" alt="قائمة الخدمات في موقع NOVYX"></li>
+        <li><h3><button type="button">من أين أبدأ؟</button></h3><div class="say"><div><p>عرض واحد لتأسيس العلامة يرتّب البداية: لمن صُمّم، وماذا يعالج، وماذا يُبنى فيه، وما الذي تحصل عليه.</p></div></div><img class="cut" loading="lazy" src="@@BASE@@assets/img/novyx/@@LANG@@-5.webp" width="1280" height="784" alt="عرض تأسيس العلامة في موقع NOVYX"></li>
+        <li><h3><button type="button">وماذا قبل أن أتعاقد؟</button></h3><div class="say"><div><p>خمسة أسئلة تسبق أول مكالمة، منها مدة العمل وما يحتاج إليه الاستوديو من فريقك وما ستستلمه في النهاية.</p></div></div><img class="cut" loading="lazy" src="@@BASE@@assets/img/novyx/@@LANG@@-6.webp" width="1280" height="783" alt="الأسئلة الشائعة في موقع NOVYX"></li>
+        <li><h3><button type="button">وهل تتحدثون لغتي؟</button></h3><div class="say"><div><p>الصفحة نفسها بالعربية والإنجليزية. ينقلب الاتجاه ويتغيّر الخط، ويبقى ترتيب الأسئلة كما هو.</p><div class="flip" role="group" aria-label="لغة الصفحة المعروضة"><button type="button" data-lang="ar" lang="ar">العربية</button><button type="button" data-lang="en" lang="en">English</button></div></div></div><img class="cut" loading="lazy" src="@@BASE@@assets/img/novyx/@@OTHERLANG@@-0.webp" width="1280" height="@@OTHERFIRST@@" alt="الصفحة نفسها باللغة الأخرى"></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="hands" id="hands">
+  <div class="words"><h2>على الموبايل، ترتيب آخر</h2><p>تأتي الجملة قبل الصورة، ويأخذ كل مشروع عرض الشاشة، وتبقى الخدمات قائمة تُفتح بلمسة.</p></div>
+  <div class="trio" tabindex="0" role="group" aria-label="ثلاث شاشات من نسخة الموبايل">
+    <figure class="phone3"><div class="glass3"><div class="scr"><div class="roll"><img loading="lazy" src="@@BASE@@assets/img/novyx/@@LANG@@-m-3.webp" width="640" height="2209" alt="المشاريع على الموبايل"></div></div><i class="isle"></i></div><figcaption>المشاريع</figcaption></figure>
+    <figure class="phone3"><div class="glass3"><div class="scr"><div class="roll"><img loading="lazy" src="@@BASE@@assets/img/novyx/@@LANG@@-m-0.webp" width="640" height="1335" alt="الشاشة الأولى على الموبايل"><img loading="lazy" src="@@BASE@@assets/img/novyx/@@LANG@@-m-1.webp" width="640" height="2099" alt=""></div></div><i class="isle"></i></div><figcaption>البداية</figcaption></figure>
+    <figure class="phone3"><div class="glass3"><div class="scr"><div class="roll"><img loading="lazy" src="@@BASE@@assets/img/novyx/@@LANG@@-m-7.webp" width="640" height="1898" alt="عرض تأسيس العلامة على الموبايل"></div></div><i class="isle"></i></div><figcaption>عرض البداية</figcaption></figure>
+  </div>
+</section>
+
+<section class="files" id="files">
+  <div class="words">
+    <h2>لكل مشروع صفحته</h2>
+    <p>يفتح الزائر المشروع فيرى الهوية في الاستخدام: على العلبة والزي والبطاقة وواجهة المحل، لا الشعار وحده.</p>
+    <div class="names" role="group" aria-label="اختر مشروعًا"><button type="button" aria-pressed="true" data-pic="p-greenhouse" lang="en">The Greenhouse</button><button type="button" aria-pressed="false" data-pic="p-thamaneen" lang="en">Thamaneen</button><button type="button" aria-pressed="false" data-pic="p-elite" lang="en">Elite Clinic</button><button type="button" aria-pressed="false" data-pic="p-antalya" lang="en">Travel Antalya</button><button type="button" aria-pressed="false" data-pic="p-lonewolf" lang="en">Lonewolf</button><button type="button" aria-pressed="false" data-pic="p-dolce" lang="en">Dolce</button></div>
+    <p class="note">الهويات والصور من أعمال NOVYX.</p>
+  </div>
+  <div class="table" aria-live="polite"><div class="lay"><img id="photo" loading="lazy" src="@@BASE@@assets/img/novyx/p-greenhouse.webp" width="1240" height="1585" alt="صور المشروع كما تظهر في صفحته"></div></div>
+</section>
+
+<section class="start" id="start">
+  <div class="words">
+    <h2>الخطوة الأولى نموذج يسأل عن المشروع</h2>
+    <p>يحدّد الزائر ما يحتاج إليه ومتى يريد أن يبدأ، ثم يختار كيف يصل طلبه: واتساب أو البريد الإلكتروني.</p>
+    <dl>
+      <div><dt>اللغات</dt><dd>العربية والإنجليزية</dd></div>
+      <div><dt>الصفحات</dt><dd>الرئيسية والاستوديو والخدمات والمشاريع والمقالات والتواصل</dd></div>
+      <div><dt>صفحات مستقلة</dt><dd>أربع خدمات وسبعة مشاريع</dd></div>
+      <div><dt>عمل كوديا</dt><dd>الموقع. أما الهوية والمشاريع المعروضة فمن عمل NOVYX.</dd></div>
+    </dl>
+  </div>
+  <div class="paper3"><img loading="lazy" src="@@BASE@@assets/img/novyx/form-@@LANG@@.webp" width="1074" height="1766" alt="نموذج بدء المشروع في موقع NOVYX"></div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>ما السؤال الذي يصل به عميلك؟</h2>
+  <p>أرسل لنا رابط موقعك أو فكرة مشروعك، ونبدأ من الأسئلة التي يطرحها عملاؤك قبل أن يتواصلوا معك.</p>
+  <div class="ways"><a class="btn" href="https://wa.me/971507024241?text=@@HELLO@@" target="_blank" rel="noopener">واتساب الإمارات</a><a class="btn" href="https://wa.me/201211147966?text=@@HELLO@@" target="_blank" rel="noopener">واتساب مصر</a><a class="btn plain" href="mailto:hello@kodeaa.com?subject=NOVYX&amp;body=@@HELLO@@">بالبريد الإلكتروني</a></div>
+</section>
+</main>
+<footer class="end">
+  <p class="motto">نفكر<b>.</b> نبني<b>.</b> ننمّي<b>.</b></p>
+  <div class="foot"><p><a href="mailto:hello@kodeaa.com">hello@kodeaa.com</a><a href="https://wa.me/971507024241" target="_blank" rel="noopener">الإمارات <span dir="ltr">+971 50 702 4241</span></a><a href="https://wa.me/201211147966" target="_blank" rel="noopener">مصر <span dir="ltr">+20 121 114 7966</span></a></p><p>© كوديا. جميع الحقوق محفوظة.</p></div>
+</footer>
+</body>
+</html>

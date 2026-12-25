@@ -2,4 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://kodeaa.com/</loc><xhtml:link rel="alternate" hreflang="ar" href="https://kodeaa.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://kodeaa.com/en/"/></url>
   <url><loc>https://kodeaa.com/en/</loc><xhtml:link rel="alternate" hreflang="ar" href="https://kodeaa.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://kodeaa.com/en/"/></url>
+  <url><loc>https://kodeaa.com/work/novyx.html</loc><xhtml:link rel="alternate" hreflang="ar" href="https://kodeaa.com/work/novyx.html"/><xhtml:link rel="alternate" hreflang="en" href="https://kodeaa.com/en/work/novyx.html"/></url>
+  <url><loc>https://kodeaa.com/en/work/novyx.html</loc><xhtml:link rel="alternate" hreflang="ar" href="https://kodeaa.com/work/novyx.html"/><xhtml:link rel="alternate" hreflang="en" href="https://kodeaa.com/en/work/novyx.html"/></url>
 </urlset>
