@@ -217,7 +217,11 @@ def main():
     symbol, dot, wordmark = logo_paths()
     source = (ROOT / "src" / "home.html").read_text(encoding="utf-8")
     source = source.replace("@@SYMBOL@@", symbol).replace("@@DOT@@", dot).replace("@@WORDMARK@@", wordmark)
-    key = json.loads((ROOT / "src" / "config.json").read_text(encoding="utf-8"))["pagespeed_key"].strip()
+    config = json.loads((ROOT / "src" / "config.json").read_text(encoding="utf-8"))
+    key, check = config["pagespeed_key"].strip(), config.get("check_url", "").strip().rstrip("/")
+    if check and not re.fullmatch(r"https?://[\w.:-]+", check):
+        raise SystemExit("check_url in src/config.json should look like https://kodea-check.name.workers.dev")
+    source = source.replace("@@CHECK_URL@@", check)
     if key:
         source = source.replace("@@PSI_KEY@@", key)
     else:  # no key, no speed tool
@@ -229,9 +233,10 @@ def main():
     urls = "".join(f'  <url><loc>{p["url"]}</loc><xhtml:link rel="alternate" hreflang="ar" href="{g["ar"]["url"]}"/><xhtml:link rel="alternate" hreflang="en" href="{g["en"]["url"]}"/></url>\n' for g in groups for p in g.values())
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{urls}</urlset>\n', encoding="utf-8", newline="\n")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /old-home/\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8", newline="\n")
+    faces = (ROOT / "assets/css/fonts.css").read_text(encoding="utf-8").split("*/", 1)[1].strip().replace("../fonts/", "assets/fonts/")
     for lang, p in PAGES.items():
         text = english(source) if lang == "en" else source
-        for key, value in {"HEAD": head(p), "LANG": lang, "DIR": p["dir"], "OTHER": p["other"], "OTHERLANG": p["otherlang"], "OTHERNAME": p["othername"], "FONT": "alexandria-arabic" if lang == "ar" else "inter-latin"}.items():
+        for key, value in {"HEAD": head(p), "LANG": lang, "DIR": p["dir"], "OTHER": p["other"], "OTHERLANG": p["otherlang"], "OTHERNAME": p["othername"], "FONT": "alexandria-arabic" if lang == "ar" else "inter-latin", "FACES": faces if lang == "ar" else faces.replace("url(assets/", "url(../assets/")}.items():
             text = text.replace(f"@@{key}@@", value)
         if lang == "en" and leftovers(text):
             raise SystemExit("Missing English text for:\n  " + "\n  ".join(leftovers(text)))
