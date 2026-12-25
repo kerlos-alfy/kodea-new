@@ -1,0 +1,12 @@
+# the previous design, kept locally
+old-home/
+first-screen.html
+assets/css/site.css
+assets/js/site.js
+src/ar.json
+src/en.json
+
+__pycache__/
+.DS_Store
+Thumbs.db
+.env*

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /old-home/
+Sitemap: https://kodeaa.com/sitemap.xml
