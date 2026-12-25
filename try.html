@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>KODEA</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon_32.png">
+<link rel="stylesheet" href="assets/css/fonts.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="assets/css/pocket.css">
+<style>
+/* What a customer sees on their phone after scanning the code. */
+body { padding-bottom: calc(118px + env(safe-area-inset-bottom)); }
+.band .wrap { padding-block: calc(26px + env(safe-area-inset-top)) 24px; }
+.live { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-size: .875rem; font-weight: 600; } .live i { width: 9px; height: 9px; border-radius: 50%; background: currentColor; opacity: .4; } .live.is-on i { opacity: 1; background: #7df0b4; box-shadow: 0 0 0 5px rgba(125, 240, 180, .22); }
+main { padding-top: 22px; } main h2 { font-size: 1.125rem; font-weight: 700; margin-bottom: 4px; } .block + .block { margin-top: 26px; }
+.items li { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 74px; border-bottom: 1px solid var(--line); } .items b { display: block; font-size: 1.0625rem; font-weight: 600; } .items small { color: var(--soft); font-size: .875rem; }
+.items.one button { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 72px; padding: 0; border: 0; background: none; text-align: start; } .items.one i { flex: none; width: 26px; height: 26px; border-radius: 50%; box-shadow: inset 0 0 0 2px #a79d90; } .items.one [aria-pressed="true"] i { box-shadow: inset 0 0 0 8px var(--c); }
+.bar { position: fixed; z-index: 5; inset: auto 0 0; padding: 14px 0 calc(16px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--paper) 26%); }
+.bar .btn { min-height: 58px; font-size: 1.0625rem; border-radius: 17px; }
+/* after sending: the order's own page */
+.big { font-size: 1.625rem; font-weight: 700; line-height: 1.5; margin-bottom: 2px !important; }
+.track { margin-top: 24px; } .track li { position: relative; display: flex; align-items: center; gap: 18px; min-height: 68px; color: #9b9185; font-weight: 600; transition: color .4s; } .track i { position: relative; z-index: 1; flex: none; width: 30px; height: 30px; border-radius: 50%; background: #ddd5c8; transition: background-color .4s, box-shadow .4s; }
+.track li:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 13.5px; top: 50%; width: 3px; height: 100%; background: linear-gradient(var(--c), var(--c)) top / 100% var(--fill, 0%) no-repeat #ddd5c8; transition: background-size .7s var(--ease); }
+.track .is-done { color: var(--ink); --fill: 100%; } .track .is-done i { background: var(--c); } .track .is-now { color: var(--ink); font-size: 1.125rem; font-weight: 700; } .track .is-now i { background: var(--c); box-shadow: 0 0 0 7px color-mix(in srgb, var(--c), transparent 78%); animation: beat 1.8s ease-in-out infinite; } @keyframes beat { 50% { box-shadow: 0 0 0 11px color-mix(in srgb, var(--c), transparent 88%); } }
+.track.is-ready .is-now i { animation: none; background: var(--good); box-shadow: 0 0 0 7px rgba(28, 122, 76, .2); }
+.sum { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--soft); } .sum b { color: var(--ink); }
+.foot { margin-top: 30px; }
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap"><h1 id="name"></h1><p class="live" id="live" role="status"><i aria-hidden="true"></i><span></span></p></div></header>
+<main class="wrap" id="main">
+  <form id="form" novalidate>
+    <section class="block"><h2 id="pickTitle"></h2><ul class="items" id="items"></ul></section>
+    <section class="block" id="slots" hidden><h2 id="slotTitle"></h2><div class="chips" id="times" role="group" aria-labelledby="slotTitle"></div></section>
+    <section class="block" id="noteBox" hidden><label class="field"><span id="noteLabel"></span><textarea id="note" maxlength="140"></textarea></label></section>
+    <section class="block"><label class="field"><span id="whoLabel"></span><input id="who" maxlength="24" autocomplete="given-name"></label></section>
+  </form>
+  <section id="after" hidden aria-live="polite"><p class="big" id="stateWord"></p><p id="stateMore" class="note"></p><ol class="track" id="track"></ol><p class="sum" id="sum"></p></section>
+  <p class="note foot" id="foot"></p>
+</main>
+<div class="bar" id="bar"><div class="wrap"><button class="btn brand wide" id="go" type="button"></button></div></div>
+<script src="assets/js/live.js"></script>
+<script>
+const L = window.KodeaLive, $ = (s) => document.querySelector(s), here = new URL(location.href), hash = new URLSearchParams(location.hash.slice(1)), EN = here.searchParams.get('l') === 'en', real = hash.get('m') === 'app';
+if (EN) { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; }
+const W = EN ? { choose: 'Choose what you want', chooseOne: 'Choose one', when: 'Pick a time', note: 'Tell us in one line (optional)', who: 'Your name', open: 'Open now', far: 'Connecting…', away: 'Closed for now. Your order goes through when they are back.', one: (n) => `${n} item${n > 1 ? 's' : ''}`, sent: (n) => `Hi ${n}, we have it`, sentNo: 'We have it', wait: 'Sending…', waitMore: 'Keep this page open until it goes through.', working: 'It is being taken care of now', again: 'Order again', name: 'Guest', demo: 'This is a trial by KODEA. Nothing is charged and no real order is made.', made: 'Built with KODEA', gone: 'Sold out', bad: 'This link is not complete. Scan the code again.', today: 'Today', tomorrow: 'Tomorrow' }
+  : { choose: 'اختر ما تريد', chooseOne: 'اختر واحدًا', when: 'اختر الموعد', note: 'اكتب ما تحتاج إليه في سطر (اختياري)', who: 'اسمك', open: 'مفتوح الآن', far: 'جارٍ الاتصال…', away: 'مغلق الآن. يصل طلبك فور عودتهم.', one: (n) => (n === 1 ? 'صنف واحد' : n === 2 ? 'صنفان' : `${num(n)} ${n < 11 ? 'أصناف' : 'صنفًا'}`), sent: (n) => `أهلًا ${n}، وصلنا طلبك`, sentNo: 'وصلنا طلبك', wait: 'نرسل طلبك…', waitMore: 'اترك هذه الصفحة مفتوحة حتى يصل.', working: 'يعملون عليه الآن', again: 'اطلب مرة أخرى', name: 'زبون', demo: 'هذه تجربة من كوديا. لا يُدفع شيء، ولا يُنفَّذ طلب فعلي.', made: 'مبني بأدوات كوديا', gone: 'نفد', bad: 'هذا الرابط غير مكتمل. صوّر الكود مرة أخرى.', today: 'اليوم', tomorrow: 'غدًا' };
+const num = (n) => new Intl.NumberFormat(EN ? 'en' : 'ar-EG', { maximumFractionDigits: 2 }).format(n), brand = L.unpack(hash.get('b') || ''), room = hash.get('r') || '', key = hash.get('x') || '';
+if (!brand || !/^[\w-]{8,16}$/.test(room) || !/^[\w-]{22}$/.test(key)) { $('#name').textContent = 'KODEA'; $('#live').hidden = $('#bar').hidden = $('#form').hidden = true; $('#foot').textContent = W.bad; }
+else {
+  const put = (id, t) => { $(id).textContent = t; }, voc = L.words(brand.kind, EN ? 'en' : 'ar'), store = `kodea-guest-${room}`, count = new Map(); let items = voc.items.map((n) => [n, null, false]), slot = '', mine = null, line, heard = 0;
+  const dress = (name, color) => { document.title = name; put('#name', name); document.documentElement.style.setProperty('--c', color); document.documentElement.style.setProperty('--on', L.inkOn(color)); let m = document.querySelector('meta[name="theme-color"]'); if (!m) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.append(m); } m.content = color; };
+  dress(brand.name || voc.sample, brand.color); put('#pickTitle', voc.ask === 'count' ? W.choose : W.chooseOne); put('#slotTitle', W.when); put('#noteLabel', W.note); put('#whoLabel', W.who); put('#foot', real ? W.made : W.demo);
+  const total = () => [...count.values()].reduce((a, b) => a + b, 0), cost = () => items.reduce((a, [n, p]) => a + (p || 0) * (count.get(n) || 0), 0);
+  const button = () => { const n = total(), c = cost(), go = $('#go'); go.textContent = mine ? W.again : voc.ask === 'count' && n ? `${voc.cta} · ${c ? num(c) : W.one(n)}` : voc.cta; go.disabled = !mine && (!n || (voc.ask === 'slot' && !slot)) || (!!mine && mine.s < 0); go.className = `btn wide ${mine ? 'line' : 'brand'}`; };
+  const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+  const list = () => {
+    const ul = $('#items'), single = voc.ask !== 'count'; ul.className = `items${single ? ' one' : ''}`; for (const n of count.keys()) if (!items.some((i) => i[0] === n && !i[2])) count.delete(n);
+    ul.replaceChildren(...items.map(([n, p, gone]) => {
+      const text = el('span', {}, el('b', { textContent: n }), ...(gone || p ? [el('small', { textContent: gone ? W.gone : num(p) })] : []));
+      if (single) { const b = el('button', { type: 'button', disabled: gone }, text, el('i')); b.setAttribute('aria-pressed', String(count.has(n))); b.onclick = () => { count.clear(); count.set(n, 1); list(); }; return el('li', {}, b); }
+      const q = count.get(n) || 0, out = el('output', { textContent: num(q) }), step = (d) => { const v = Math.max(0, Math.min(20, (count.get(n) || 0) + d)); v ? count.set(n, v) : count.delete(n); out.textContent = num(v); less.disabled = !v; button(); }, less = el('button', { type: 'button', textContent: '−', disabled: !q, ariaLabel: `− ${n}`, onclick: () => step(-1) }), more = el('button', { type: 'button', textContent: '+', disabled: gone, ariaLabel: `+ ${n}`, onclick: () => step(1) });
+      return el('li', {}, text, el('span', { className: 'step' }, less, out, more));
+    })); button();
+  };
+  if (voc.ask === 'slot') { $('#slots').hidden = false; const hour = (h) => new Intl.DateTimeFormat(EN ? 'en-GB' : 'ar-EG', { hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(2026, 0, 1, h)), now = new Date().getHours(), all = [...[11, 13, 17, 19].filter((h) => h > now).map((h) => `${W.today} ${hour(h)}`), ...[10, 12, 17, 20].map((h) => `${W.tomorrow} ${hour(h)}`)].slice(0, 6); $('#times').replaceChildren(...all.map((t) => { const b = el('button', { type: 'button', textContent: t }); b.setAttribute('aria-pressed', 'false'); b.onclick = () => { slot = t; $('#times').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); button(); }; return b; })); }
+  if (voc.ask === 'note') $('#noteBox').hidden = false;
+  const view = () => {
+    $('#form').hidden = !!mine; $('#after').hidden = !mine; if (mine) {
+      const s = mine.s; put('#stateWord', s < 0 ? W.wait : s === 0 ? (mine.o.name ? W.sent(mine.o.name) : W.sentNo) : s === 1 ? W.working : voc.done); put('#stateMore', s < 0 ? (line?.near ? W.waitMore : W.away) : mine.no ? `${voc.one} ${num(mine.no)}` : '');
+      $('#track').className = `track${s === 2 ? ' is-ready' : ''}`; $('#track').replaceChildren(...voc.states.map((t, i) => el('li', { className: i < s ? 'is-done' : i === s ? 'is-now' : '' }, el('i'), el('span', { textContent: t }))));
+      $('#sum').replaceChildren(el('b', { textContent: mine.o.items.map(([n, q]) => (q > 1 ? `${n} × ${num(q)}` : n)).join(EN ? ', ' : '، ') }), ...(mine.o.slot ? [(EN ? ' · ' : '، ') + mine.o.slot] : []), ...(mine.o.note ? [el('br'), mine.o.note] : []));
+    } button();
+  };
+  const keep = () => { try { localStorage.setItem(store, JSON.stringify(mine)); } catch {} }, lamp = ({ near, online }) => { $('#live').className = `live${near ? ' is-on' : ''}`; $('#live span').textContent = near ? W.open : heard || Date.now() - born > 9000 ? W.away : W.far; if (mine?.s < 0) view(); if (near && !heard) { heard = 1; ask(); } void online; }, born = Date.now();
+  const ask = () => line?.send('hi', { ids: mine && mine.s < 2 ? [mine.o.id] : [] });
+  try { mine = JSON.parse(localStorage.getItem(store)); if (mine && !(mine.o = L.order(mine.o))) mine = null; if (mine) mine.s = Math.max(-1, Math.min(2, mine.s | 0)); } catch {}
+  line = L.line({ room, key, me: 'guest', state: lamp, on(m) {
+    if (m.t === 'shop') { if (Array.isArray(m.items)) { items = m.items.slice(0, 30).map((x) => [L.tidy(x?.[0], 40), +x?.[1] > 0 ? +x[1] : null, !!x?.[2]]).filter((x) => x[0]); list(); } if (m.name && /^#[0-9a-f]{6}$/i.test(m.color || '')) dress(L.tidy(m.name, 24), m.color); }
+    if (m.t === 'state' && mine && m.id === mine.o.id && Number.isInteger(m.s) && m.s > mine.s && m.s < 3) { mine.s = m.s; if (m.no > 0) mine.no = m.no | 0; keep(); view(); L.chime(m.s < 2); navigator.vibrate?.(m.s === 2 ? [90, 60, 160] : 60); }
+  } });
+  lamp({}); setTimeout(() => lamp({ near: line.near }), 9500); addEventListener('pageshow', ask); document.addEventListener('visibilitychange', () => { if (!document.hidden) ask(); });
+  $('#form').addEventListener('submit', (e) => e.preventDefault()); $('#who').value = (() => { try { return localStorage.getItem('kodea-guest-name') || ''; } catch { return ''; } })();
+  $('#go').addEventListener('click', () => {
+    if (mine) { mine = null; count.clear(); keep(); list(); view(); scrollTo(0, 0); return; }
+    const o = L.order({ id: L.random(6), name: $('#who').value, note: voc.ask === 'note' ? $('#note').value : '', slot, items: [...count] }); if (!o.items.length) return; try { localStorage.setItem('kodea-guest-name', o.name); } catch {}
+    mine = { o, s: -1 }; keep(); line.sure('order', { o }); view(); scrollTo(0, 0); L.chime(true);
+  });
+  list(); view();
+}
+</script>
+</body>
+</html>

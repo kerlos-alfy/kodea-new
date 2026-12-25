@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>رابط باسم العميل | كوديا</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon_32.png">
+<link rel="stylesheet" href="assets/css/fonts.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="assets/css/pocket.css">
+<style>
+/* For the KODEA team: makes the address that opens the site in a client's name. Nothing is sent or stored. */
+body { padding-bottom: 48px; } .band .wrap { padding-block: 34px 30px; } main { display: grid; gap: 22px; padding-top: 26px; }
+.sign { display: grid; place-items: center; min-height: 128px; margin-top: 16px; padding: 14px 10px; border-radius: 6px; background: linear-gradient(color-mix(in oklab, var(--c), #fff 10%), color-mix(in oklab, var(--c), #000 24%)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 20px 34px rgba(0, 0, 0, .34); font-size: clamp(1.7rem, 9vw, 3rem); font-weight: 700; line-height: 1.4; text-align: center; overflow-wrap: anywhere; } .sign { color: #fff6e6; text-shadow: 0 0 5px rgba(255, 214, 150, .75), 0 0 24px rgba(255, 190, 110, .7); } .sign.s1 { color: #e9d8bd; text-shadow: 0 0 3px #3a2c1a, 0 0 16px #ffdda6, 0 0 34px rgba(255, 214, 150, .8); } .sign.s2 { color: transparent; -webkit-text-stroke: 1.6px #fff1da; text-shadow: 0 0 12px rgba(255, 170, 90, .75); }
+.colour { display: flex; align-items: center; gap: 12px; } .colour input[type="color"] { flex: none; width: 64px; height: 52px; padding: 5px; } .colour input[type="text"] { direction: ltr; text-align: start; }
+output.url { display: block; padding: 14px 16px; border-radius: 13px; background: #e7e0d4; direction: ltr; font: 500 .8125rem/1.7 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; } .go { display: grid; gap: 10px; } @media (min-width: 520px) { .go { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap"><h1>رابط باسم العميل</h1><p>يفتح الموقع واسمه على اللافتة ونظامه جاهز للتجربة.</p><div class="sign" id="sign" aria-hidden="true"></div></div></header>
+<main class="wrap">
+  <label class="field"><span>اسم النشاط</span><input id="name" maxlength="24" autocomplete="off" placeholder="مقهى النخلة"></label>
+  <div class="field"><span id="kindL">النشاط</span><div class="chips" id="kind" role="group" aria-labelledby="kindL"></div></div>
+  <div class="field"><span>لون الهوية</span><div class="colour"><input type="color" id="color" value="#14604a" aria-label="اختر اللون"><input type="text" id="hex" value="#14604a" maxlength="7" aria-label="رقم اللون"></div></div>
+  <div class="field"><span id="styleL">اللافتة</span><div class="chips" id="style" role="group" aria-labelledby="styleL"></div></div>
+  <div class="field"><span id="langL">لغة الصفحة</span><div class="chips" id="lang" role="group" aria-labelledby="langL"></div></div>
+  <label class="field"><span>الرسالة</span><textarea id="msg" rows="4"></textarea></label>
+  <output class="url" id="url"></output>
+  <div class="go"><button class="btn brand" type="button" id="copy">انسخ الرابط</button><a class="btn" id="wa" target="_blank" rel="noopener">افتحه في واتساب مع الرسالة</a><a class="link" id="see" target="_blank" rel="noopener">شاهد الصفحة كما سيراها</a></div>
+  <p class="note">الاسم واللون مكتوبان داخل الرابط نفسه، ويستطيع قراءتهما كل من يصله. لا تكتب فيه ما لا تريد أن يُقرأ.</p>
+</main>
+<script src="assets/js/live.js"></script>
+<script>
+const L = window.KodeaLive, $ = (s) => document.querySelector(s), SITE = 'https://kodeaa.com/', here = new URL('.', location.href.split(/[?#]/)[0]).href, base = L.reachable ? here : SITE, pick = { kind: 1, style: 1, lang: 0 }; let own = false;
+const url = (root = base) => `${root}${pick.lang ? 'en/' : ''}?for=${L.pack({ name: $('#name').value, kind: pick.kind, color: $('#color').value, style: pick.style })}`;
+const text = () => { const n = $('#name').value.trim(); return pick.lang ? `Hello, we prepared this for ${n || 'you'}. Your name is on the sign, and you can try your system from your phone:` : `أهلًا بك، جهّزنا هذه الصفحة لـ${n || 'نشاطك'}: اسمك على اللافتة، ونظامك جاهز لتجرّبه من هاتفك.`; };
+const paint = () => { const n = $('#name').value.trim(), c = $('#color').value, ready = !!n; document.documentElement.style.setProperty('--c', c); document.documentElement.style.setProperty('--on', L.inkOn(c)); $('#sign').textContent = n || L.words(pick.kind, pick.lang ? 'en' : 'ar').sample; $('#sign').className = `sign s${pick.style}`; if (!own) $('#msg').value = text(); $('#url').textContent = ready ? url() : 'اكتب اسم النشاط أولًا'; $('#copy').disabled = !ready; $('#wa').href = `https://wa.me/?text=${encodeURIComponent(`${$('#msg').value}\n${url()}`)}`; $('#see').href = location.protocol === 'file:' ? url(here).replace('/?', '/index.html?') : url(here); [$('#wa'), $('#see')].forEach((a) => { a.style.pointerEvents = ready ? '' : 'none'; a.style.opacity = ready ? '' : .45; a.tabIndex = ready ? 0 : -1; }); };
+[['kind', L.KINDS.map((k) => k.ar.type)], ['style', ['حروف مضيئة', 'إضاءة خلفية', 'نيون']], ['lang', ['العربية', 'English']]].forEach(([key, names]) => { const box = $(`#${key}`); names.forEach((t, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.setAttribute('aria-pressed', String(i === pick[key])); b.onclick = () => { pick[key] = i; [...box.children].forEach((x, j) => x.setAttribute('aria-pressed', String(i === j))); paint(); }; box.append(b); }); });
+$('#name').oninput = paint; $('#msg').oninput = () => { own = !!$('#msg').value.trim(); paint(); }; $('#color').oninput = () => { $('#hex').value = $('#color').value; paint(); }; $('#hex').oninput = () => { const v = $('#hex').value.trim(), h = v.startsWith('#') ? v : `#${v}`; if (/^#[0-9a-f]{6}$/i.test(h)) { $('#color').value = h.toLowerCase(); paint(); } };
+$('#copy').onclick = async () => { const b = $('#copy'); try { await navigator.clipboard.writeText(url()); b.textContent = 'تم النسخ'; setTimeout(() => { b.textContent = 'انسخ الرابط'; }, 1600); } catch { const r = document.createRange(); r.selectNodeContents($('#url')); getSelection().removeAllRanges(); getSelection().addRange(r); } };
+paint();
+</script>
+</body>
+</html>

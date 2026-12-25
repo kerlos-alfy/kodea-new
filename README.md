@@ -28,14 +28,22 @@ The dive works because the last frame of the glass system and the first frame of
 - *Your brand*: name and colour on a van, bag, cards, phone and a cup, box or bottle (`makeThings`).
 - *On your photo*: the visitor's own photo with the lit sign set by four corners (`makeWall`). The photo is never uploaded.
 
+**Your phone is the customer** (in "step inside", `goLive()`). The page shows a QR code; the phone that scans it opens `try.html`, and its order appears on the shop's screens. The two pages talk through `assets/js/live.js`: two free public MQTT relays at once (`RELAYS`, at the top of the file), plus the browser's own channel when both pages are on one computer. Messages are encrypted with a key that exists only in the link. Public relays promise nothing, so put your own relay in `RELAYS` before relying on this. The code only works on a phone when the site is opened from an address the phone can reach.
+
+**A copy to keep** (`app.html`). A small working app in the visitor's name and colour: orders or bookings, items with optional price and stock, a daily count, export to a file, and orders from customers' phones while it is open. Everything is kept in that browser only, with no backup. `sw.js` lets it open without internet; after changing the app, raise the number in `NAME` there.
+
+**A link for one client** (`link.html`, for the KODEA team, not linked from the site). Type a name, business and colour and it makes `/?for=...`: the site then opens with that name in the headline, on the sign, in the system and in the WhatsApp message. The name and colour are readable inside the link.
+
+`assets/css/pocket.css` is the shared look of these three pages. Their two languages are inside each page (`?l=en`).
+
 **Type your problem** (in "build your system"). Words are matched to parts by the patterns in `HINTS`; there is no AI service behind it. When nothing matches it says so, and the visitor's sentence still goes into the WhatsApp message. Add new words to `HINTS`.
 
 **Free tools.** KODEA stores nothing.
 - Domain search asks the public registries (.com .net .org .store .shop .app). For .ae .com.eg .com.sa it can only ask Google's DNS, so it says "looks available". It needs no key.
 - "How do customers see your website?" opens the visitor's site through Microlink's free service, shows it on three phones (the site itself, a WhatsApp chat, a Google result), and gives a score out of six. It needs no key, but the free limit seen on 25 December 2026 was 5 checks a day for each visitor; after that the page says so. The example before the first check is NOVYX.
 
-**Speed.** Below about 45 frames a second the scene lowers its own sharpness (`lighten()`). If three.js cannot be fetched from jsDelivr the page tries unpkg once, then shows a flat version without 3D (`.flat`).
+**Speed.** Below about 45 frames a second the scene lowers its own sharpness (`lighten()`). If the 3D scene cannot start, the page shows a flat version without it (`.flat`).
 
-Before going live: three.js 0.170.0 loads from jsDelivr and the fonts (Alexandria, Inter, JetBrains Mono) from Google Fonts. Host them locally.
+**Library and fonts** are part of the site; nothing is fetched from another server to show the page. three.js 0.170.0 (MIT) is in `src/three`, and `build.py` joins it with the extras the page uses into `assets/js/three.js`, an ordinary script, because browsers refuse module files when a page is opened from a folder. The fonts (Alexandria, Inter, JetBrains Mono, Open Font License) are in `assets/fonts` with their licences, declared in `assets/css/fonts.css`. Letters outside Arabic and Latin use the device's own font. Only the free tools and the live order line talk to outside services.
 
 The previous design (`old-home/` and its files) is kept on the original computer only; see `.gitignore`.

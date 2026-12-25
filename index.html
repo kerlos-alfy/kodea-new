@@ -21,9 +21,8 @@
 <title>كوديا | وكالة رقمية تصمّم وتبرمج أي نظام</title>
 <meta name="theme-color" content="#0c0b0b">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon_32.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link id="faces" rel="stylesheet" media="print" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/alexandria-arabic.woff2">
+<link id="faces" rel="stylesheet" media="print" href="assets/css/fonts.css">
 <script>window.facesReady = new Promise((r) => { const l = document.getElementById('faces'); l.onload = () => { l.media = 'all'; r(); }; l.onerror = r; });</script>
 <style>
 :root {
@@ -197,8 +196,8 @@ body[data-tone="fire"] #stage3, body[data-tone="light"] #stage3 { color: var(--i
 .send .btn.line { background: none; color: var(--ivory); border: 1px solid rgba(247, 245, 240, .4); }
 .send .btn.line:hover { background: var(--ivory); color: var(--ink); }
 .extras { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 2px 22px; }
-.send .more { padding: 6px 0; border: 0; background: none; cursor: pointer; text-decoration: underline; font-size: var(--fs-ui); color: var(--soft); text-underline-offset: .4em; text-decoration-thickness: 1px; }
-.send .more:hover { color: var(--ivory); }
+.live5 .more, .send .more { padding: 6px 0; border: 0; background: none; cursor: pointer; text-decoration: underline; font-size: var(--fs-ui); color: var(--soft); text-underline-offset: .4em; text-decoration-thickness: 1px; }
+.live5 .more:hover, .send .more:hover { color: var(--ivory); }
 .kit { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-top: 1.1rem; max-width: 48em; font-weight: 500; }
 .kit[hidden] { display: none; }
 .kit b { font-weight: 700; }
@@ -327,6 +326,15 @@ select.blank { padding-inline-end: .95em; background: url("data:image/svg+xml,%3
   .door span { min-height: 40px; padding: 0 16px; } .flow { margin-top: 6px; } .flow button { display: none; min-height: 44px; font-size: var(--fs-lead); } .flow button[aria-pressed="true"] { display: flex; } .flow button::before { display: none; }
   .clock { margin-top: 4px; } .clock output { font-size: 1.5rem; } .talk5 { min-height: 8.4rem; } .signer .talk5 p { display: grid; margin-top: 6px; } .signer .fit5 p { display: block; font-size: var(--fs-note); } .fit5 { margin-top: 10px; gap: 8px 16px; } .fit5 .btn { flex: 0 1 auto; } .signer[data-view="4"] h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .signer .fit5 p { font-size: .8125rem; }
 }
+.live-join { display: flex; align-items: center; gap: 22px; margin-top: clamp(14px, 2.4vh, 24px); } .live-join canvas { flex: none; width: 172px; height: 172px; border-radius: 14px; image-rendering: pixelated; } .live-join > div { display: grid; justify-items: start; gap: 2px; } .live5 .live-join p { max-width: 17em; margin: 0 0 6px; color: var(--ivory); font-weight: 600; } .live5 .live-join .live-far { color: #b3aca3; font-size: var(--fs-note); font-weight: 500; }
+.live5.is-near .live-join canvas, .live5.no-qr .live-join canvas, .live5.is-near #liveSend, .live5.is-near #liveFar { display: none; } .live5.is-near #liveWord::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-inline-end: 10px; border-radius: 50%; background: #58d99a; box-shadow: 0 0 0 5px rgba(88, 217, 154, .2); }
+.live5.no-qr .live-join p { order: -2; } .live5.no-qr:not(.is-near) #liveOpen { order: -1; min-height: 48px; margin-bottom: 4px; padding: 10px 20px; border-radius: 12px; background: var(--orange); color: var(--ink); font-weight: 700; text-decoration: none; }
+.live-list { margin: 10px 0 0; padding: 0; list-style: none; } .live-list li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 16px; padding: 12px 0; border-top: 1px solid rgba(247, 245, 240, .18); } .live-list li:first-child { animation: said .5s var(--ease) both; } .live-list b { font-size: var(--fs-ui); font-weight: 700; } .live-list span { grid-column: 1; color: #b3aca3; font-size: var(--fs-note); } .live-list button { grid-column: 2; grid-row: 1 / 3; min-height: 44px; padding: 0 16px; border: 0; border-radius: 11px; background: var(--ivory); color: var(--ink); font: 700 var(--fs-ui)/1.5 var(--face); cursor: pointer; } .live-list em { grid-column: 2; grid-row: 1 / 3; color: #58d99a; font-style: normal; font-size: var(--fs-ui); font-weight: 700; }
+.signer[data-view="1"] #fitOut { background: none; color: var(--ivory); border: 1px solid rgba(247, 245, 240, .4); } .signer.is-live #signSteps, .signer.is-live #liveOn, .signer.is-live #fitOut { display: none; } .signer .send:not(:has(> .btn:not([hidden]))) { margin-top: 0; }
+.take { width: min(100% - 32px, 460px); max-height: calc(100svh - 32px); padding: 30px 28px 28px; border: 0; border-radius: 22px; background: #f3efe8; color: var(--ink); overflow: auto; } .take::backdrop { background: rgba(8, 7, 7, .72); } .take h2 { font: 700 1.375rem/1.6 var(--face); padding-inline-end: 44px; } .take p { margin-top: 6px; color: #5d554c; font-size: var(--fs-ui); line-height: 1.8; } .take input { display: block; width: 100%; height: 54px; margin: 16px 0 0; padding: 0 16px; border: 1.5px solid #d3c9ba; border-radius: 13px; background: #fffdf9; color: var(--ink); font: 600 1rem/1.6 var(--face); } .take input:focus { outline: 0; border-color: var(--orange); }
+.take canvas { display: block; width: 210px; height: 210px; margin: 18px auto 0; border-radius: 14px; image-rendering: pixelated; } .take-go { display: flex; gap: 10px; margin-top: 20px; } .take-go .btn { flex: 1; padding: 0 12px; } .take .btn.line { background: none; color: var(--ink); border: 1.5px solid #b9ae9f; } .take-x { position: absolute; top: 20px; inset-inline-end: 18px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; } .take-x svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; } .take.no-qr canvas { display: none; }
+@media (min-width: 900px) and (max-height: 820px) { .live-join canvas { width: 138px; height: 138px; } .live-list li:nth-child(n + 3) { display: none; } }
+@media (max-width: 899px) { .live-join { margin-top: 8px; } .live5 .live-join p { display: block; font-size: var(--fs-ui); } .live-list { margin-top: 4px; } .live-list li { padding: 8px 0; } .live-list li:nth-child(n + 2) { display: none; } .signer.is-live .send { margin-top: 4px; } }
 .flat .front { display: none; }
 
 /* ---------- free tools and questions, on paper ---------- */
@@ -581,23 +589,19 @@ html[dir="ltr"] .say-it { line-height: 1.85; max-width: 28em; }
 .flat .work:nth-of-type(3) { --shot: url("assets/img/work/mentionready.webp"); } .flat .work:nth-of-type(4) { --shot: url("assets/img/work/novyx.webp"); } .flat .work:nth-of-type(5) { --shot: url("assets/img/work/hq-coating.webp"); } .flat .work:nth-of-type(6) { --shot: url("assets/img/work/optimomania.webp"); } .flat .work:nth-of-type(7) { --shot: url("assets/img/work/control-oil.webp"); }
 @media (max-width: 899px) { .flat #stage { background-position: 50% 12%; background-size: 118vw 98vw; } }
 </style>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script>
-// if the 3D library cannot be fetched, try a second source once; if that fails too, the page works without it
-if (sessionStorage.getItem('lib') === '2') { const m = document.createElement('script'), at = 'https://unpkg.com/three@0.170.0/'; m.type = 'importmap'; m.textContent = JSON.stringify({ imports: { three: at + 'build/three.module.min.js', 'three/addons/': at + 'examples/jsm/' } }); document.head.append(m); }
-function sceneFailed(lost) {
+// if the 3D scene cannot start, the page works without it
+function sceneFailed() {
   const root = document.documentElement, $ = (s) => document.querySelector(s); if (root.classList.contains('has-scene') || root.classList.contains('flat')) return;
-  if (lost && sessionStorage.getItem('lib') !== '2' && scrollY < innerHeight) { sessionStorage.setItem('lib', '2'); location.reload(); return; }
-  sessionStorage.removeItem('lib'); root.classList.add('flat');
+  root.classList.add('flat');
   const btn = $('.menu-btn'), menu = (v) => { document.body.classList.toggle('menu-open', v); btn.setAttribute('aria-expanded', String(v)); };
   btn.addEventListener('click', () => menu(btn.getAttribute('aria-expanded') !== 'true')); document.querySelectorAll('.menu a').forEach((a) => a.addEventListener('click', () => menu(false)));
   const tone = () => { const over = (s) => { const b = $(s).getBoundingClientRect(); return b.top + innerWidth * .07 < 40 && b.bottom > 46; }, fire = over('#contact'), paper = !fire && over('#paper'); document.body.dataset.tone = fire ? 'fire' : paper ? 'light' : 'dark'; document.body.classList.toggle('on-paper', paper); };
   addEventListener('scroll', tone, { passive: true }); tone();
 }
-addEventListener('unhandledrejection', () => sceneFailed(false)); addEventListener('error', (e) => { if (e.error) sceneFailed(false); });
+addEventListener('unhandledrejection', sceneFailed); addEventListener('error', (e) => { if (e.error) sceneFailed(); });
 </script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+<script defer src="assets/js/three.js" onerror="sceneFailed()"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://kodeaa.com/#kodea", "name": "KODEA", "alternateName": "كوديا", "url": "https://kodeaa.com/", "description": "كوديا وكالة رقمية متكاملة. نصمّم ونطوّر المواقع والمتاجر والتطبيقات، ونبني أنظمة لإدارة أعمال الشركات في مصر والخليج.", "logo": "https://kodeaa.com/assets/img/favicon_512.png", "image": "https://kodeaa.com/assets/img/share-ar.jpg", "email": "hello@kodeaa.com", "telephone": ["+971507024241", "+201211147966"], "areaServed": ["EG", "AE", "SA", "KW", "QA", "BH", "OM"], "availableLanguage": ["ar", "en"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "هل يمكن أن نبدأ بخدمة واحدة؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، يمكنك اختيار مهمة محدّدة، من مراجعة تجربة المستخدم إلى حملة إعلانية أو ربط برنامجين. نوضّح لك ما تعتمد عليه المهمة قبل التعاقد."}}, {"@type": "Question", "name": "كم سيكلّف مشروعي؟", "acceptedAnswer": {"@type": "Answer", "text": "يتأثر السعر بنطاق العمل واللغات والمحتوى والوظائف وعمليات الربط المطلوبة. يوضّح عرض السعر ما يشمله العمل والإضافات الاختيارية والمصروفات المتكررة."}}, {"@type": "Question", "name": "كم يستغرق التنفيذ؟", "acceptedAnswer": {"@type": "Answer", "text": "نتفق على مواعيد التسليم بعد تحديد النطاق والمسؤول عن توفير المواد واعتماد العمل. وإذا كان لديك موعد إطلاق ثابت، أخبرنا به مبكرًا لنرتّب أولويات الإصدار الأول."}}, {"@type": "Question", "name": "هل يمكنكم العمل مع البرامج التي نستخدمها حاليًا؟", "acceptedAnswer": {"@type": "Answer", "text": "نراجع الأدوات ووسائل الربط والصلاحيات التي توفّرها. وإذا كانت هناك قيود أو تكاليف إضافية، نشرحها لك قبل اقتراح المسار المناسب."}}, {"@type": "Question", "name": "لمن تعود ملكية الملفات والحسابات؟", "acceptedAnswer": {"@type": "Answer", "text": "يحدّد عرض العمل والاتفاق الملفات والكود المصدري وصلاحيات الحسابات وحقوق الاستخدام التي يشملها التسليم. وقد تخضع بعض المواد والبرامج الخارجية لتراخيص خاصة بها."}}, {"@type": "Question", "name": "هل تقدّمون دعمًا بعد الإطلاق؟", "acceptedAnswer": {"@type": "Answer", "text": "نقدّم خدمات الصيانة والاستضافة وإدارة الحملات وتحسين المنتجات. وتحدّد اتفاقية الدعم المهام المشمولة وقنوات التواصل وأوقات الاستجابة المتفق عليها."}}]}]}</script>
 </head>
 <body>
@@ -672,7 +676,7 @@ addEventListener('unhandledrejection', () => sceneFailed(false)); addEventListen
       <h3 id="partLabel">ما تحتاج إليه</h3>
       <div class="parts" role="group" aria-labelledby="partLabel"><button type="button" aria-pressed="false"><span>حجز المنتجات</span><i aria-hidden="true"></i></button><button type="button" aria-pressed="false"><span>الدفع الإلكتروني</span><i aria-hidden="true"></i></button><button type="button" aria-pressed="false"><span>المخزون</span><i aria-hidden="true"></i></button><button type="button" aria-pressed="false"><span>متابعة الطلب بواتساب</span><i aria-hidden="true"></i></button><button type="button" aria-pressed="false"><span>تطبيق للتسوق</span><i aria-hidden="true"></i></button><button type="button" aria-pressed="false"><span>تقارير المبيعات</span><i aria-hidden="true"></i></button><button type="button" aria-pressed="false"><span>الشحن والتوصيل</span><i aria-hidden="true"></i></button><button type="button" aria-pressed="false"><span>مساعد ذكي للمبيعات</span><i aria-hidden="true"></i></button></div>
       <h3 class="send-note">أرسل اختياراتك إلى كوديا</h3>
-      <div class="send"><a class="btn" data-kit="971507024241" href="https://wa.me/971507024241" target="_blank" rel="noopener">واتساب الإمارات</a><a class="btn line" data-kit="201211147966" href="https://wa.me/201211147966" target="_blank" rel="noopener">واتساب مصر</a><div class="extras"><a class="more" href="#contact">أضف تفاصيل</a><button type="button" class="more" id="shareKit">انسخ رابط اختياراتك</button><button type="button" class="more" id="printKit">ملخص للطباعة</button></div></div>
+      <div class="send"><a class="btn" data-kit="971507024241" href="https://wa.me/971507024241" target="_blank" rel="noopener">واتساب الإمارات</a><a class="btn line" data-kit="201211147966" href="https://wa.me/201211147966" target="_blank" rel="noopener">واتساب مصر</a><div class="extras"><button type="button" class="more take-it">جرّبه على هاتفك</button><a class="more" href="#contact">أضف تفاصيل</a><button type="button" class="more" id="shareKit">انسخ رابط اختياراتك</button><button type="button" class="more" id="printKit">ملخص للطباعة</button></div></div>
     </div>
   </div>
 </section>
@@ -701,9 +705,13 @@ addEventListener('unhandledrejection', () => sceneFailed(false)); addEventListen
       <h3 id="signColor" data-in="034">اللون</h3>
       <div class="dots" id="signDots" data-in="034" role="group" aria-labelledby="signColor"><button type="button" data-c="#14604a" style="--c:#14604a" aria-label="أخضر"></button><button type="button" data-c="#8e2233" style="--c:#8e2233" aria-label="نبيتي"></button><button type="button" data-c="#1f4b8f" style="--c:#1f4b8f" aria-label="أزرق"></button><button type="button" data-c="#ff4b2b" style="--c:#ff4b2b" aria-label="برتقالي"></button><button type="button" data-c="#d99a1c" style="--c:#d99a1c" aria-label="ذهبي"></button><button type="button" data-c="#f3ead9" style="--c:#f3ead9" aria-label="أبيض"></button><label class="from-logo"><input type="file" accept="image/*" id="logo"><span>أو من شعارك</span></label></div>
       <div class="flow" id="signSteps" data-in="1" role="group" aria-label="مراحل الطلب"><button type="button"><i aria-hidden="true"></i><span></span></button><button type="button"><i aria-hidden="true"></i><span></span></button><button type="button"><i aria-hidden="true"></i><span></span></button><button type="button"><i aria-hidden="true"></i><span></span></button><button type="button"><i aria-hidden="true"></i><span></span></button></div>
+      <div class="live5" id="live5" data-in="1" hidden>
+        <div class="live-join"><canvas id="liveQr" width="8" height="8" role="img" aria-label="كود صفحة الزبون"></canvas><div><p id="liveWord" role="status"></p><p class="live-far" id="liveFar" hidden>الكود يعمل بعد نشر الموقع على رابطه.</p><button type="button" class="more" id="liveSend">أرسل الرابط</button><a class="more" id="liveOpen" target="_blank" rel="noopener" href="try.html">افتح صفحة الزبون هنا</a></div></div>
+        <ol class="live-list" id="liveList" aria-live="polite"></ol>
+      </div>
       <div class="clock" data-in="2"><output id="dayHour" for="dayTime"></output><input type="range" id="dayTime" min="8" max="24" step="0.25" value="8" aria-label="الساعة"><div class="talk5" id="dayTalk"><p><small>دون نظام</small><span id="dayOld"></span></p><p><small>مع النظام</small><b id="dayNew"></b></p></div></div>
       <div class="fit5" data-in="4"><p id="fitWord">هذه صورة للتجربة. التقط صورة لمحلك أو اخترها من جهازك، وتبقى عندك.</p><label class="btn line"><input type="file" accept="image/*" id="fitPhoto"><span>أضف صورة محلك</span></label><label class="tick"><input type="checkbox" id="fitBoard" checked><span>خلفية للافتة</span></label><label class="dusk5"><span>نهار</span><input type="range" id="fitNight" min="0" max="1" step="0.02" value="0.72" aria-label="من النهار إلى الليل"><span>ليل</span></label></div>
-      <div class="send"><button class="btn" type="button" id="fitOut" data-in="12">ركّب نظامًا مثله</button><a class="btn" id="signSend" data-in="034" href="https://wa.me/971507024241" target="_blank" rel="noopener">اطلب هوية لنشاطك</a><button class="btn line" type="button" id="signSave" data-in="034">احفظ الصورة</button><div class="extras"><a class="more" id="signDomain" data-in="03" href="#tools">هل الدومين متاح؟</a><button type="button" class="more" id="hueBuild" hidden>شاهد نظامك بهذه الألوان</button><span id="signNote" role="status"></span></div></div>
+      <div class="send"><button class="btn" type="button" id="liveOn" data-in="1">جرّبه بهاتفك</button><button class="btn" type="button" id="fitOut" data-in="12">ركّب نظامًا مثله</button><a class="btn" id="signSend" data-in="034" href="https://wa.me/971507024241" target="_blank" rel="noopener">اطلب هوية لنشاطك</a><button class="btn line" type="button" id="signSave" data-in="034">احفظ الصورة</button><div class="extras"><button type="button" class="more take-it" data-in="12">خذ نسخة تعمل على هاتفك</button><button type="button" class="more" id="liveOff" data-in="1" hidden>أنهِ التجربة</button><a class="more" id="signDomain" data-in="03" href="#tools">هل الدومين متاح؟</a><button type="button" class="more" id="hueBuild" hidden>شاهد نظامك بهذه الألوان</button><span id="signNote" role="status"></span></div></div>
     </form>
     <div class="views" id="views" role="group" aria-label="طرق العرض"><button type="button">واجهتك</button><button type="button">ادخل المحل</button><button type="button">يوم كامل</button><button type="button">هويتك</button><button type="button">على صورة محلك</button></div>
     <button type="button" class="door" id="door"><span>ادخل</span></button>
@@ -764,10 +772,19 @@ addEventListener('unhandledrejection', () => sceneFailed(false)); addEventListen
   <p class="motto">نفكر<b>.</b> نبني<b>.</b> ننمّي<b>.</b></p>
   <div class="foot"><p><a href="mailto:hello@kodeaa.com">hello@kodeaa.com</a><a href="https://wa.me/971507024241" target="_blank" rel="noopener">الإمارات <span dir="ltr">+971 50 702 4241</span></a><a href="https://wa.me/201211147966" target="_blank" rel="noopener">مصر <span dir="ltr">+20 121 114 7966</span></a></p><p>© كوديا. جميع الحقوق محفوظة.</p></div>
 </footer>
+<dialog class="take" id="take" aria-labelledby="takeTitle">
+  <form method="dialog"><button class="take-x" aria-label="إغلاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></form>
+  <h2 id="takeTitle">نسخة صغيرة من نظامك، معك</h2><p>تسجّل الطلبات وترى تقرير يومك باسمك ولونك. بياناتها على جهازك وحده.</p>
+  <input id="takeName" type="text" maxlength="24" autocomplete="organization" placeholder="اسم نشاطك" aria-label="اسم نشاطك">
+  <canvas id="takeQr" width="8" height="8" role="img" aria-label="كود التطبيق"></canvas><p class="take-far" id="takeFar" hidden>الكود يعمل بعد نشر الموقع على رابطه.</p>
+  <div class="take-go"><a class="btn" id="takeOpen" target="_blank" rel="noopener" href="app.html">افتحه الآن</a><button type="button" class="btn line" id="takeSend">أرسل الرابط</button></div>
+</dialog>
 <div class="veil" id="veil" aria-hidden="true"></div>
 <section class="sheet" id="sheet" aria-hidden="true"></section>
 </main>
 
+<script src="assets/js/live.js"></script>
+<script>{ const b = window.KodeaLive?.unpack(new URLSearchParams(location.search).get('for') || ''); window.kodeaFor = b?.name ? b : null; } // a link made for one client</script>
 <script type="module">
 /* Everything here works without the 3D scene and without any library. */
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
@@ -777,7 +794,7 @@ const el = (tag, o = {}, ...kids) => { const e = document.createElement(tag); Ob
 
 /* ---------- the nearer WhatsApp number comes first ---------- */
 const UAE = '971507024241', EGYPT = '201211147966', inEgypt = Intl.DateTimeFormat().resolvedOptions().timeZone === 'Africa/Cairo', HOME = inEgypt ? EGYPT : UAE;
-const hello = (...lines) => `https://wa.me/${HOME}?text=${encodeURIComponent(['أهلًا كوديا،', ...lines].join('\n'))}`;
+const hello = (...lines) => `https://wa.me/${HOME}?text=${encodeURIComponent(['أهلًا كوديا،', ...(window.kodeaFor && !lines.join().includes(window.kodeaFor.name) ? [`${'معكم '}${window.kodeaFor.name}.`] : []), ...lines].join('\n'))}`;
 $$('[data-home]').forEach((a) => { a.href = hello('أريد أن أتحدث معكم عن مشروع جديد.'); });
 if (inEgypt) {
   [['.send', 'kit'], ['.ways', 'wa']].forEach(([box, key]) => { const u = $(`${box} [data-${key}="${UAE}"]`), e = $(`${box} [data-${key}="${EGYPT}"]`); if (e.classList.contains('line')) { e.classList.remove('line'); u.classList.add('line'); } u.before(e); });
@@ -785,6 +802,14 @@ if (inEgypt) {
 }
 const say = (node, text, back) => { const was = node.textContent; node.textContent = text; clearTimeout(node.timer); if (back) node.timer = setTimeout(() => { node.textContent = was; }, 1800); };
 const copy = async (text, button) => { if (button.busy) return; button.busy = true; try { await navigator.clipboard.writeText(text); } catch { const t = el('textarea', { value: text }); document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); } say(button, 'تم النسخ', true); setTimeout(() => { button.busy = false; }, 1800); };
+
+/* ---------- a link made for one client (link.html): the page opens with their name on it ---------- */
+if (window.kodeaFor) {
+  const n = window.kodeaFor.name, h = $('h1'), lines = RTL ? ['نظام ' + n + '،', 'نصمّمه ونبرمجه.'] : [`${n},`, 'your system,', 'designed and built.'];
+  h.replaceChildren(...lines.map((x) => el('span', { textContent: x }))); const long = Math.max(...lines.map((x) => x.length)); if (long > 19) h.style.fontSize = `calc(var(--fs-display) * ${Math.max(.62, 19 / long).toFixed(2)})`;
+  $('.say p').textContent = 'جهّزنا هذه النسخة لك: لافتتك مضاءة، ونظامك جاهز لتجرّبه بهاتفك.'; const [a, b] = $('.say .pair').children; a.textContent = 'شاهد مكانك'; a.setAttribute('href', '#front'); b.textContent = 'تواصل معنا'; b.setAttribute('href', '#contact');
+  document.querySelectorAll('a.lang').forEach((x) => { x.href += location.search; });
+}
 
 /* ---------- further work: a rail of standing screens ---------- */
 {
@@ -847,23 +872,6 @@ const copy = async (text, button) => { if (button.busy) return; button.busy = tr
   });
 }
 
-/* ---------- how fast is the site? needs a free Google key, see README ---------- */
-if ($('#psi')) {
-  const KEY = '@@PSI_KEY@@', form = $('#psi'), note = $('#psiNote'), marks = $('#marks'), send = $('#psiSend');
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault(); const v = form.site.value.trim().toLowerCase().replace(/^https?:\/\//, ''); if (!/^[^\s/]+\.[^\s/]{2,}/.test(v)) { note.textContent = 'اكتب عنوان الموقع، مثل yourname.com'; form.site.focus(); return; }
-    const b = form.querySelector('button'); b.disabled = true; marks.hidden = send.hidden = true; note.textContent = 'يفتح Google الموقع على هاتف تجريبي الآن…';
-    try {
-      const j = await (await fetch(`https://www.googleapis.com/pagespeedonline/v5/runPagespeed?strategy=mobile&category=performance&key=${KEY}&url=${encodeURIComponent('https://' + v)}`)).json(), l = j.lighthouseResult; if (!l) throw 0;
-      const score = Math.round(l.categories.performance.score * 100), lcp = l.audits['largest-contentful-paint'].numericValue / 1000, mb = l.audits['total-byte-weight'].numericValue / 1048576;
-      marks.replaceChildren(...[[`${digits(score)}${RTL ? ' من ' + digits(100) : ' / 100'}`, 'درجة السرعة'], [`${digits(lcp.toFixed(1))}${RTL ? ' ث' : ' s'}`, 'حتى يظهر المحتوى الرئيسي'], [`${digits(mb.toFixed(1))} MB`, 'حجم الصفحة']].map(([n, s]) => el('div', {}, el('b', { textContent: n }), s)));
-      marks.hidden = send.hidden = false; note.textContent = score >= 90 ? 'موقعك سريع. حافظ على ذلك مع كل إضافة.' : score >= 50 ? 'هناك مجال واضح للتحسين.' : 'الصفحة بطيئة على الهاتف، وقد يغادر الزائر قبل أن تظهر.';
-      send.querySelector('a').href = hello(`${'أريد تحسين سرعة موقعي: '}${v} (${score}/100)`);
-    } catch { note.textContent = 'تعذّر الفحص. تأكد من العنوان وحاول مرة أخرى.'; }
-    b.disabled = false;
-  });
-}
-
 /* ---------- the visitor's own site, the way a customer meets it ---------- */
 {
   const form = $('#eyes'), note = $('#eyesNote'), show = $('#sight'), list = $('#points'), send = $('#eyesSend'), pic = $('#sightPic'), art = $('#chatArt'), idle = note.textContent; let turn = 0;
@@ -916,14 +924,18 @@ const hues = (() => {
   return { read };
 })();
 window.kodeaTools = { HOME, inEgypt, hello, copy, hues, lum, inkOn, contrast };
+
+/* ---------- the same business as a small app to keep (app.html) ---------- */
+if (window.KodeaLive) {
+  const L = window.KodeaLive, coarse = matchMedia('(pointer: coarse)').matches, box = $('#take'), name = $('#takeName'); let front = true;
+  const url = () => { const b = window.kodeaPack?.(front) || window.kodeaFor || { name: '', kind: 0, color: '#ff4b2b', parts: [] }; return `${L.beside('app.html')}?b=${L.pack({ ...b, name: name.value || (front ? b.name : '') })}${RTL ? '' : '&l=en'}`; };
+  const show = () => { const u = url(); $('#takeOpen').href = u; if (!coarse && L.reachable) L.drawQr($('#takeQr'), u, '#111111', '#f3efe8'); }; box.classList.toggle('no-qr', coarse || !L.reachable); $('#takeFar').hidden = L.reachable;
+  $$('.take-it').forEach((b) => b.addEventListener('click', () => { front = !!b.closest('#front'); name.value = window.kodeaPack?.(front).typed || window.kodeaFor?.name || ''; show(); box.showModal(); })); name.addEventListener('input', show); box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+  $('#takeSend').addEventListener('click', async (e) => { const b = e.currentTarget; if (coarse && navigator.share) { try { await navigator.share({ title: name.value || document.title, url: url() }); } catch {} return; } copy(url(), b); });
+}
 </script>
-<script type="module" onerror="sceneFailed(true)">
-import * as THREE from 'three';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+<script type="module">
+const THREE = window.KodeaThree, { EffectComposer, RenderPass, UnrealBloomPass, OutputPass, RoundedBoxGeometry } = THREE;
 
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const stage = $('#stage'), film = $('#film'), canvas = $('#scene');
@@ -2178,30 +2190,32 @@ const shop = (() => {
     { items: ['كشف عام', 'متابعة', 'تحاليل'], cta: 'احجز الموعد', list: 'مواعيد اليوم', ask: 'حجز جديد', done: 'موعدك مؤكّد. سنذكّرك به غدًا.', steps: ['المريض يحجز موعده من هاتفه', 'الحجز يظهر عند الاستقبال', 'الطبيب يفتح الملف قبل دخول المريض', 'واتساب يذكّر المريض بموعده', 'أنت ترى حركة العيادة كلها'] },
     { items: ['استشارة', 'عرض سعر', 'مشروع جديد'], cta: 'أرسل الطلب', list: 'الطلبات', ask: 'طلب جديد', done: 'استلمنا طلبك، وبدأ الفريق العمل عليه.', steps: ['العميل يرسل طلبه من الموقع', 'النظام يفتح للطلب ملفًا', 'كل مهمة تصل إلى صاحبها', 'واتساب يطمئن العميل', 'أنت ترى سير المشاريع'] },
   ];
+  const SEP = RTL ? '، ' : ' · ', Live = window.KodeaLive, lang5 = RTL ? 'ar' : 'en', trade = () => pick.trade ?? [1, 0, 2, 4][pick.kind], voice = () => Live.words(trade(), lang5);
+  const tale = () => { const s = STORY[pick.kind], v = voice(); return live.on || pick.trade === 3 || pick.trade === 5 ? { ...s, items: v.items, cta: v.cta, list: v.list, ask: `${v.one}${live.last ? ' ' + digits(live.last.no) : ''}`, done: v.done } : s; };
   const TURN = [0, 1, 2, 0, 3], STEP = 3.6, steps = $$('#signSteps button'), ink = () => T.inkOn(pick.color);
   const screens = {
     phone(g, w, h, step, k) {
       g.fillStyle = '#f3efe8'; g.fillRect(0, 0, w, h);
       if (step === 3) { // the message that saves a phone call
         g.fillStyle = '#ece4d8'; g.fillRect(0, 0, w, h); g.fillStyle = '#0f6b52'; g.fillRect(0, 0, w, 170); disc(g, w - 84, 104, 42, '#fff'); fit(g, initial(), w - 84, 122, 60, 46, 700, '#0f6b52', 'center'); fit(g, named(), w - 146, 118, 330, 38, 700, '#fff');
-        const p = out(clamp((k - .12) * 4)); if (p > 0) { g.globalAlpha = p; g.save(); g.translate(0, 40 * (1 - p)); box(g, 60, 240, w - 96, 300, 34, '#fff'); box(g, w - 270, 268, 206, 62, 31, pick.color); fit(g, named(), w - 167, 309, 176, 28, 700, ink(), 'center'); const words = STORY[pick.kind].done.split(' '), half = Math.ceil(words.length / 2); [words.slice(0, half), words.slice(half)].forEach((l, i) => fit(g, l.join(' '), w - 76, 394 + i * 58, w - 150, 40, 600, INK)); g.restore(); g.globalAlpha = 1; } return;
+        const p = out(clamp((k - .12) * 4)); if (p > 0) { g.globalAlpha = p; g.save(); g.translate(0, 40 * (1 - p)); box(g, 60, 240, w - 96, 300, 34, '#fff'); box(g, w - 270, 268, 206, 62, 31, pick.color); fit(g, named(), w - 167, 309, 176, 28, 700, ink(), 'center'); const words = tale().done.split(' '), half = Math.ceil(words.length / 2); [words.slice(0, half), words.slice(half)].forEach((l, i) => fit(g, l.join(' '), w - 76, 394 + i * 58, w - 150, 40, 600, INK)); g.restore(); g.globalAlpha = 1; } return;
       }
-      const s = STORY[pick.kind], hit = step === 0 ? k : 1; g.fillStyle = pick.color; g.fillRect(0, 0, w, 290); fit(g, named(), w - 44, 210, w - 100, 62, 700, ink());
-      s.items.forEach((n, i) => { const y = 328 + i * 190, on = i === 0 && hit > .3; box(g, 32, y, w - 64, 168, 30, on ? INK : '#fff'); box(g, w - 184, y + 20, 128, 128, 22, [pick.color, '#d9c7ae', '#b9a68c'][i]); disc(g, w - 120, y + 84, 34, 'rgba(255,255,255,.55)'); fit(g, n, w - 210, y + 98, 210, 42, 700, on ? IVORY : INK); disc(g, 88, y + 84, 28, on ? pick.color : '#ebe4d9'); g.strokeStyle = on ? ink() : '#8b8378'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); if (on) { g.moveTo(100, y + 74); g.lineTo(85, y + 95); g.lineTo(77, y + 86); } else { g.moveTo(75, y + 84); g.lineTo(101, y + 84); g.moveTo(88, y + 71); g.lineTo(88, y + 97); } g.stroke(); });
+      const s = tale(), hit = step === 0 ? k : 1; g.fillStyle = pick.color; g.fillRect(0, 0, w, 290); fit(g, named(), w - 44, 210, w - 100, 62, 700, ink());
+      s.items.forEach((n, i) => { const y = 328 + i * 190, on = (live.on ? !!live.last?.items.some((x) => x[0] === n) : i === 0) && hit > .3; box(g, 32, y, w - 64, 168, 30, on ? INK : '#fff'); box(g, w - 184, y + 20, 128, 128, 22, [pick.color, '#d9c7ae', '#b9a68c'][i]); disc(g, w - 120, y + 84, 34, 'rgba(255,255,255,.55)'); fit(g, n, w - 210, y + 98, 210, 42, 700, on ? IVORY : INK); disc(g, 88, y + 84, 28, on ? pick.color : '#ebe4d9'); g.strokeStyle = on ? ink() : '#8b8378'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); if (on) { g.moveTo(100, y + 74); g.lineTo(85, y + 95); g.lineTo(77, y + 86); } else { g.moveTo(75, y + 84); g.lineTo(101, y + 84); g.moveTo(88, y + 71); g.lineTo(88, y + 97); } g.stroke(); });
       const push = Math.max(0, 1 - Math.abs(hit - .62) * 14) * 8; box(g, 32 + push, h - 176 + push / 2, w - 64 - push * 2, 126 - push, 34, hit > .62 ? '#1c7a4c' : INK); fit(g, hit > .62 ? 'تم الإرسال' : s.cta, w / 2, h - 97, 360, 46, 700, IVORY, 'center');
     },
     till(g, w, h, step, k) {
-      const s = STORY[pick.kind], came = step < 1 ? 0 : step === 1 ? out(clamp((k - .08) * 3)) : 1; g.fillStyle = '#f3efe8'; g.fillRect(0, 0, w, h); g.fillStyle = INK; g.fillRect(w - 250, 0, 250, h); fit(g, named(), w - 125, 92, 206, 40, 700, IVORY, 'center'); for (let i = 0; i < 4; i++) { box(g, w - 222, 160 + i * 96, 194, 68, 18, i ? 'rgba(255,255,255,.08)' : pick.color); box(g, w - 150, 188 + i * 96, 96, 12, 6, i ? 'rgba(255,255,255,.35)' : ink()); }
-      fit(g, s.list, w - 292, 96, 420, 52, 700, INK); g.save(); g.beginPath(); g.rect(0, 130, w - 250, h); g.clip(); const row = (y, hot, i) => { box(g, 36, y, w - 326, 122, 26, hot ? pick.color : '#fff'); const c = hot ? ink() : INK; disc(g, w - 356, y + 61, 32, hot ? 'rgba(255,255,255,.3)' : ['#d9c7ae', '#cfd6cf', '#e6dccb'][i % 3]); if (hot) { fit(g, s.ask, w - 410, y + 56, 300, 38, 700, c); fit(g, s.items[0], w - 410, y + 98, 300, 28, 500, c); } else { box(g, w - 410 - 210 + i * 26, y + 40, 210 - i * 26, 14, 7, '#c9c1b4'); box(g, w - 410 - 130, y + 72, 130, 10, 5, '#e2dbcf'); } box(g, 66, y + 42, 116, 38, 19, hot ? 'rgba(255,255,255,.26)' : '#ece6db'); if (hot) fit(g, 'الآن', 124, y + 70, 90, 24, 700, c, 'center'); };
+      const s = tale(), came = step < 1 ? 0 : step === 1 ? out(clamp((k - .08) * 3)) : 1; g.fillStyle = '#f3efe8'; g.fillRect(0, 0, w, h); g.fillStyle = INK; g.fillRect(w - 250, 0, 250, h); fit(g, named(), w - 125, 92, 206, 40, 700, IVORY, 'center'); for (let i = 0; i < 4; i++) { box(g, w - 222, 160 + i * 96, 194, 68, 18, i ? 'rgba(255,255,255,.08)' : pick.color); box(g, w - 150, 188 + i * 96, 96, 12, 6, i ? 'rgba(255,255,255,.35)' : ink()); }
+      fit(g, s.list, w - 292, 96, 420, 52, 700, INK); g.save(); g.beginPath(); g.rect(0, 130, w - 250, h); g.clip(); const row = (y, hot, i) => { box(g, 36, y, w - 326, 122, 26, hot ? pick.color : '#fff'); const c = hot ? ink() : INK; disc(g, w - 356, y + 61, 32, hot ? 'rgba(255,255,255,.3)' : ['#d9c7ae', '#cfd6cf', '#e6dccb'][i % 3]); if (hot) { fit(g, live.last?.name ? s.ask + SEP + live.last.name : s.ask, w - 410, y + 56, 300, 38, 700, c); fit(g, live.last ? live.goods(live.last) : s.items[0], w - 410, y + 98, 300, 28, 500, c); } else if (live.on && live.rest()[i]) { const o = live.rest()[i]; fit(g, `${voice().one} ${digits(o.no)}${o.name ? SEP + o.name : ''}`, w - 410, y + 56, 380, 34, 600, INK); fit(g, live.goods(o), w - 410, y + 96, 380, 26, 500, '#8b8378'); } else { box(g, w - 410 - 210 + i * 26, y + 40, 210 - i * 26, 14, 7, '#c9c1b4'); box(g, w - 410 - 130, y + 72, 130, 10, 5, '#e2dbcf'); } box(g, 66, y + 42, 116, 38, 19, hot ? 'rgba(255,255,255,.26)' : '#ece6db'); if (hot) fit(g, live.last?.s === 2 ? '✓' : 'الآن', 124, y + 70, 90, 24, 700, c, 'center'); };
       for (let i = 0; i < 4; i++) row(150 + (i + came) * 142, false, i); if (came > 0) { g.globalAlpha = came; row(150 - 60 * (1 - came), true, 0); } g.restore(); g.globalAlpha = 1;
     },
     team(g, w, h, step, k) {
-      const s = STORY[pick.kind], work = step < 2 ? 0 : step === 2 ? clamp((k - .1) * 1.35) : 1; g.fillStyle = '#1b1816'; g.fillRect(0, 0, w, h); const W = (w - 128) / 3; [0, 1, 2].forEach((i) => { const x = w - 40 - W - i * (W + 24), hot = i === 0 && step >= 2; box(g, x, 44, W, h - 88, 34, hot ? '#f7f2ea' : '#2b2724'); box(g, x, 44, W, 116, 34, hot ? pick.color : '#3a3430'); if (hot) fit(g, s.ask, x + W / 2, 118, W - 50, 38, 700, ink(), 'center'); else box(g, x + W - 170, 92, 130, 16, 8, '#5b534c');
-        s.items.slice(0, i === 0 ? 2 : 3 - i).forEach((n, j) => { const y = 238 + j * 96; if (hot) { const ok = work > .35 + j * .4; disc(g, x + W - 58, y - 14, 20, ok ? '#1c7a4c' : '#d8cfc1'); fit(g, n, x + W - 96, y, W - 140, 36, 600, INK); } else { box(g, x + W - 200, y - 22, 160, 16, 8, '#4a433d'); } });
+      const s = tale(), work = step < 2 ? 0 : step === 2 ? clamp((k - .1) * 1.35) : 1; g.fillStyle = '#1b1816'; g.fillRect(0, 0, w, h); const W = (w - 128) / 3; [0, 1, 2].forEach((i) => { const x = w - 40 - W - i * (W + 24), hot = i === 0 && step >= 2; box(g, x, 44, W, h - 88, 34, hot ? '#f7f2ea' : '#2b2724'); box(g, x, 44, W, 116, 34, hot ? pick.color : '#3a3430'); if (hot) fit(g, s.ask, x + W / 2, 118, W - 50, 38, 700, ink(), 'center'); else box(g, x + W - 170, 92, 130, 16, 8, '#5b534c');
+        (live.last && i === 0 ? live.last.items.slice(0, 4).map(([n, q]) => (q > 1 ? `${n} × ${digits(q)}` : n)) : s.items.slice(0, i === 0 ? 2 : 3 - i)).forEach((n, j) => { const y = 238 + j * 96; if (hot) { const ok = work > .35 + j * .4; disc(g, x + W - 58, y - 14, 20, ok ? '#1c7a4c' : '#d8cfc1'); fit(g, n, x + W - 96, y, W - 140, 36, 600, INK); } else { box(g, x + W - 200, y - 22, 160, 16, 8, '#4a433d'); } });
         if (hot) { box(g, x + 36, h - 150, W - 72, 22, 11, '#ddd4c6'); box(g, x + 36 + (W - 72) * (1 - work), h - 150, Math.max(22, (W - 72) * work), 22, 11, work > .98 ? '#1c7a4c' : pick.color); } });
     },
     owner(g, w, h, step, k) {
-      const up = step === 4 ? out(clamp((k - .08) * 1.8)) : .32; g.fillStyle = '#171412'; g.fillRect(0, 0, w, h); fit(g, 'اليوم', w - 48, 170, 300, 64, 700, IVORY); fit(g, named(), w - 48, 230, w - 96, 34, 500, '#a59d92'); box(g, 36, 280, w - 72, 430, 36, '#26211e'); asIs(g, 36, w - 72, () => { [.34, .5, .42, .66, .58, .95].forEach((v, i) => { const H = 330 * v * mix(.35, 1, i === 5 ? up : clamp(up * 1.6)); box(g, 74 + i * 67, 672 - H, 42, H, 12, i === 5 ? pick.color : '#5a5048'); }); });
+      const up = step === 4 ? out(clamp((k - .08) * 1.8)) : .32; g.fillStyle = '#171412'; g.fillRect(0, 0, w, h); fit(g, 'اليوم', w - 48, 170, 300, 64, 700, IVORY); if (live.on) fit(g, digits(live.orders.length), 60, 196, 170, 108, 700, IVORY, 'left'); fit(g, named(), w - 48, 230, w - 96, 34, 500, '#a59d92'); box(g, 36, 280, w - 72, 430, 36, '#26211e'); asIs(g, 36, w - 72, () => { [.34, .5, .42, .66, .58, live.on ? Math.min(.95, .08 + live.orders.length * .18) : .95].forEach((v, i) => { const H = 330 * v * mix(.35, 1, i === 5 ? up : clamp(up * 1.6)); box(g, 74 + i * 67, 672 - H, 42, H, 12, i === 5 ? pick.color : '#5a5048'); }); });
       [0, 1, 2].forEach((i) => { const y = 744 + i * 112; box(g, 36, y, w - 72, 92, 26, '#26211e'); disc(g, w - 88, y + 46, 20, i ? '#5a5048' : pick.color); box(g, w - 330, y + 38, 200, 14, 7, '#6d6359'); box(g, 72, y + 34, 84 * mix(.4, 1, up), 24, 12, i ? '#4a423b' : pick.color); });
     },
   };
@@ -2219,7 +2233,7 @@ const shop = (() => {
     let fx = 0, zoom = 1, shown = -1, drawn5 = -1; const names = ['phone', 'till', 'team', 'owner'];
     return { s, c, enter() { s.add(...sets); shown = -1; fx = 0; zoom = 1; }, leave() { world.add(...sets); }, step(i) { modeAt = clock - i * STEP - .01; },
       draw(time, w, h, frameSize) {
-        const age = Math.max(0, time - modeAt), step = Math.floor(age / STEP) % 5, k = calm ? 1 : age % STEP / STEP, narrow = !frameSize && portrait, dev = TURN[step], first = shown < 0 || dirty;
+        const age = Math.max(0, time - modeAt), now5 = live.on ? live.scene(time) : null, step = now5 ? now5.step : Math.floor(age / STEP) % 5, k = calm ? 1 : now5 ? now5.k : age % STEP / STEP, narrow = !frameSize && portrait, dev = TURN[step], first = shown < 0 || dirty;
         if (step !== shown || first) { steps.forEach((b, i) => { b.setAttribute('aria-pressed', String(i === step)); if (first) b.querySelector('span').textContent = STORY[pick.kind].steps[i]; }); shown = step; }
         const tick = Math.floor(time * (touch ? 10 : 15)); if (first || tick !== drawn5) { drawn5 = tick; if (first) desk5.go(); (first ? [0, 1, 2, 3] : [dev]).forEach((i) => P[i].go((g, a, b) => screens[names[i]](g, a, b, step, k))); dirty = false; }
         desk5.on.visible = !narrow; gear.forEach((d, i) => { const on = i === dev ? 1 : 0; d.e = mix(d.e ?? 0, on, calm ? 1 : .08); d.mat.emissiveIntensity = mix(.6, .98, d.e); d.g.position.z = 1.22 + .12 * d.e; const big = 1.12 + .14 * d.e; d.g.scale.setScalar(big); d.g.position.y = .95 + d.gap + d.h / 2 * big; });
@@ -2331,6 +2345,31 @@ const shop = (() => {
       } };
   }
 
+  /* a real order: the visitor's phone is the customer, this page is the shop */
+  const board5 = $('#live5'), list5 = $('#liveList'), word5 = $('#liveWord'), far5 = Live && !Live.reachable, live = { on: false, near: false, orders: [], last: null, queue: [], cur: null, at: 0, room: '', key: '', link: null,
+    goods: (o) => o.items.map(([n, q]) => (q > 1 ? `${n} × ${digits(q)}` : n)).join(RTL ? '، ' : ', '), rest: () => live.orders.filter((o) => o !== live.last).slice(0, 5),
+    scene(time) { const c = live.cur; if (!c || (time - live.at > c.d && live.queue.length)) { live.cur = live.queue.shift() || c || { step: 0, a: .2, b: .2, d: .1, o: null }; live.at = time; if (live.cur.o) live.last = live.cur.o; dirty = true; } const n = live.cur; return { step: n.step, k: mix(n.a, n.b, clamp((time - live.at) / n.d)) }; },
+    url: () => `${Live.beside('try.html')}${RTL ? '' : '?l=en'}#b=${Live.pack({ name: named(), kind: trade(), color: pick.color })}&r=${live.room}&x=${live.key}` };
+  const poster = () => { if (!live.on) return; const u = live.url(); $('#liveOpen').href = u; if (!touch && !far5) Live.drawQr($('#liveQr'), u, '#111111', '#f7f5f0'); };
+  const tellLive = () => { board5.classList.toggle('is-near', live.near); board5.classList.toggle('no-qr', touch || far5); $('#liveFar').hidden = !far5; word5.textContent = live.near ? (live.orders.length ? 'هاتف الزبون متصل.' : 'هاتف الزبون متصل. اطلب منه الآن.') : live.orders.length ? 'انقطع هاتف الزبون. نحتفظ بالطلبات هنا.' : touch || far5 ? 'افتح صفحة الزبون، واطلب منها، ثم عد إلى هنا.' : 'صوّر الكود بكاميرا هاتفك، واطلب كأنك زبون.'; };
+  const listLive = () => { const v = voice(); list5.replaceChildren(...live.orders.slice(0, 3).map((o) => { const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span'); b.textContent = `${v.one} ${digits(o.no)}${o.name ? SEP + o.name : ''}`; s.textContent = [live.goods(o), o.slot, o.note].filter(Boolean).join(SEP); li.append(b, s); if (o.s < 2) { const m = document.createElement('button'); m.type = 'button'; m.textContent = v.moves[o.s]; m.addEventListener('click', () => { o.s++; live.link.sure('state', { id: o.id, s: o.s, no: o.no }); live.queue.push(...(o.s === 1 ? [{ step: 1, a: .79, b: 1, d: .7, o }, { step: 2, a: 0, b: .78, d: 1.7, o }] : [{ step: 2, a: .79, b: 1, d: .7, o }, { step: 3, a: 0, b: .78, d: 1.6, o }])); listLive(); }); li.append(m); } else { const e = document.createElement('em'); e.textContent = v.states[2]; li.append(e); } return li; })); };
+  const goods5 = () => live.link?.send('shop', { name: named(), color: pick.color });
+  function goLive(on) {
+    if (live.on === on || (on && !Live)) return; if (!on) { live.link?.stop(); Object.assign(live, { on, near: false, orders: [], last: null, queue: [], cur: null, link: null }); } else {
+      Object.assign(live, { on, room: Live.random(8), key: Live.random(16) }); Live.chime(true);
+      live.link = Live.line({ room: live.room, key: live.key, me: 'shop', state(s) { live.near = s.near; tellLive(); }, on(m) {
+        if (m.t === 'hi') { goods5(); (Array.isArray(m.ids) ? m.ids : []).forEach((id) => { const o = live.orders.find((x) => x.id === id); if (o) live.link.send('state', { id, s: o.s, no: o.no }); }); }
+        if (m.t === 'order') { const o = Live.order(m.o); if (!o?.id || !o.items.length || live.orders.some((x) => x.id === o.id) || live.orders.length > 60) return; o.no = live.orders.length + 1; o.s = 0; live.orders.unshift(o); live.link.sure('state', { id: o.id, s: 0, no: o.no }); live.queue.push({ step: 0, a: .55, b: 1, d: 1.5, o }, { step: 1, a: 0, b: .78, d: 1.7, o }); if (live.queue.length > 6) live.queue.splice(0, live.queue.length - 4); listLive(); tellLive(); Live.chime(true); navigator.vibrate?.(60); if (mode !== 1) go(1); }
+      } });
+    }
+    $('#signForm').classList.toggle('is-live', on); board5.hidden = !on; $('#liveOff').hidden = !on; modeAt = clock; dirty = true; poster(); tellLive(); listLive();
+  }
+  $('#liveOn').addEventListener('click', () => goLive(true)); $('#liveOff').addEventListener('click', () => goLive(false)); addEventListener('pagehide', (e) => { if (!e.persisted) live.link?.stop(); });
+  $('#liveOpen').addEventListener('click', (e) => { if (touch) return; e.preventDefault(); if (!window.open(live.url(), 'kodea-guest', 'width=430,height=860')) location.href = live.url(); });
+  $('#liveSend').addEventListener('click', async (e) => { const b = e.currentTarget, url = live.url(); if (touch && navigator.share) { try { await navigator.share({ title: named(), url }); } catch {} return; } T.copy(url, b); });
+
+  window.kodeaPack = (front) => ({ typed: pick.name, name: named(), kind: front ? trade() : kit.kind, color: front || !worn ? pick.color : worn[0], parts: front ? [] : [...kit.on].sort() });
+
   const MAKERS = [null, makeInside, null, makeThings, makeWall], made = [];
   function go(n) { // a short fade hides the building of a view the first time it is opened
     if (n === mode || turning) return; turning = true; views.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n))); { const bar5 = views[n].parentNode; if (bar5.scrollWidth > bar5.clientWidth) bar5.scrollBy({ left: views[n].getBoundingClientRect().left + views[n].offsetWidth / 2 - innerWidth / 2, behavior: calm ? 'instant' : 'smooth' }); } if (n === 1 && mode === 0 && !calm) doorAt = clock;
@@ -2340,14 +2379,14 @@ const shop = (() => {
     }, (doorAt >= 0 ? 420 : 0) + (calm ? 0 : 300));
   }
   views.forEach((b, i) => b.addEventListener('click', () => go(i))); $('#door').addEventListener('click', () => go(1)); steps.forEach((b, i) => b.addEventListener('click', () => made[1]?.step(i)));
-  $('#fitPhoto').addEventListener('change', (e) => { const f = e.target.files[0]; if (f) made[4]?.take(f); e.target.value = ''; }); $('#fitOut').addEventListener('click', () => { const k = [1, 0, 2, 4][pick.kind]; kit.kind = k; kit.on = new Set([[0, 1, 3, 5], [1, 2, 3, 5], [0, 3, 5, 7], [0, 3, 5, 7]][pick.kind]); kit.mine = kit.own = true; builder.label(); refresh(); wear([pick.color], pick.logo); builder.sleep(); jump($('#build')); });
+  $('#fitPhoto').addEventListener('change', (e) => { const f = e.target.files[0]; if (f) made[4]?.take(f); e.target.value = ''; }); $('#fitOut').addEventListener('click', () => { const k = trade(); kit.kind = k; kit.on = new Set([[1, 2, 3, 5], [0, 1, 3, 5], [0, 3, 5, 7], [0, 2, 3, 5], [0, 3, 5, 7], [0, 1, 3, 5]][k]); kit.mine = kit.own = true; builder.label(); refresh(); wear([pick.color], pick.logo); builder.sleep(); jump($('#build')); });
 
   /* the choices */
   const press = () => { kinds.forEach((b, i) => b.setAttribute('aria-pressed', String(i === pick.kind))); styles.forEach((b, i) => b.setAttribute('aria-pressed', String(i === pick.style))); dots.forEach((b) => b.setAttribute('aria-pressed', String(!pick.logo && b.dataset.c === pick.color))); };
   const order = () => { if (mode === 4) { $('#signSend').textContent = 'اطلب تنفيذ لافتتك'; $('#signSend').href = T.hello('جرّبت لافتة على صورة محلي، وسأرسل لكم الصورة.', `${pick.name ? pick.name + ' · ' : ''}${styles[pick.style].textContent} · ${pick.color.toUpperCase()}`); return; } $('#signSend').textContent = 'اطلب هوية لنشاطك'; const kind = kinds[pick.kind].textContent, look = styles[pick.style].textContent; $('#signSend').href = T.hello(pick.name ? `${'أريد هوية ولافتة لنشاطي: '}${pick.name}` : 'أريد هوية ولافتة لنشاطي.', `${kind} · ${look} · ${pick.color.toUpperCase()}`); };
-  const again = (quick = true) => { paint(); dirty = true; if (mode === 2) tellHour(); press(); order(); pending = quick; signAt = clock + (quick ? .02 : .3); };
+  const again = (quick = true) => { paint(); dirty = true; if (mode === 2) tellHour(); press(); order(); if (live.on) { poster(); goods5(); } pending = quick; signAt = clock + (quick ? .02 : .3); };
   let typing = 0; field.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => { pick.name = field.value.trim().replace(/\s+/g, ' '); again(); }, 90); }); $('#signForm').addEventListener('submit', (e) => { e.preventDefault(); field.blur(); });
-  kinds.forEach((b, i) => b.addEventListener('click', () => { if (i === pick.kind) return; pick.kind = i; roomAt = clock + .08; again(false); })); styles.forEach((b, i) => b.addEventListener('click', () => { pick.style = i; again(); })); dots.forEach((b) => b.addEventListener('click', () => { pick.color = b.dataset.c; pick.logo = null; found = []; $('#hueBuild').hidden = true; note.textContent = ''; again(); }));
+  kinds.forEach((b, i) => b.addEventListener('click', () => { if (i === pick.kind && pick.trade == null) return; if (live.on) goLive(false); pick.trade = null; pick.kind = i; roomAt = clock + .08; again(false); })); styles.forEach((b, i) => b.addEventListener('click', () => { pick.style = i; again(); })); dots.forEach((b) => b.addEventListener('click', () => { pick.color = b.dataset.c; pick.logo = null; found = []; $('#hueBuild').hidden = true; note.textContent = ''; again(); }));
   let found = []; const input = $('#logo'), take = (file) => {
     if (!file) return; if (!file.type.startsWith('image/')) { note.textContent = 'اختر صورة، مثل PNG أو JPG أو SVG.'; return; }
     const img = new Image(); img.onload = () => { let c = []; try { c = T.hues.read(img); } catch {} if (!c.length) { note.textContent = 'لم نجد ألوانًا واضحة في هذه الصورة. جرّب نسخة أخرى من الشعار.'; return; } found = c; pick.logo = img; pick.pale = c.every((x) => T.lum(x) > .6); pick.color = c[0]; $('#hueBuild').hidden = false; note.textContent = 'شعارك على الواجهة، واللافتة بلونه.'; again(); }; img.onerror = () => { note.textContent = 'تعذّر فتح هذه الصورة. جرّب PNG أو JPG.'; }; img.src = URL.createObjectURL(file);
@@ -2360,8 +2399,9 @@ const shop = (() => {
     const [w, h] = mode === 4 ? made[4].size : [1600, 1200], c = shoot(w, h), g = c.getContext('2d'); g.font = '500 24px Inter, sans-serif'; g.textAlign = 'center'; g.fillStyle = 'rgba(247,245,240,.62)'; g.fillText('kodeaa.com', w / 2, h - 34); return c;
   }
   $('#signSave').addEventListener('click', () => picture().toBlob(async (b) => { const file = new File([b], 'kodea-shop.jpg', { type: 'image/jpeg' }); if (touch && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); } catch {} return; } const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }, 'image/jpeg', .92));
+  if (window.kodeaFor) { const b = window.kodeaFor; pick.name = field.value = b.name; pick.trade = b.kind; pick.kind = [1, 0, 2, 3, 3, 3][b.kind]; pick.color = b.color; pick.style = b.style; if (b.kind > 2) kinds[3].textContent = voice().type; paint(); }
   views[0].setAttribute('aria-pressed', 'true'); show5(0); press(); order(); turnable(stage5, () => true, false);
-  return { draw, street, cam, pick, again, picture, take, go, get view() { return view5; }, get mode() { return mode; }, set hour(v) { hour = v; held5 = true; tellHour(); } };
+  return { draw, street, cam, pick, again, picture, take, go, goLive, live, get view() { return view5; }, get mode() { return mode; }, set hour(v) { hour = v; held5 = true; tellHour(); } };
 })();
 
 /* ---------- the brief: a sentence the visitor completes ---------- */
@@ -2412,6 +2452,7 @@ const wear = (colors, img) => {
   worn = glow && t.lum(main) < .16 ? [main, glow] : [main]; // a dark brand is lit by its brighter second colour
   if (img) { try { const c = t.hues.read(img); pale = c.length && c.every((h) => t.lum(h) > .6); } catch {} } builder.brand(worn, img, pale);
 };
+if (window.kodeaFor) { const b = window.kodeaFor; kit.kind = b.kind; kit.on = new Set(b.parts.length ? b.parts : KINDS[b.kind].first); kit.mine = kit.own = true; builder.label(); wear([b.color]); refresh(); }
 { // a shared link opens on the same choices
   const m = location.hash.match(/^#build=([0-5])\.([0-7]*)(?:\.([0-9a-f]{6}))?(?:\.([0-9a-f]{6}))?$/); if (m) { kit.kind = +m[1]; kit.on = new Set([...m[2]].map(Number)); kit.mine = kit.own = true; builder.label(); if (m[3]) wear([m[3], m[4]].filter(Boolean).map((h) => '#' + h)); refresh(); scrollTo({ top: $('#build').getBoundingClientRect().top + scrollY + 2, behavior: 'instant' }); }
 }
