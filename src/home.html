@@ -22,7 +22,7 @@ h1, h2, p { margin: 0; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; border-radius: 4px; }
 
-.film { position: relative; height: 661vh; } /* 410vh of story, then the dive into the first project */
+.film { position: relative; height: 540vh; } /* PACE in the script says how much of it each part takes */
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg); }
 .stage::before { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; opacity: .05; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .6 0 0 0 0 .6 0 0 0 0 .6 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 .stage { touch-action: pan-y; } .is-turning, .is-turning * { cursor: grabbing !important; user-select: none; }
@@ -83,9 +83,9 @@ h1 span, [data-title] span { display: block; width: max-content; }
 /* a film that takes over from the one before it: laid over its last screen, unseen until its turn */
 .takes-over { margin-top: -100vh; margin-top: -100svh; z-index: 1; }
 .takes-over.is-waiting { pointer-events: none; }
-.takes-over.is-waiting .stage { visibility: hidden; }
+.takes-over.is-waiting .stage, .takes-over.is-waiting .stage * { visibility: hidden !important; pointer-events: none !important; }
 .anchor { position: absolute; top: 0; left: 0; width: 1px; height: 1px; }
-.works { position: relative; height: 905vh; }
+.works { position: relative; height: 700vh; }
 .works .anchor { top: 100vh; }
 .is-arriving .jump, .is-leaving .pick { opacity: 0; visibility: hidden; }
 .jump, .pick { transition: opacity .4s ease, visibility 0s; }
@@ -132,7 +132,7 @@ body.on-rest .top { color: var(--ink); } body.on-rest .top .btn:hover { backgrou
 .also b { color: var(--ivory); font-weight: 600; }
 
 @media (max-width: 899px) {
-  .works { height: 865vh; }
+  .works { height: 680vh; }
   .work { inset-inline: var(--pad); width: auto; top: auto; bottom: 88px; transform: translateY(var(--y, 26px)); }
 .work h3 { margin-bottom: .3rem;  }
 .work .d { margin-top: .4rem;  }
@@ -143,7 +143,7 @@ body.on-rest .top { color: var(--ink); } body.on-rest .top .btn:hover { backgrou
 }
 
 /* ---------- the services ---------- */
-.services { position: relative; height: 560vh; background: var(--bg); }
+.services { position: relative; height: 420vh; background: var(--bg); }
 #stage3 { color: var(--ivory); transition: color .3s ease; }
 body[data-tone="fire"] #stage3, body[data-tone="light"] #stage3 { color: var(--ink); }
 .serv { position: absolute; z-index: 4; inset-inline: var(--pad); bottom: clamp(26px, 5vh, 56px); display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: end; gap: clamp(24px, 6vw, 110px); opacity: 0; visibility: hidden; transform: translateY(22px); transition: opacity .3s ease, transform .6s var(--ease), visibility 0s .3s; }
@@ -151,6 +151,7 @@ body[data-tone="fire"] #stage3, body[data-tone="light"] #stage3 { color: var(--i
 .serv.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 .serv h3 { margin: 0; text-wrap: balance;  }
 .serv p { margin-top: .4rem; max-width: 25em;  }
+.serv .eg { font-size: var(--fs-ui); } .serv .eg a { display: inline-block; padding: 4px 0; font-weight: 700; text-underline-offset: .35em; }
 .serv ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(18px, 2.4vw, 44px); }
 .serv li { padding: .6rem 0; border-top: 1px solid currentColor; border-color: color-mix(in srgb, currentColor 26%, transparent);  }
 
@@ -202,10 +203,11 @@ body[data-tone="fire"] #stage3, body[data-tone="light"] #stage3 { color: var(--i
   .parts { margin-top: 2px; column-gap: 20px; }
   .parts button { min-height: 44px; font-size: .8438rem; }
   .send { margin-top: 14px; } .extras { justify-content: space-between; gap: 0 14px; margin-top: -4px; }
-  .maker .send-note { display: none; }
   .send .btn { flex: 1 1 40%; min-height: 48px; padding: 0 8px; font-size: .8438rem; }
   .send .more { min-height: 40px; font-size: .8125rem; }
 }
+/* short laptop windows: everything fits between the bar and the edge */
+@media (min-width: 900px) and (max-height: 760px) { .maker { top: calc(50% + 38px); } .maker #why:not(.is-live) { display: none; } .maker .tell { margin-top: 0; } .maker .tell input { height: 44px; } .maker h3 { margin-top: 9px; } .maker .kinds { column-gap: 13px; } .maker .kinds button { padding: 5px 0; } .maker .parts { margin-top: 2px; } .maker .parts button { min-height: 37px; padding: 2px 0; } .maker .send .btn { min-height: 44px; } }
 @media (max-width: 899px) and (max-height: 700px) { .maker h3, .extras { display: none; } .parts button { min-height: 40px; } .kinds button { padding: 5px 0; } }
 
 /* the bar takes the ink of the page it is over */
@@ -239,8 +241,7 @@ select.blank { padding-inline-end: .95em; background: url("data:image/svg+xml,%3
 .ways { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(22px, 4vh, 44px); }
 .ways .btn { min-height: 64px; padding: 0 30px; background: var(--ink); color: var(--ivory);  }
 .ways .btn:hover { background: #2c2926; }
-.ways .btn.plain { background: none; color: var(--ink); border: 2px solid var(--ink); }
-.ways .btn.plain:hover { background: var(--ink); color: var(--ivory); }
+.or { margin-top: 1rem; font-size: var(--fs-ui); font-weight: 500; } .or a { display: inline-block; padding: 4px 0; font-weight: 700; text-underline-offset: .35em; }
 .contact small { display: block; margin-top: 1.2rem; max-width: 46em;  }
 
 /* ---------- from idea to launch ---------- */
@@ -273,8 +274,8 @@ select.blank { padding-inline-end: .95em; background: url("data:image/svg+xml,%3
 /* ---------- the shop front: a name on a street at night ---------- */
 .front { position: relative; z-index: 1; height: 100vh; height: 100svh; min-height: 640px; } .front .stage { height: 100%; }
 @media (hover: hover) { #stage5 canvas { cursor: grab; } }
-#stage5::after { content: ""; position: absolute; z-index: 2; inset: 0; background: linear-gradient(to left, rgba(12, 11, 11, .86) 8%, rgba(12, 11, 11, 0) 46%); pointer-events: none; }
-[dir="ltr"] #stage5::after { background: linear-gradient(to right, rgba(12, 11, 11, .86) 8%, rgba(12, 11, 11, 0) 46%); }
+#stage5::after { content: ""; position: absolute; z-index: 2; inset: 0; background: linear-gradient(transparent 80%, rgba(12, 11, 11, .82)), linear-gradient(to left, rgba(12, 11, 11, .86) 8%, rgba(12, 11, 11, 0) 46%); pointer-events: none; }
+[dir="ltr"] #stage5::after { background: linear-gradient(transparent 80%, rgba(12, 11, 11, .82)), linear-gradient(to right, rgba(12, 11, 11, .86) 8%, rgba(12, 11, 11, 0) 46%); }
 #signName { display: block; width: 100%; margin-top: 8px; padding: 0; border: 0; border-bottom: 2px solid var(--orange); border-radius: 0; background: none; color: var(--ivory); font: var(--w-head) var(--fs-title)/2.3 var(--face); }
 #signName::placeholder { color: #75706a; opacity: 1; overflow: visible; }
 #signName:focus { outline: 0; border-color: var(--ivory); }
@@ -287,37 +288,44 @@ select.blank { padding-inline-end: .95em; background: url("data:image/svg+xml,%3
 .signer .send { margin-top: clamp(16px, 3vh, 30px); } .signer .extras { min-height: 2.4rem; align-items: center; } .more[hidden] { display: none; } #signNote { font-size: var(--fs-note); color: var(--soft); }
 @media (max-width: 899px) { .front { min-height: 720px; } #stage5::after, [dir="ltr"] #stage5::after { height: auto; background: linear-gradient(transparent calc(100% - var(--words, 45%) - 96px), rgba(12, 11, 11, .95) calc(100% - var(--words, 45%) - 6px)); } .signer h3 { display: none; } .signer .kinds { margin-top: 4px; } .signer .dots { margin-top: 6px; gap: 0; } .signer .dots button { width: 40px; } #signName { margin-top: 2px; font-size: 1.5rem; } .signer .kinds { gap: 22px; } .signer .btn { flex: 1; padding: 0 12px; } .from-logo { margin-inline-start: auto; } .signer .extras { justify-content: flex-start; } }
 @media (min-width: 900px) { .path { min-height: 100vh; } }
-/* five views of one business */
-.signer[data-view="0"] [data-in]:not([data-in*="0"]) { display: none !important; } .signer[data-view="1"] [data-in]:not([data-in*="1"]) { display: none !important; } .signer[data-view="2"] [data-in]:not([data-in*="2"]) { display: none !important; } .signer[data-view="3"] [data-in]:not([data-in*="3"]) { display: none !important; } .signer[data-view="4"] [data-in]:not([data-in*="4"]) { display: none !important; } 
-.views { position: absolute; z-index: 5; bottom: 34px; inset-inline-end: calc(var(--pad) * .6); display: flex; gap: 4px; padding: 5px; border-radius: 16px; background: rgba(17, 15, 14, .78); box-shadow: inset 0 0 0 1px rgba(247, 245, 240, .16), 0 18px 40px rgba(0, 0, 0, .4); }
-.views button { min-height: 46px; padding: 0 20px; border: 0; border-radius: 11px; background: none; color: #c9c2b8; font-size: var(--fs-ui); font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .25s ease, color .25s ease; } .views button:hover { color: var(--ivory); } .views button[aria-pressed="true"] { background: var(--ivory); color: var(--ink); }
+/* one story in four steps: each part of the form belongs to some of its moments */
+.signer[data-view="0"] [data-in]:not([data-in*="0"]) { display: none !important; } .signer[data-view="1"] [data-in]:not([data-in*="1"]) { display: none !important; } .signer[data-view="2"] [data-in]:not([data-in*="2"]) { display: none !important; } .signer[data-view="3"] [data-in]:not([data-in*="3"]) { display: none !important; } .signer[data-view="4"] [data-in]:not([data-in*="4"]) { display: none !important; } .signer[data-view="5"] [data-in]:not([data-in*="5"]) { display: none !important; } .signer[data-view="6"] [data-in]:not([data-in*="6"]) { display: none !important; }
+.acts { position: absolute; z-index: 5; bottom: 30px; inset-inline-end: calc(var(--pad) * .8); width: min(53vw, 900px); display: flex; align-items: flex-end; gap: 14px; transition: opacity .5s ease; }
+.acts button { padding: 0; border: 0; background: none; color: #b9b2a8; cursor: pointer; } .acts .act { position: relative; flex: 1; min-height: 52px; padding-top: 16px; font-size: var(--fs-ui); font-weight: 600; text-align: start; white-space: nowrap; transition: color .25s ease; }
+.acts .act::before, .acts .act::after { content: ""; position: absolute; top: 0; inset-inline: 0; height: 3px; border-radius: 3px; background: rgba(247, 245, 240, .28); } .acts .act::after { background: var(--orange); transform: scaleX(var(--p, 0)); transform-origin: left; } [dir="rtl"] .acts .act::after { transform-origin: right; }
+.acts .act:hover, .acts .act[aria-current] { color: var(--ivory); } .acts .hold { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; } .acts .hold:hover { color: var(--ivory); } .hold svg { width: 20px; height: 20px; fill: currentColor; } .hold .go5, .hold[aria-pressed="true"] .stop5 { display: none; } .hold[aria-pressed="true"] .go5 { display: block; }
+.signer[data-view="0"] ~ .acts, .signer[data-view="6"] ~ .acts { opacity: 0; visibility: hidden; }
+.signer h2 { text-wrap: balance; } .signer .kinds#brandOn { margin-top: 14px; } .shown5 { font-size: var(--fs-note); color: #a09b94; }
+@media (min-width: 900px) { .signer[data-view="2"] :is(h2, p), .signer[data-view="4"] :is(h2, p) { max-width: min(27vw, 26em); } }
+@media (max-width: 899px) and (max-height: 719px) { .front { min-height: 600px; } }
+.on-things #signStyle, .on-things #signStyles { display: none; }
+.turn5 { display: flex; align-items: center; gap: 16px; margin-top: clamp(14px, 2.6vh, 26px); font-size: var(--fs-ui); font-weight: 600; }
 .door { position: absolute; z-index: 3; top: 0; left: 0; width: 0; height: 0; padding: 0; border: 0; background: none; cursor: pointer; } .door span { position: absolute; top: 0; left: 0; display: grid; place-items: center; min-height: 44px; padding: 0 20px; border-radius: 22px; background: var(--ivory); color: var(--ink); font-size: var(--fs-ui); font-weight: 700; white-space: nowrap; transform: translate(-50%, -50%); box-shadow: 0 10px 26px rgba(0, 0, 0, .45); transition: transform .3s var(--ease); } .door:hover span { transform: translate(-50%, -50%) scale(1.07); }
-.signer:not([data-view="0"]) ~ .door, .signer:not([data-view="4"]) ~ .fit-box { display: none; } .front:not(:has(.signer.is-on)) .views, .front:not(:has(.signer.is-on)) .door { opacity: 0; }
+.signer:not([data-view="1"]):not([data-view="5"]) ~ .door, .signer:not([data-view="6"]) ~ .fit-box { display: none; } .front:not(:has(.signer.is-on)) .acts, .front:not(:has(.signer.is-on)) .door { opacity: 0; }
 .hush { position: absolute; z-index: 3; inset: 0; background: #0c0b0b; opacity: 0; pointer-events: none; transition: opacity .28s ease; } .hush.is-on { opacity: 1; }
 .flow { margin-top: clamp(16px, 2.6vh, 28px); } .flow button { position: relative; display: flex; align-items: center; gap: 16px; width: 100%; min-height: 46px; padding: 4px 0; border: 0; background: none; color: #a09b94; font-size: var(--fs-ui); font-weight: 500; text-align: start; cursor: pointer; transition: color .3s ease; }
 .flow i { flex: none; width: 12px; height: 12px; border-radius: 50%; background: #5d5751; transition: background-color .3s ease, box-shadow .3s ease; } .flow button:not(:last-child)::before { content: ""; position: absolute; inset-inline-start: 5px; top: calc(50% + 11px); width: 2px; height: calc(100% - 22px); background: #45403b; }
 .flow button:hover { color: var(--ivory); } .flow button[aria-pressed="true"] { color: var(--ivory); font-weight: 700; } .flow button[aria-pressed="true"] i { background: var(--orange); box-shadow: 0 0 0 5px rgba(255, 75, 43, .26); }
-.clock { margin-top: clamp(14px, 2.4vh, 26px); } .clock output { display: block; font: var(--w-head) var(--fs-title)/1.5 var(--face); font-variant-numeric: tabular-nums; }
 .signer input[type="range"] { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: linear-gradient(#57514b, #57514b) center / 100% 3px no-repeat; cursor: pointer; } .signer input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%; border: 0; background: var(--orange); box-shadow: 0 0 0 5px rgba(255, 75, 43, .24); } .signer input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--orange); }
-.talk5 { min-height: 10.6rem; } .signer .talk5 p { display: grid; gap: 2px; margin: 12px 0 0; max-width: none; color: #b3aca3; font-size: var(--fs-ui); } .talk5 small { font-size: var(--fs-note); color: #a09b94; } .talk5 b { color: var(--ivory); font-size: var(--fs-lead); font-weight: 700; line-height: 1.6; } .talk5.is-new p { animation: said .5s var(--ease) both; } .talk5.is-new p + p { animation-delay: .14s; } @keyframes said { from { opacity: 0; transform: translateY(8px); } }
+@keyframes said { from { opacity: 0; transform: translateY(8px); } }
 .fit5 { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 18px; } .signer .fit5 p { flex-basis: 100%; margin: 0; } .fit5 .btn { position: relative; min-height: 48px; padding: 0 20px; background: none; color: var(--ivory); border: 1px solid rgba(247, 245, 240, .5); cursor: pointer; } .fit5 .btn:hover { background: var(--ivory); color: var(--ink); } .fit5 .btn input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; } .fit5 .btn:focus-within { outline: 3px solid var(--orange); outline-offset: 3px; }
-#fitOut { border: 0; } .signer[data-view="1"] .extras, .signer[data-view="2"] .extras { min-height: 0; }
+.signer .send button.btn { border: 0; } .signer .send button.btn.line { border: 1px solid rgba(247, 245, 240, .4); }
 .tick { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: var(--fs-ui); font-weight: 500; cursor: pointer; } .tick input { width: 22px; height: 22px; margin: 0; accent-color: var(--orange); } .dusk5 { flex-basis: 100%; display: flex; align-items: center; gap: 16px; font-size: var(--fs-ui); color: var(--soft); }
 .fit-box { position: absolute; z-index: 3; inset: 0; pointer-events: none; } .fit-box svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .fit-box polygon { fill: transparent; stroke: rgba(255, 255, 255, .75); stroke-width: 1.5; stroke-dasharray: 6 6; pointer-events: all; cursor: move; touch-action: none; }
 .fit-box button { position: absolute; top: -34px; left: -34px; width: 44px; height: 44px; padding: 0; border: 0; background: none; pointer-events: auto; touch-action: none; cursor: grab; } .fit-box button::before { content: ""; position: absolute; top: 25px; left: 25px; width: 18px; height: 18px; border: 3px solid #fff; border-radius: 50%; background: var(--orange); box-shadow: 0 2px 8px rgba(0, 0, 0, .5); box-sizing: border-box; } .fit-box button:nth-of-type(2), .fit-box button:nth-of-type(3) { left: -10px; } .fit-box button:nth-of-type(2)::before, .fit-box button:nth-of-type(3)::before { left: 1px; } .fit-box button:nth-of-type(3), .fit-box button:nth-of-type(4) { top: -10px; } .fit-box button:nth-of-type(3)::before, .fit-box button:nth-of-type(4)::before { top: 1px; }
-@media (min-width: 900px) and (max-width: 1240px) { .views button { padding: 0 12px; } }
-@media (min-width: 900px) and (max-height: 820px) { .signer[data-view="4"] h3, .signer[data-view="4"] > p { display: none; } }
-@media (min-width: 900px) and (max-height: 760px) { .talk5 { min-height: 8.6rem; } .flow button { min-height: 40px; } }
+@media (min-width: 900px) and (max-width: 1240px) { .acts { gap: 10px; width: 54vw; } .acts .act { font-size: .8125rem; } }
+@media (min-width: 900px) and (max-height: 820px) { .signer[data-view="6"] h3, .signer[data-view="6"] > p { display: none; } }
+@media (min-width: 900px) and (max-height: 760px) { .flow button { min-height: 38px; } .flow { margin-top: 10px; } }
 @media (max-width: 899px) {
-  .views { top: 74px; bottom: auto; inset-inline: 0; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-inline: 14px; border-radius: 14px; gap: 0; } .views::-webkit-scrollbar { display: none; } .views button { flex: none; min-height: 42px; padding: 0 12px; font-size: .8438rem; }
+  .acts { top: 80px; bottom: auto; inset-inline: var(--pad); width: auto; gap: 8px; align-items: flex-start; } .acts .act { flex: 1 1 auto; min-height: 46px; padding-top: 10px; font-size: .8125rem; } .acts .hold { width: 36px; margin-top: -2px; margin-inline-end: -8px; }
   .door span { min-height: 40px; padding: 0 16px; } .flow { margin-top: 6px; } .flow button { display: none; min-height: 44px; font-size: var(--fs-lead); } .flow button[aria-pressed="true"] { display: flex; } .flow button::before { display: none; }
-  .clock { margin-top: 4px; } .clock output { font-size: 1.5rem; } .talk5 { min-height: 8.4rem; } .signer .talk5 p { display: grid; margin-top: 6px; } .signer .fit5 p { display: block; font-size: var(--fs-note); } .fit5 { margin-top: 10px; gap: 8px 16px; } .fit5 .btn { flex: 0 1 auto; } .signer[data-view="4"] h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .signer .fit5 p { font-size: .8125rem; }
+  .signer .fit5 p { display: block; font-size: var(--fs-note); } .fit5 { margin-top: 10px; gap: 8px 16px; } .fit5 .btn { flex: 0 1 auto; } .signer[data-view="6"] h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .signer .fit5 p { font-size: .8125rem; }
 }
 .live-join { display: flex; align-items: center; gap: 22px; margin-top: clamp(14px, 2.4vh, 24px); } .live-join canvas { flex: none; width: 172px; height: 172px; border-radius: 14px; image-rendering: pixelated; } .live-join > div { display: grid; justify-items: start; gap: 2px; } .live5 .live-join p { max-width: 17em; margin: 0 0 6px; color: var(--ivory); font-weight: 600; } .live5 .live-join .live-far { color: #b3aca3; font-size: var(--fs-note); font-weight: 500; }
 .live5.is-near .live-join canvas, .live5.no-qr .live-join canvas, .live5.is-near #liveSend, .live5.is-near #liveFar { display: none; } .live5.is-near #liveWord::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-inline-end: 10px; border-radius: 50%; background: #58d99a; box-shadow: 0 0 0 5px rgba(88, 217, 154, .2); }
 .live5.no-qr .live-join p { order: -2; } .live5.no-qr:not(.is-near) #liveOpen { order: -1; min-height: 48px; margin-bottom: 4px; padding: 10px 20px; border-radius: 12px; background: var(--orange); color: var(--ink); font-weight: 700; text-decoration: none; }
 .live-list { margin: 10px 0 0; padding: 0; list-style: none; } .live-list li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 16px; padding: 12px 0; border-top: 1px solid rgba(247, 245, 240, .18); } .live-list li:first-child { animation: said .5s var(--ease) both; } .live-list b { font-size: var(--fs-ui); font-weight: 700; } .live-list span { grid-column: 1; color: #b3aca3; font-size: var(--fs-note); } .live-list button { grid-column: 2; grid-row: 1 / 3; min-height: 44px; padding: 0 16px; border: 0; border-radius: 11px; background: var(--ivory); color: var(--ink); font: 700 var(--fs-ui)/1.5 var(--face); cursor: pointer; } .live-list em { grid-column: 2; grid-row: 1 / 3; color: #58d99a; font-style: normal; font-size: var(--fs-ui); font-weight: 700; }
-.signer[data-view="1"] #fitOut { background: none; color: var(--ivory); border: 1px solid rgba(247, 245, 240, .4); } .signer.is-live #signSteps, .signer.is-live #liveOn, .signer.is-live #fitOut { display: none; } .signer .send:not(:has(> .btn:not([hidden]))) { margin-top: 0; }
+.signer.is-live #signSteps, .signer.is-live #liveOn, .signer.is-live #fitOut, .signer.is-live[data-view="3"] #nextStep { display: none; } .signer .send:not(:has(> .btn:not([hidden]))) { margin-top: 0; }
 .take { width: min(100% - 32px, 460px); max-height: calc(100svh - 32px); padding: 30px 28px 28px; border: 0; border-radius: 22px; background: #f3efe8; color: var(--ink); overflow: auto; } .take::backdrop { background: rgba(8, 7, 7, .72); } .take h2 { font: 700 1.375rem/1.6 var(--face); padding-inline-end: 44px; } .take p { margin-top: 6px; color: #5d554c; font-size: var(--fs-ui); line-height: 1.8; } .take input { display: block; width: 100%; height: 54px; margin: 16px 0 0; padding: 0 16px; border: 1.5px solid #d3c9ba; border-radius: 13px; background: #fffdf9; color: var(--ink); font: 600 1rem/1.6 var(--face); } .take input:focus { outline: 0; border-color: var(--orange); }
 .take canvas { display: block; width: 210px; height: 210px; margin: 18px auto 0; border-radius: 14px; image-rendering: pixelated; } .take-go { display: flex; gap: 10px; margin-top: 20px; } .take-go .btn { flex: 1; padding: 0 12px; } .take .btn.line { background: none; color: var(--ink); border: 1.5px solid #b9ae9f; } .take-x { position: absolute; top: 20px; inset-inline-end: 18px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; } .take-x svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; } .take.no-qr canvas { display: none; }
 @media (min-width: 900px) and (max-height: 820px) { .live-join canvas { width: 138px; height: 138px; } .live-list li:nth-child(n + 3) { display: none; } }
@@ -418,7 +426,7 @@ select.blank { padding-inline-end: .95em; background: url("data:image/svg+xml,%3
 .file { position: relative; z-index: 1; padding-bottom: calc(7vw + 26px); background: var(--bg); }
 .file .stage { min-height: 640px; }
 .file-words { position: absolute; z-index: 4; inset-inline-start: var(--pad); top: 53%; width: min(29vw, 460px); transform: translateY(-50%); }
-.stand { margin: 14px 0 0; padding: 0; border: 0; } .stand legend { padding: 0; color: var(--soft); }
+.stand { min-width: 0; margin: 14px 0 0; padding: 0; border: 0; } .stand legend { padding: 0; color: var(--soft); }
 .stand div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
 .stand button { min-height: 44px; padding: 6px 12px; border: 1px solid rgba(247, 245, 240, .28); border-radius: 11px; background: none; color: var(--ivory); font-size: var(--fs-ui); font-weight: 600; line-height: 1.5; cursor: pointer; transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
 .stand button:hover { border-color: var(--ivory); } .stand button[aria-pressed="true"] { background: var(--ivory); border-color: var(--ivory); color: var(--ink); }
@@ -489,7 +497,9 @@ select.blank { padding-inline-end: .95em; background: url("data:image/svg+xml,%3
 .menu a { position: relative; padding: 8px 0; font-size: var(--fs-ui); font-weight: 600; line-height: 1.6; text-decoration: none; }
 .menu a::after { content: ""; position: absolute; inset-inline: 0; bottom: 4px; height: 2px; background: currentColor; transform: scaleX(0); transition: transform .35s var(--ease); }
 .menu a:hover::after, .menu a[aria-current]::after { transform: none; }
-.menu .lang, .menu .only-menu, .top .wa { display: none; }
+.menu .lang, .menu .only-menu { display: none; }
+.top-end .wa { margin-inline-start: 10px; }
+@media (min-width: 900px) { .top .btn.wa { padding: 0 16px 0 18px; background: var(--orange); border-color: transparent; color: var(--ink); } .top .btn.wa:hover { background: var(--ivory); color: var(--ink); } body[data-tone="fire"] .top .btn.wa { background: var(--ink); color: var(--ivory); } body[data-tone="light"] .top .btn.wa:hover, body.on-rest .top .btn.wa:hover { background: var(--ink); color: var(--ivory); } }
 .top .wa svg { width: 21px; height: 21px; margin-inline-end: 7px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; } .top .wa .ear { fill: currentColor; stroke: none; }
 .menu-btn { display: none; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 .menu-btn i { display: block; width: 24px; height: 2px; margin: 0 auto; background: currentColor; transition: transform .35s var(--ease); }
@@ -503,7 +513,7 @@ select.blank { padding-inline-end: .95em; background: url("data:image/svg+xml,%3
 @media (max-width: 899px) {
   .pair { margin-top: 1.2rem; }
   .menu-btn { display: block; margin-inline-end: -10px; }
-  .top-end .lang, .top .talk { display: none; } .top .wa { display: inline-flex; padding: 0 15px 0 17px; } .menu .only-menu { display: block; }
+  .top-end .lang, .top .talk { display: none; } .top-end .wa { margin: 0; } .top .wa { padding: 0 15px 0 17px; } .menu .only-menu { display: block; }
   .menu { position: fixed; z-index: -1; inset: 0; margin: 0; padding: 110px var(--pad) 40px; flex-direction: column; align-items: flex-start; gap: 6px; background: var(--bg); color: var(--ivory); opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s .25s; }
   .menu a { font: var(--w-head) var(--fs-title)/var(--lh-title) var(--face); }
   .menu .lang { display: block; margin-top: auto; font-size: var(--fs-lead); }
@@ -582,7 +592,7 @@ html[dir="ltr"] .say-it { line-height: 1.85; max-width: 28em; }
 @media (min-width: 900px) and (max-width: 1180px) { .maker { width: 37vw; top: 54%; } .maker h3 { margin-top: 12px; } .extras { margin-top: 10px; } .kinds { column-gap: 14px; } }
 
 /* ---------- without the 3D library: the same words and pictures, laid flat ---------- */
-.flat #scene, .flat .builder, .flat .pick, .flat .jump, .flat .hint, .flat .menu a[href="#build"], .flat .say .more-line, .flat .say a[href="#build"] { display: none; }
+.flat #scene, .flat .builder, .flat .pick, .flat .jump, .flat .hint, .flat .menu a[href="#build"], .flat .say .more-line, .flat .say a[href="#build"], .flat .eg:has(a[href="#build"]) { display: none; }
 .flat .film, .flat .works, .flat .services, .flat .rest { height: auto; margin: 0; }
 .flat .rest-run, .rest.is-plain .rest-run { height: auto; } .flat #stage6, .rest.is-plain #stage6 { position: relative; height: auto; min-height: 0; padding: 60px var(--pad) 10px; } .flat #wall, .rest.is-plain #wall, .flat #stage6::after, .rest.is-plain #stage6::after, .rest.is-plain .jump, .flat .sets > div, .rest.is-plain .sets > div { display: none; } .flat .rest-words, .rest.is-plain .rest-words { position: static; width: auto; transform: none; }
 .flat .sets, .rest.is-plain .sets { grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 48px 32px; } .flat .set, .rest.is-plain .set { grid-area: auto; opacity: 1; visibility: visible; transform: none; }
@@ -671,10 +681,10 @@ addEventListener('unhandledrejection', sceneFailed); addEventListener('error', (
 <section class="services" id="services" aria-label="خدماتنا">
   <h2 class="only-read">خدماتنا</h2>
   <div class="stage" id="stage3">
-    <article class="serv"><div><h3>البرمجة والأنظمة</h3><p>سهّل على عملائك الاختيار والحجز والشراء، ونظّم انتقال العمل بين الأشخاص والأدوات.</p></div><ul><li>مواقع الشركات وصفحات الحملات</li><li>المتاجر الإلكترونية</li><li>تطبيقات الهواتف والويب ومنصات SaaS</li><li>أنظمة CRM وERP ولوحات المتابعة</li><li>الربط بين الأنظمة عبر واجهات API</li><li>الاستضافة والصيانة والدعم الفني</li></ul></article>
-    <article class="serv"><div><h3>البراندنج والإبداع</h3><p>امنح العميل سببًا يتذكّرك به.</p></div><ul><li>مكانة العلامة ورسائلها</li><li>الهوية البصرية</li><li>تجربة المستخدم والواجهات (UX/UI)</li><li>الحملات الإبداعية وكتابة المحتوى</li><li>الفيديو والموشن جرافيك و(CGI)</li><li>المطبوعات والتغليف</li></ul></article>
-    <article class="serv"><div><h3>التسويق والنمو</h3><p>اعرف أي القنوات تجلب فرصًا تستحق المتابعة.</p></div><ul><li>تحسين محركات البحث (SEO)</li><li>البحث التوليدي (AEO/GEO)</li><li>إعلانات Google وMeta</li><li>إدارة المنصات والمحتوى</li><li>تحسين معدلات التحويل (CRO)</li><li>التحليلات والتقارير</li></ul></article>
-    <article class="serv"><div><h3>الذكاء الاصطناعي والأتمتة</h3><p>مساعد ذكي يعرف متى يستعين بفريقك.</p></div><ul><li>وكلاء ذكاء اصطناعي لخدمة العملاء</li><li>أتمتة واتساب</li><li>أتمتة المهام المتكررة</li><li>تلخيص الطلبات ومسودات الردود</li><li>ربط الذكاء الاصطناعي بأنظمتك</li></ul></article>
+    <article class="serv"><div><h3>البرمجة والأنظمة</h3><p>سهّل على عملائك الاختيار والحجز والشراء، ونظّم انتقال العمل بين الأشخاص والأدوات.</p><p class="eg"><span>من أعمالنا:</span> <a href="work/control-oil.html">موقع كنترول أويل</a></p></div><ul><li>مواقع الشركات وصفحات الحملات</li><li>المتاجر الإلكترونية</li><li>تطبيقات الهواتف والويب ومنصات SaaS</li><li>أنظمة CRM وERP ولوحات المتابعة</li><li>الربط بين الأنظمة عبر واجهات API</li><li>الاستضافة والصيانة والدعم الفني</li></ul></article>
+    <article class="serv"><div><h3>البراندنج والإبداع</h3><p>امنح العميل سببًا يتذكّرك به.</p><p class="eg"><span>من أعمالنا:</span> <a href="#rest" data-set="4">منشورات كوديا</a></p></div><ul><li>مكانة العلامة ورسائلها</li><li>الهوية البصرية</li><li>تجربة المستخدم والواجهات (UX/UI)</li><li>الحملات الإبداعية وكتابة المحتوى</li><li>الفيديو والموشن جرافيك و(CGI)</li><li>المطبوعات والتغليف</li></ul></article>
+    <article class="serv"><div><h3>التسويق والنمو</h3><p>اعرف أي القنوات تجلب فرصًا تستحق المتابعة.</p><p class="eg"><span>من أعمالنا:</span> <a href="https://wordpress.org/plugins/mentionready/" target="_blank" rel="noopener">إضافة MentionReady</a></p></div><ul><li>تحسين محركات البحث (SEO)</li><li>البحث التوليدي (AEO/GEO)</li><li>إعلانات Google وMeta</li><li>إدارة المنصات والمحتوى</li><li>تحسين معدلات التحويل (CRO)</li><li>التحليلات والتقارير</li></ul></article>
+    <article class="serv"><div><h3>الذكاء الاصطناعي والأتمتة</h3><p>مساعد ذكي يعرف متى يستعين بفريقك.</p><p class="eg"><span>جرّب بنفسك:</span> <a href="#build">أضف مساعدًا ذكيًا إلى نظامك</a></p></div><ul><li>وكلاء ذكاء اصطناعي لخدمة العملاء</li><li>أتمتة واتساب</li><li>أتمتة المهام المتكررة</li><li>تلخيص الطلبات ومسودات الردود</li><li>ربط الذكاء الاصطناعي بأنظمتك</li></ul></article>
   </div>
 </section>
 <section class="builder takes-over" id="builder" aria-labelledby="buildTitle">
@@ -688,8 +698,7 @@ addEventListener('unhandledrejection', sceneFailed); addEventListener('error', (
       <div class="kinds" role="group" aria-labelledby="kindLabel"><button type="button" aria-pressed="true">متجر</button><button type="button" aria-pressed="false">مطعم</button><button type="button" aria-pressed="false">عيادة</button><button type="button" aria-pressed="false">مصنع</button><button type="button" aria-pressed="false">شركة خدمات</button><button type="button" aria-pressed="false">مركز تعليمي</button></div>
       <h3 id="partLabel">ما تحتاج إليه</h3>
       <div class="parts" role="group" aria-labelledby="partLabel"><button type="button" aria-pressed="false"><span>حجز المنتجات</span><i aria-hidden="true"></i></button><button type="button" aria-pressed="false"><span>الدفع الإلكتروني</span><i aria-hidden="true"></i></button><button type="button" aria-pressed="false"><span>المخزون</span><i aria-hidden="true"></i></button><button type="button" aria-pressed="false"><span>متابعة الطلب بواتساب</span><i aria-hidden="true"></i></button><button type="button" aria-pressed="false"><span>تطبيق للتسوق</span><i aria-hidden="true"></i></button><button type="button" aria-pressed="false"><span>تقارير المبيعات</span><i aria-hidden="true"></i></button><button type="button" aria-pressed="false"><span>الشحن والتوصيل</span><i aria-hidden="true"></i></button><button type="button" aria-pressed="false"><span>مساعد ذكي للمبيعات</span><i aria-hidden="true"></i></button></div>
-      <h3 class="send-note">أرسل اختياراتك إلى كوديا</h3>
-      <div class="send"><a class="btn" data-kit="971507024241" href="https://wa.me/971507024241" target="_blank" rel="noopener">واتساب الإمارات</a><a class="btn line" data-kit="201211147966" href="https://wa.me/201211147966" target="_blank" rel="noopener">واتساب مصر</a><div class="extras"><button type="button" class="more take-it">جرّبه على هاتفك</button><a class="more" href="#contact">أضف تفاصيل</a><button type="button" class="more" id="shareKit">انسخ رابط اختياراتك</button><button type="button" class="more" id="printKit">ملخص للطباعة</button></div></div>
+      <div class="send"><a class="btn" id="useKit" href="#contact">أرسل هذا النظام إلى كوديا</a><div class="extras"><button type="button" class="more take-it">جرّبه على هاتفك</button><button type="button" class="more" id="shareKit">انسخ رابط اختياراتك</button><button type="button" class="more" id="printKit">ملخص للطباعة</button></div></div>
     </div>
   </div>
 </section>
@@ -705,28 +714,31 @@ addEventListener('unhandledrejection', sceneFailed); addEventListener('error', (
 <section class="front" id="front" aria-labelledby="frontTitle">
   <div class="stage" id="stage5">
     <form class="maker signer" id="signForm" novalidate>
-      <h2 id="frontTitle" data-in="0">شاهد اسمك على الواجهة</h2><p data-in="0">اكتب اسم نشاطك، وسنضيء لافتته أمامك.</p>
-      <h2 data-in="1">شاهد نظامك وهو يعمل</h2><p data-in="1">طلب واحد ينتقل من العميل إليك، دون أن ينقله أحد.</p>
-      <h2 data-in="2">يوم كامل في نشاطك</h2><p data-in="2">حرّك الساعة، وشاهد ما يتغيّر مع النظام.</p>
-      <h2 data-in="3">هويتك على كل شيء</h2><p data-in="3">اسمك ولونك على ما يراه عميلك ويلمسه.</p>
-      <h2 data-in="4">لافتتك على محلك</h2><p data-in="4">صوّر واجهتك، وضع عليها لافتة مضيئة باسمك.</p>
-      <input id="signName" name="sign" type="text" maxlength="24" autocomplete="organization" placeholder="مقهى النخلة" aria-label="اسم نشاطك">
-      <h3 id="signKind" data-in="0123">نشاطك</h3>
-      <div class="kinds" id="signKinds" data-in="0123" role="group" aria-labelledby="signKind"><button type="button">مقهى</button><button type="button">متجر</button><button type="button">عيادة</button><button type="button">مكتب</button></div>
-      <h3 id="signStyle" data-in="04">اللافتة</h3>
-      <div class="kinds" id="signStyles" data-in="04" role="group" aria-labelledby="signStyle"><button type="button">حروف مضيئة</button><button type="button">إضاءة خلفية</button><button type="button">نيون</button></div>
-      <h3 id="signColor" data-in="034">اللون</h3>
-      <div class="dots" id="signDots" data-in="034" role="group" aria-labelledby="signColor"><button type="button" data-c="#14604a" style="--c:#14604a" aria-label="أخضر"></button><button type="button" data-c="#8e2233" style="--c:#8e2233" aria-label="نبيتي"></button><button type="button" data-c="#1f4b8f" style="--c:#1f4b8f" aria-label="أزرق"></button><button type="button" data-c="#ff4b2b" style="--c:#ff4b2b" aria-label="برتقالي"></button><button type="button" data-c="#d99a1c" style="--c:#d99a1c" aria-label="ذهبي"></button><button type="button" data-c="#f3ead9" style="--c:#f3ead9" aria-label="أبيض"></button><label class="from-logo"><input type="file" accept="image/*" id="logo"><span>أو من شعارك</span></label></div>
-      <div class="flow" id="signSteps" data-in="1" role="group" aria-label="مراحل الطلب"><button type="button"><i aria-hidden="true"></i><span></span></button><button type="button"><i aria-hidden="true"></i><span></span></button><button type="button"><i aria-hidden="true"></i><span></span></button><button type="button"><i aria-hidden="true"></i><span></span></button><button type="button"><i aria-hidden="true"></i><span></span></button></div>
-      <div class="live5" id="live5" data-in="1" hidden>
+      <h2 id="frontTitle" data-in="0">نشاطك قبل كوديا وبعدها</h2><p data-in="0">اكتب اسم نشاطك، وشاهد ما نضيفه إليه.</p>
+      <h2 data-in="1">يعرفونك من أول نظرة</h2><p data-in="1">اسم واضح ولون واحد على الواجهة وكل ما يحمله عميلك.</p>
+      <h2 data-in="2">من يبحث عنك يجدك</h2><p data-in="2">نجهّز ظهورك على محركات البحث والخرائط، ليصل إليك من يبحث عمّا تقدّمه.</p>
+      <h2 data-in="3">الطلب يصل وحده</h2><p data-in="3">طلب واحد ينتقل من العميل إليك، دون أن ينقله أحد.</p>
+      <h2 data-in="4">المكان مغلق، والرد مستمر</h2><p data-in="4">مساعد ذكي يجيب العميل ويسجّل طلبه، ويترك لك ما يحتاج إلى قرارك.</p>
+      <h2 data-in="5">هذا نشاطك مع كوديا</h2><p data-in="5">الهوية والتسويق والنظام والذكاء الاصطناعي من فريق واحد.</p>
+      <h2 data-in="6">لافتتك على محلك</h2><p data-in="6">صوّر واجهتك، وضع عليها لافتة مضيئة باسمك.</p>
+      <div class="kinds" id="brandOn" data-in="1" role="group" aria-label="أين تراها"><button type="button" aria-pressed="true">على الواجهة</button><button type="button" aria-pressed="false">مع عميلك</button></div>
+      <input id="signName" data-in="06" name="sign" type="text" maxlength="24" autocomplete="organization" placeholder="مقهى النخلة" aria-label="اسم نشاطك">
+      <h3 id="signKind" data-in="0">نشاطك</h3>
+      <div class="kinds" id="signKinds" data-in="0" role="group" aria-labelledby="signKind"><button type="button">مقهى</button><button type="button">متجر</button><button type="button">عيادة</button><button type="button">مكتب</button></div>
+      <h3 id="signStyle" data-in="16">اللافتة</h3>
+      <div class="kinds" id="signStyles" data-in="16" role="group" aria-labelledby="signStyle"><button type="button">حروف مضيئة</button><button type="button">إضاءة خلفية</button><button type="button">نيون</button></div>
+      <h3 id="signColor" data-in="16">اللون</h3>
+      <div class="dots" id="signDots" data-in="16" role="group" aria-labelledby="signColor"><button type="button" data-c="#14604a" style="--c:#14604a" aria-label="أخضر"></button><button type="button" data-c="#8e2233" style="--c:#8e2233" aria-label="نبيتي"></button><button type="button" data-c="#1f4b8f" style="--c:#1f4b8f" aria-label="أزرق"></button><button type="button" data-c="#ff4b2b" style="--c:#ff4b2b" aria-label="برتقالي"></button><button type="button" data-c="#d99a1c" style="--c:#d99a1c" aria-label="ذهبي"></button><button type="button" data-c="#f3ead9" style="--c:#f3ead9" aria-label="أبيض"></button><label class="from-logo"><input type="file" accept="image/*" id="logo"><span>أو من شعارك</span></label></div>
+      <div class="flow" id="signSteps" data-in="3" role="group" aria-label="مراحل الطلب"><button type="button"><i aria-hidden="true"></i><span></span></button><button type="button"><i aria-hidden="true"></i><span></span></button><button type="button"><i aria-hidden="true"></i><span></span></button><button type="button"><i aria-hidden="true"></i><span></span></button><button type="button"><i aria-hidden="true"></i><span></span></button></div>
+      <div class="live5" id="live5" data-in="3" hidden>
         <div class="live-join"><canvas id="liveQr" width="8" height="8" role="img" aria-label="كود صفحة الزبون"></canvas><div><p id="liveWord" role="status"></p><p class="live-far" id="liveFar" hidden>الكود يعمل بعد نشر الموقع على رابطه.</p><button type="button" class="more" id="liveSend">أرسل الرابط</button><a class="more" id="liveOpen" target="_blank" rel="noopener" href="try.html">افتح صفحة الزبون هنا</a></div></div>
         <ol class="live-list" id="liveList" aria-live="polite"></ol>
       </div>
-      <div class="clock" data-in="2"><output id="dayHour" for="dayTime"></output><input type="range" id="dayTime" min="8" max="24" step="0.25" value="8" aria-label="الساعة"><div class="talk5" id="dayTalk"><p><small>دون نظام</small><span id="dayOld"></span></p><p><small>مع النظام</small><b id="dayNew"></b></p></div></div>
-      <div class="fit5" data-in="4"><p id="fitWord">هذه صورة للتجربة. التقط صورة لمحلك أو اخترها من جهازك، وتبقى عندك.</p><label class="btn line"><input type="file" accept="image/*" id="fitPhoto"><span>أضف صورة محلك</span></label><label class="tick"><input type="checkbox" id="fitBoard" checked><span>خلفية للافتة</span></label><label class="dusk5"><span>نهار</span><input type="range" id="fitNight" min="0" max="1" step="0.02" value="0.72" aria-label="من النهار إلى الليل"><span>ليل</span></label></div>
-      <div class="send"><button class="btn" type="button" id="liveOn" data-in="1">جرّبه بهاتفك</button><button class="btn" type="button" id="fitOut" data-in="12">ركّب نظامًا مثله</button><a class="btn" id="signSend" data-in="034" href="https://wa.me/971507024241" target="_blank" rel="noopener">اطلب هوية لنشاطك</a><button class="btn line" type="button" id="signSave" data-in="034">احفظ الصورة</button><div class="extras"><button type="button" class="more take-it" data-in="12">خذ نسخة تعمل على هاتفك</button><button type="button" class="more" id="liveOff" data-in="1" hidden>أنهِ التجربة</button><a class="more" id="signDomain" data-in="03" href="#tools">هل الدومين متاح؟</a><button type="button" class="more" id="hueBuild" hidden>شاهد نظامك بهذه الألوان</button><span id="signNote" role="status"></span></div></div>
+      <div class="fit5" data-in="6"><p id="fitWord">هذه صورة للتجربة. التقط صورة لمحلك أو اخترها من جهازك، وتبقى عندك.</p><label class="btn line"><input type="file" accept="image/*" id="fitPhoto"><span>أضف صورة محلك</span></label><label class="tick"><input type="checkbox" id="fitBoard" checked><span>خلفية للافتة</span></label><label class="dusk5"><span>نهار</span><input type="range" id="fitNight" min="0" max="1" step="0.02" value="0.72" aria-label="من النهار إلى الليل"><span>ليل</span></label></div>
+      <label class="turn5" data-in="5"><span>قبل</span><input type="range" id="wakeBar" min="0" max="1" step="0.005" value="1" aria-label="قبل كوديا وبعدها"><span>بعد</span></label>
+      <div class="send"><button class="btn" type="submit" id="wakeUp" data-in="0">شاهد الفرق</button><button class="btn" type="button" id="nextStep" data-in="1234">التالي</button><button class="btn line" type="button" id="liveOn" data-in="3">جرّبه بهاتفك</button><a class="btn" id="startThis" data-in="5" href="#contact">ابدأ بهذا</a><a class="btn" id="signSend" data-in="6" href="https://wa.me/971507024241" target="_blank" rel="noopener">اطلب تنفيذ لافتتك</a><button class="btn line" type="button" id="signSave" data-in="56">احفظ الصورة</button><div class="extras"><span class="shown5" data-in="24">مشهد توضيحي</span><button type="button" class="more" id="fitOut" data-in="3">ركّب نظامًا مثله</button><button type="button" class="more take-it" data-in="3">خذ نسخة تعمل على هاتفك</button><button type="button" class="more" id="liveOff" data-in="3" hidden>أنهِ التجربة</button><button type="button" class="more" id="rename" data-in="15">غيّر الاسم</button><button type="button" class="more" id="toPhoto" data-in="5">جرّبها على صورة محلك</button><a class="more" id="signDomain" data-in="5" href="#tools">هل الدومين متاح؟</a><button type="button" class="more" id="hueBuild" data-in="1" hidden>شاهد نظامك بهذه الألوان</button><button type="button" class="more" id="fromPhoto" data-in="6">رجوع</button><span id="signNote" role="status"></span></div></div>
     </form>
-    <div class="views" id="views" role="group" aria-label="طرق العرض"><button type="button">واجهتك</button><button type="button">ادخل المحل</button><button type="button">يوم كامل</button><button type="button">هويتك</button><button type="button">على صورة محلك</button></div>
+    <div class="acts" id="acts" role="group" aria-label="ما نضيفه إلى نشاطك"><button type="button" class="act">الهوية</button><button type="button" class="act">التسويق</button><button type="button" class="act">النظام</button><button type="button" class="act">الذكاء الاصطناعي</button><button type="button" class="hold" id="holdActs" aria-label="إيقاف العرض" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="stop5" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/><path class="go5" d="M8 4.8v14.4L19.5 12z"/></svg></button></div>
     <button type="button" class="door" id="door"><span>ادخل</span></button>
     <div class="fit-box" id="fitBox"><svg aria-hidden="true"><polygon></polygon></svg><button type="button" aria-label="الزاوية العليا اليسرى"></button><button type="button" aria-label="الزاوية العليا اليمنى"></button><button type="button" aria-label="الزاوية السفلى اليمنى"></button><button type="button" aria-label="الزاوية السفلى اليسرى"></button></div>
     <div class="hush" id="hush"></div>
@@ -795,7 +807,8 @@ addEventListener('unhandledrejection', sceneFailed); addEventListener('error', (
     <div class="say-it">أهلًا كوديا، أنا <input class="blank" name="name" placeholder="اسمك" aria-label="اسمك" autocomplete="name" maxlength="40">، أحتاج إلى <select class="blank" name="need" aria-label="ما الذي تحتاج إليه؟"><option>موقع جديد</option><option>متجر إلكتروني</option><option>تطبيق</option><option>نظام لإدارة العمل</option><option>هوية وعلامة</option><option>تسويق وإعلانات</option><option>مساعد ذكي وأتمتة</option><option>دومين واستضافة</option><option>مساعدة في الاختيار</option></select>، وأرغب في الإطلاق <select class="blank" name="when" aria-label="متى ترغب في الإطلاق؟"><option>في أقرب وقت</option><option>خلال ثلاثة أشهر</option><option>بعد أكثر من ثلاثة أشهر</option></select>.</div>
     <p class="kit" id="kit" hidden><span>مع رسالتك: <b></b></span><button type="button">إزالة</button></p>
     <label class="more-line">ما الذي تريد أن يتمكّن عملاؤك أو موظفوك من فعله؟ (اختياري)<textarea name="more" rows="2" placeholder="مثال: نريد أن يقارن الطلاب مواعيد الدورات ويسجّلوا عبر الموقع."></textarea></label>
-    <div class="ways"><a class="btn" data-wa="971507024241" href="https://wa.me/971507024241" target="_blank" rel="noopener">أرسلها على واتساب الإمارات</a><a class="btn" data-wa="201211147966" href="https://wa.me/201211147966" target="_blank" rel="noopener">أرسلها على واتساب مصر</a><a class="btn plain" id="byMail" href="mailto:hello@kodeaa.com">بالبريد الإلكتروني</a></div>
+    <div class="ways"><a class="btn" id="sendIt" href="https://wa.me/971507024241" target="_blank" rel="noopener">أرسلها على واتساب</a></div>
+    <p class="or">أو أرسلها إلى <a id="sendOther" href="https://wa.me/201211147966" target="_blank" rel="noopener">واتساب مصر</a> أو <a id="byMail" href="mailto:hello@kodeaa.com">بالبريد الإلكتروني</a></p>
     <small>تفتح رسالتك جاهزة في واتساب أو البريد لتراجعها قبل الإرسال. يُرجى عدم إرسال كلمات مرور أو بيانات دفع.</small>
   </form>
 </section>
@@ -828,7 +841,6 @@ const UAE = '971507024241', EGYPT = '201211147966', inEgypt = Intl.DateTimeForma
 const hello = (...lines) => `https://wa.me/${HOME}?text=${encodeURIComponent(['أهلًا كوديا،', ...(window.kodeaFor && !lines.join().includes(window.kodeaFor.name) ? [`${'معكم '}${window.kodeaFor.name}.`] : []), ...lines].join('\n'))}`;
 $$('[data-home]').forEach((a) => { a.href = hello('أريد أن أتحدث معكم عن مشروع جديد.'); });
 if (inEgypt) {
-  [['.send', 'kit'], ['.ways', 'wa']].forEach(([box, key]) => { const u = $(`${box} [data-${key}="${UAE}"]`), e = $(`${box} [data-${key}="${EGYPT}"]`); if (e.classList.contains('line')) { e.classList.remove('line'); u.classList.add('line'); } u.before(e); });
   const f = $$('.foot a'); f[1].before(f[2]);
 }
 const say = (node, text, back) => { const was = node.textContent; node.textContent = text; clearTimeout(node.timer); if (back) node.timer = setTimeout(() => { node.textContent = was; }, 1800); };
@@ -973,7 +985,7 @@ const hues = (() => {
   }
   return { read };
 })();
-window.kodeaTools = { HOME, inEgypt, hello, copy, hues, lum, inkOn, contrast };
+window.kodeaTools = { HOME, UAE, EGYPT, inEgypt, hello, copy, hues, lum, inkOn, contrast };
 
 /* ---------- the same business as a small app to keep (app.html) ---------- */
 if (window.KodeaLive) {
@@ -1000,7 +1012,12 @@ const span = (p, a, b) => ease(clamp((p - a) / (b - a)));
 
 /* ---------- the words follow the scroll even if WebGL is missing ---------- */
 // 0 to 1 is the story of the system, 1 to 1.3 the dive into its screen; the last stretch holds still for the handover
-const readScroll = () => clamp(-film.getBoundingClientRect().top / ((film.offsetHeight - stage.clientHeight) * .95) * 1.3, 0, 1.3);
+// [share of the scroll, moment]: the wordless stretch goes by faster, so the four texts keep all their time
+const PACE = [[0, 0], [.036, .05], [.213, .36], [.723, .885], [.845, 1.045], [1, 1.3]];
+const readScroll = () => {
+  const k = clamp(-film.getBoundingClientRect().top / ((film.offsetHeight - stage.clientHeight) * .95)), i = Math.max(1, PACE.findIndex(([at]) => k <= at)), [a, b] = [PACE[i - 1], PACE[i]];
+  return mix(a[1], b[1], (k - a[0]) / (b[0] - a[0]));
+};
 function words(p) {
   says.forEach((s) => {
     s.classList.toggle('is-on', p >= +s.dataset.from && p < +s.dataset.to);
@@ -1743,11 +1760,11 @@ const lastWork = WORKS.length - 1, workMark = $('#work');
 const worksRun = () => worksEl.offsetHeight - stage2.clientHeight * 2.15 - workMark.offsetTop;
 const readWorks = () => { const s = -worksEl.getBoundingClientRect().top, pre = workMark.offsetTop; return s < pre ? clamp(s / pre - 1, -1, 0) : clamp((s - pre) / worksRun()); };
 // the walk rests at each screen, then moves on
-const walk = (v) => { const x = Math.max(0, v) * lastWork, i = Math.min(lastWork - 1, Math.floor(x)); return i + ease(clamp((x - i - .24) / .52)); };
+const walk = (v) => { const x = Math.max(0, v) * lastWork, i = Math.min(lastWork - 1, Math.floor(x)); return i + ease(clamp((x - i - .27) / .46)); };
 let shown = -1;
 function worksWords(v) {
   stage2.classList.toggle('is-arriving', v < -.22);
-  const x = Math.max(0, v) * lastWork, i = Math.round(x), near = v > -.22 && Math.abs(x - i) < .36 ? i : -1; if (near === shown) return; shown = near;
+  const x = Math.max(0, v) * lastWork, i = Math.round(x), near = v > -.22 && Math.abs(x - i) < .38 ? i : -1; if (near === shown) return; shown = near;
   scenes.forEach((s, k) => { s.classList.toggle('is-on', k === near); s.classList.toggle('is-past', k < i || (k === i && x > i)); });
   jumps.forEach((b, k) => { const on = k === i; b.setAttribute('aria-current', String(on)); if (on && jumps[0].parentElement.scrollWidth > jumps[0].parentElement.clientWidth) { const bar = jumps[0].parentElement; bar.scrollTo({ left: b.offsetLeft - bar.clientWidth / 2 + b.offsetWidth / 2, behavior: calm ? 'auto' : 'smooth' }); } });
 }
@@ -1883,10 +1900,6 @@ const kitLine = (object) => {
   return `${object ? 'نظامًا ل' : 'نظام ل'}${n}${list.length ? `${'، فيه: '}${list.join('، ')}` : ''}`;
 };
 let told = ''; // the problem in the visitor's own words
-const kitMessage = () => {
-  if (!RTL) return `Hello KODEA,\nI’d like ${kitLine()}.${told ? `\nThe problem: ${told}` : ''}`;
-  return ['أهلًا كوديا،', `أريد ${kitLine(true)}.`, told && `${'المشكلة: '}${told}`].filter(Boolean).join('\n');
-};
 const builder = ((lacquer, dotMat, FIRE, base) => { // its own paint, so a visitor's brand colours can be tried on
   const accent = ORANGE.clone(), redraw = lateFonts.length; let onFire = INK, badge = null;
   const yard = new THREE.Scene(); yard.background = wall; yard.environment = scene.environment;
@@ -2020,6 +2033,7 @@ const builder = ((lacquer, dotMat, FIRE, base) => { // its own paint, so a visit
 
 /* ================= the shop front: the visitor's own name, lit on a street at night ================= */
 const frontEl = $('#front'), stage5 = $('#stage5'), signer = $('.signer');
+const fromShop = { name: '' }; // the business whose story ended with "start with this"
 const shop = (() => {
   const T = window.kodeaTools, SAMPLES = ['مقهى النخلة', 'متجر الواحة', 'عيادة النور', 'مكتب الأفق'], field = $('#signName'), kinds = $$('#signKinds button'), styles = $$('#signStyles button'), dots = $$('#signDots button'), note = $('#signNote');
   const pick = { name: '', kind: 0, style: 1, color: '#14604a', logo: null }, accent = new THREE.Color(pick.color);
@@ -2038,7 +2052,14 @@ const shop = (() => {
   const plaster = new THREE.MeshStandardMaterial({ map: ashlar, roughness: .9, bumpMap: relief, bumpScale: 3.2, envMapIntensity: .5 }), stone = new THREE.MeshStandardMaterial({ color: '#4a433d', roughness: .6, envMapIntensity: .8 });
   const frameMat = new THREE.MeshStandardMaterial({ color: '#141211', roughness: .38, metalness: .7, envMapIntensity: 1.3 }), brass = new THREE.MeshStandardMaterial({ color: '#d0a05c', metalness: 1, roughness: .26, envMapIntensity: 1.5 });
   const wood = new THREE.MeshStandardMaterial({ color: '#8a5a35', roughness: .5, envMapIntensity: .4 }), cream = new THREE.MeshStandardMaterial({ color: '#efe5d6', roughness: .6, envMapIntensity: .4 }), inkMat = new THREE.MeshStandardMaterial({ color: '#26211e', roughness: .45, envMapIntensity: .6 }), tint = new THREE.MeshStandardMaterial({ color: '#fff', roughness: .5, envMapIntensity: .4 });
-  const paintMat = new THREE.MeshPhysicalMaterial({ color: accent, roughness: .35, clearcoat: .8, clearcoatRoughness: .12, envMapIntensity: .6 }), joinery = new THREE.MeshPhysicalMaterial({ color: accent, roughness: .42, clearcoat: .55, clearcoatRoughness: .22, envMapIntensity: 1.1 });
+  // the paint arrives as a wave: behind it the shop is new, ahead of it the shop is still worn
+  const WAVE = { value: 99 }, waved = (mat, how, worn = '#000') => { mat.onBeforeCompile = (s) => { s.uniforms.wave = WAVE; s.uniforms.worn = { value: new THREE.Color(worn) };
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vAt;').replace('#include <project_vertex>', '#include <project_vertex>\nvAt=(modelMatrix*vec4(transformed,1.)).xyz;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vAt; uniform float wave; uniform vec3 worn; float h5(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); } float n5(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h5(i),h5(i+vec2(1,0)),f.x),mix(h5(i+vec2(0,1)),h5(i+vec2(1,1)),f.x),f.y); }')
+      .replace('#include <color_fragment>', `#include <color_fragment>\nfloat ahead=vAt.x+vAt.y*.55+n5(vAt.xy*3.)*.16-wave, fresh=smoothstep(.03,-.03,ahead);\n${{ paint: 'float rub=n5(vAt.xy*vec2(9.,2.6))*.45+n5(vAt.xy*31.)*.55, drip=n5(vec2(vAt.x*13.,vAt.y*.7)); vec3 dullC=worn*(.86+.22*n5(vAt.xy*vec2(1.6,3.)))*(1.-.2*smoothstep(.55,.9,drip)); diffuseColor.rgb=mix(mix(dullC,worn*.5,smoothstep(.66,.72,rub)*.75),diffuseColor.rgb,fresh);', old: 'diffuseColor.a*=1.-fresh;', young: 'diffuseColor.a*=fresh;' }[how]}`);
+    if (how === 'paint') s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(1.,.13,.04)*2.6*exp(-ahead*ahead*140.);');
+  }; mat.customProgramCacheKey = () => `wave-${how}`; return mat; };
+  const paintMat = waved(new THREE.MeshPhysicalMaterial({ color: accent, roughness: .35, clearcoat: .8, clearcoatRoughness: .12, envMapIntensity: .6 }), 'paint', '#6f6b64'), joinery = waved(new THREE.MeshPhysicalMaterial({ color: accent, roughness: .42, clearcoat: .55, clearcoatRoughness: .22, envMapIntensity: 1.1 }), 'paint', '#7d7a72');
   [[-7.7, 3.5, 9.8, 7], [7.7, 3.5, 9.8, 7], [0, 5.35, 5.6, 3.3]].forEach(([x, y, w, h]) => put(wallUV(new THREE.PlaneGeometry(w, h), x, y), plaster, x, y, 0));
   put(block(25, .13, .26), stone, 0, 4.02, .06); put(block(25, .08, .16), stone, 0, 3.92, .04); [-1, 1].forEach((s) => put(block(9.7, .4, .14, .02), stone, s * 7.74, .2, .02));
   // the floor above: someone is home behind one of the windows
@@ -2122,9 +2143,12 @@ const shop = (() => {
   /* an awning for the shop, and the name over the door */
   const stripes = cloth(1024, 64), awning = new THREE.Group(); world.add(awning); const fabric = new THREE.MeshStandardMaterial({ map: stripes, roughness: .85, side: THREE.DoubleSide, envMapIntensity: .3 });
   { const slope = put(new THREE.PlaneGeometry(4.86, .86), fabric, 0, 2.47, .5, awning); slope.rotation.x = -1.17; put(new THREE.PlaneGeometry(4.86, .15), fabric, 0, 2.23, .895, awning); }
-  const SW2 = 4.42, SH2 = .9626, SY2 = 3.185, board = put(block(4.94, .97, .12, .02), new THREE.MeshPhysicalMaterial({ color: '#1a1716', roughness: .5, clearcoat: .4, clearcoatRoughness: .3, envMapIntensity: .8 }), 0, SY2, .1);
+  const SW2 = 4.42, SH2 = .9626, SY2 = 3.185, board = put(block(4.94, .97, .12, .02), waved(new THREE.MeshPhysicalMaterial({ color: '#1a1716', roughness: .5, clearcoat: .4, clearcoatRoughness: .3, envMapIntensity: .8 }), 'paint', '#b3aca0'), 0, SY2, .1);
   const face1 = cloth(2048, 446), glowMap = cloth(1024, 300), sideMat = new THREE.MeshStandardMaterial({ map: face1, transparent: true, depthWrite: false, alphaTest: .02, color: '#1a1614', roughness: .5, metalness: .3, envMapIntensity: .8 }), litMat = new THREE.MeshBasicMaterial({ map: face1, transparent: true, alphaTest: .04 }), solidMat = new THREE.MeshPhysicalMaterial({ map: face1, transparent: true, alphaTest: .04, roughness: .3, metalness: .15, clearcoat: .6, envMapIntensity: 1, emissive: '#ffe6c2', emissiveMap: face1 });
-  const DEEP = 16, plateGeo = new THREE.PlaneGeometry(SW2, SH2), sides = Array.from({ length: DEEP }, (_, i) => { const m = put(plateGeo, sideMat, 0, SY2, .185 + i * .0075); m.renderOrder = 2 + i * .01; return m; }), front = put(plateGeo, litMat, 0, SY2, .185 + DEEP * .0075); front.renderOrder = 3;
+  const DEEP = 16, plateGeo = new THREE.PlaneGeometry(SW2, SH2), sides = Array.from({ length: DEEP }, (_, i) => { const m = put(plateGeo, sideMat, 0, SY2, .185 + i * .0075); m.renderOrder = 2 + i * .01; return m; }), front = put(plateGeo, litMat, 0, SY2, .185 + DEEP * .0075); front.renderOrder = 3; [sideMat, litMat, solidMat].forEach((m) => waved(m, 'young'));
+  // what was there before: a flat, sun-bleached name, and dust on the glass
+  const oldMap = cloth(2048, 446), oldSign = put(plateGeo, waved(new THREE.MeshStandardMaterial({ map: oldMap, transparent: true, depthWrite: false, roughness: .95, envMapIntensity: .5 }), 'old'), 0, SY2, .164); oldSign.renderOrder = 2;
+  const dustMap = cloth(700, 420, (g, w, h) => { g.fillStyle = 'rgba(148,142,130,.34)'; g.fillRect(0, 0, w, h); for (let i = 0; i < 240; i++) { const px = rnd() * w, py = rnd() * h, q = 12 + rnd() * 70, l = g.createRadialGradient(px, py, 0, px, py, q), a = rnd() * .13; l.addColorStop(0, `rgba(${rnd() < .6 ? '176,169,154' : '30,28,26'},${a})`); l.addColorStop(1, 'rgba(120,115,105,0)'); g.fillStyle = l; g.fillRect(px - q, py - q, q * 2, q * 2); } }), dust = put(new THREE.PlaneGeometry(3.5, 2.08), waved(new THREE.MeshStandardMaterial({ map: dustMap, transparent: true, depthWrite: false, roughness: 1, envMapIntensity: .4 }), 'old'), -.65, 1.5, .037); dust.renderOrder = 6; { const d = put(new THREE.PlaneGeometry(1.1, 2), dust.material, 1.8, 1.5, .037); d.renderOrder = 6; }
   const glowMat = new THREE.MeshBasicMaterial({ map: glowMap, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }), glow = put(new THREE.PlaneGeometry(SW2 * 1.1, SW2 * 1.1 * 300 / 1024), glowMat, 0, SY2, .172); glow.renderOrder = 1;
   // brass lamps reach over the sign
   const neckMat = new THREE.MeshBasicMaterial(), pools = new THREE.MeshBasicMaterial({ map: halo, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
@@ -2147,9 +2171,9 @@ const shop = (() => {
   const lampA = new THREE.SpotLight('#ffc58a', 26, 9, 1.22, .55, 1.5), lampB = lampA.clone(); [[lampA, L1, -1.0], [lampB, L2, .8]].forEach(([l, p, x]) => { l.position.copy(p); l.target.position.set(x, 0, -.9); l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.camera.near = .12; l.shadow.camera.far = 9; l.shadow.bias = -.0012; l.shadow.normalBias = .02; l.shadow.radius = 5; world.add(l, l.target); });
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; // nothing in the street moves, so shadows are drawn only when the shop changes
   const under = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType }), wet = put(new THREE.PlaneGeometry(30, 14), new THREE.ShaderMaterial({
-    uniforms: { img: { value: under.texture }, res: { value: new THREE.Vector2(1, 1) }, warm: { value: new THREE.Color() }, sign: { value: new THREE.Color() }, sky: { value: street.background }, lA: { value: L1 }, lB: { value: L2 }, t: { value: 0 }, car: { value: 99 }, wetness: { value: calm ? 0 : 1 }, day: { value: new THREE.Color(0, 0, 0) }, dry: { value: 0 } },
+    uniforms: { img: { value: under.texture }, res: { value: new THREE.Vector2(1, 1) }, warm: { value: new THREE.Color() }, sign: { value: new THREE.Color() }, sky: { value: street.background }, lA: { value: L1 }, lB: { value: L2 }, t: { value: 0 }, car: { value: 99 }, wetness: { value: calm ? 0 : 1 }, day: { value: new THREE.Color(0, 0, 0) }, dry: { value: 0 }, trail: { value: 0 }, ring5: { value: 0 } },
     vertexShader: 'varying vec3 w; void main(){ vec4 p=modelMatrix*vec4(position,1.); w=p.xyz; gl_Position=projectionMatrix*viewMatrix*p; }',
-    fragmentShader: `uniform sampler2D img; uniform vec2 res; uniform vec3 warm,sign,sky,lA,lB,day; uniform float t,car,wetness,dry; varying vec3 w;
+    fragmentShader: `uniform sampler2D img; uniform vec2 res; uniform vec3 warm,sign,sky,lA,lB,day; uniform float t,car,wetness,dry,trail,ring5; varying vec3 w;
       float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
       float n(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
       float slot(float v,float a,float b,float s){ return smoothstep(a-s,a+s,v)*smoothstep(b+s,b-s,v); }
@@ -2169,17 +2193,21 @@ const shop = (() => {
         float dWin=length((w.xz-vec2(-.4,.1))*vec2(.42,.62)), dSign=length((w.xz-vec2(0.,1.2))*vec2(.34,.5));
         float drive=exp(-pow((w.x-car)*.42,2.))*exp(-pow((w.z-4.4)*.8,2.))+.5*exp(-pow((w.x-car)*.2,2.))*exp(-pow((w.z-3.2)*.5,2.));
         float foot=1.-.75*exp(-pow(length((vec2(abs(w.x)-3.3,w.z-.62))*vec2(2.2,2.6)),4.)); foot*=1.-.6*exp(-w.z*9.);
+        vec3 trailC=vec3(0.); if(trail>0.&&w.z>.6&&w.z<5.4){ float s=(5.4-w.z)/4.8, cx=mix(-.1,1.8,smoothstep(0.,.9,s)), d=abs(w.x-cx), on=smoothstep(trail,trail-.05,s); trailC=vec3(1.,.13,.035)*on*(smoothstep(.075,.05,d)*smoothstep(.62,.5,abs(fract(s*13.-t*.55)-.5)*2.)*1.9+exp(-d*d*9.)*.12); }
         vec3 lightOn=warm*(exp(-dWin*dWin*1.5)*.42+through(lA)*1.5+through(lB)*1.2)+sign*exp(-dSign*dSign*1.3)+vec3(.024,.03,.046)+vec3(1.,.93,.82)*drive*.9+day;
         vec3 col=lightOn*.15*stoneTone*(.6+.7*grain)*(1.-gap*.8)*(1.-pool*.35)*foot;
         col+=r*mix(.2,.66,pool)*(1.-dry*.72)*(1.-gap*.7); col+=vec3(1.,.93,.82)*drive*pool*.12; col+=abs(rp.z)*(lightOn*.1+vec3(.006));
-        float far=smoothstep(4.8,9.5,abs(w.x))+smoothstep(3.8,8.,w.z)*.75; gl_FragColor=vec4(mix(col,sky,clamp(far,0.,1.)),1.); }` }), 0, 0, 6.98, street);
+        col+=trailC; col+=vec3(1.,.13,.035)*ring5*1.4*exp(-pow((length((w.xz-vec2(1.8,.75))*vec2(1.,1.15))-.62*(1.-ring5))*16.,2.)); float far=smoothstep(4.8,9.5,abs(w.x))+smoothstep(3.8,8.,w.z)*.75; gl_FragColor=vec4(mix(col,sky,clamp(far,0.,1.)),1.); }` }), 0, 0, 6.98, street);
   wet.rotation.x = -Math.PI / 2;
   world.traverse((m) => { if (m.isMesh && m.material.isMeshStandardMaterial && !m.material.transparent && m.material !== sideMat) { m.castShadow = m !== ceil; m.receiveShadow = true; } });
 
   /* what the visitor writes */
   const fam = () => (RTL ? 'Alexandria' : 'Inter, Alexandria'), named = () => pick.name || SAMPLES[pick.kind]; // until the visitor types, the example follows the business
   const initial = () => { const w = named().split(/\s+/), skip = /^(محل|مطعم|مقهى|كافيه|عيادة|عيادات|شركة|متجر|مكتب|مركز|مجموعة|the|al)$/i; let s = (w.find((x) => !skip.test(x)) || w[0]).replace(/^ال(?=..)/, ''); return [...s][0].toUpperCase(); };
+  const roomGlow = new THREE.Color(), EMBER = new THREE.Color('#ff5a30'); // the assistant keeps one small light on after closing
+  const emberMat = new THREE.MeshBasicMaterial(), ember = put(new THREE.SphereGeometry(.075, 28, 20), emberMat, -.62, 1.3, -1.25), emberGlow = put(new THREE.PlaneGeometry(1.5, 1.5), new THREE.MeshBasicMaterial({ map: halo, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }), -.62, 1.3, -1.24); ember.castShadow = false;
   const tubeGlow = new THREE.Color(), hexOf = (c) => '#' + c.getHexString();
+  let closed = false;
   function paint() {
     field.placeholder = SAMPLES[pick.kind]; accent.set(pick.color); const hsl = accent.getHSL({}); tubeGlow.setHSL(hsl.h, hsl.s, clamp(hsl.l, hsl.s > .15 ? .52 : .8, .92)); paintMat.color.copy(accent); branded.forEach((m) => m.material.color.copy(tubeGlow).multiplyScalar(1.25));
     const text = named(), neon = pick.style === 2, backlit = pick.style === 1, letters = backlit ? (T.contrast(pick.color, '#f7f1e6') > 1.7 ? '#f7f1e6' : '#211d1a') : '#ffffff', set = (g, w, h, k) => { g.clearRect(0, 0, w, h); g.direction = /[\u0600-\u06ff]/.test(text) ? 'rtl' : 'ltr'; g.textAlign = 'center'; g.lineJoin = g.lineCap = 'round'; let z = 300 * k; g.font = `${neon ? 600 : 700} ${z}px ${fam()}`; let m = g.measureText(text); z *= Math.min(1, w * .93 / m.width, h * .8 / (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent)); g.font = `${neon ? 600 : 700} ${z}px ${fam()}`; m = g.measureText(text); return [z, h / 2 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2]; };
@@ -2187,11 +2215,12 @@ const shop = (() => {
       const c = document.createElement('canvas'); c.width = 2048; c.height = 446; const q = c.getContext('2d'); set(q, 2048, 446, 1); q.shadowBlur = 0; tube(q, 'rgba(255,255,255,.9)', t * .72, t * .3); tube(g, hexOf(tubeGlow), t); g.drawImage(c, 0, 0); } else { g.fillStyle = letters; g.fillText(text, 1024, y); const c = document.createElement('canvas'); c.width = 2048; c.height = 446; const q = c.getContext('2d'); set(q, 2048, 446, 1); q.fillRect(0, 0, 2048, 446); q.globalCompositeOperation = 'destination-out'; q.fillText(text, 1024, y); // the edge of each letter falls into shade, so its face looks moulded
       g.globalCompositeOperation = 'source-atop'; g.shadowColor = `rgba(0,0,0,${backlit ? .5 : .62})`; g.shadowBlur = z * .13; g.shadowOffsetX = 5000; g.drawImage(c, -5000, 0); g.shadowColor = 'transparent'; g.shadowOffsetX = g.shadowBlur = 0; g.globalCompositeOperation = 'source-over'; } face1.needsUpdate = true; }
     { const g = glowMap.image.getContext('2d'), w = 1024, h = 300; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); const k = 1024 / 1.1 / 2048; g.translate((w - 2048 * k) / 2, (h - 446 * k) / 2); g.shadowColor = '#fff'; [[34, .8], [16, .75], [7, .6]].forEach(([b, a]) => { g.globalAlpha = a; g.shadowBlur = b; g.shadowOffsetX = 5000; g.drawImage(face1.image, -5000, 0, 2048 * k, 446 * k); }); g.restore(); glowMap.needsUpdate = true; }
+    { const g = oldMap.image.getContext('2d'), [, y] = set(g, 2048, 446, .74); g.fillStyle = '#5b3a34'; g.fillText(text, 1024, y); g.globalCompositeOperation = 'destination-out'; seed = 41; for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(0,0,0,${.25 + rnd() * .6})`; g.beginPath(); g.ellipse(rnd() * 2048, rnd() * 446, 1 + rnd() * 26, 1 + rnd() * 5, rnd() * .5 - .25, 0, 7); g.fill(); } g.globalCompositeOperation = 'source-over'; oldMap.needsUpdate = true; }
     { const g = stripes.image.getContext('2d'); g.fillStyle = pick.color; g.fillRect(0, 0, 1024, 64); g.fillStyle = T.lum(pick.color) > .6 ? '#2a2522' : '#f3ebdf'; for (let i = 0; i < 12; i++) g.fillRect(i * 1024 / 11.5 + 1024 / 23, 0, 1024 / 23, 64); stripes.needsUpdate = true; }
     { const g = badgeMap.image.getContext('2d'), img = pick.logo; g.clearRect(0, 0, 512, 512); if (img) { g.fillStyle = pick.pale ? '#1b1817' : '#ffffff'; g.fillRect(0, 0, 512, 512); const iw = img.naturalWidth || 200, ih = img.naturalHeight || 200, k = 455 / Math.hypot(iw, ih); g.drawImage(img, 256 - iw * k / 2, 256 - ih * k / 2, iw * k, ih * k); } else { g.fillStyle = pick.color; g.fillRect(0, 0, 512, 512); g.fillStyle = T.inkOn(pick.color); g.textAlign = 'center'; g.font = `700 270px ${fam()}`; const s = initial(), m = g.measureText(s); g.fillText(s, 256, 256 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2); } badgeMap.needsUpdate = true; }
-    { const g = openMap.image.getContext('2d'); g.clearRect(0, 0, 512, 160); g.textAlign = 'center'; g.direction = RTL ? 'rtl' : 'ltr'; g.font = `500 82px ${fam()}`; g.shadowColor = '#ff9a5a'; g.shadowBlur = 26; g.strokeStyle = '#ffb27a'; g.lineWidth = 4; const s = 'مفتوح'; g.strokeText(s, 256, 108); g.shadowBlur = 0; g.strokeStyle = '#fff3e6'; g.lineWidth = 1.6; g.strokeText(s, 256, 108); openMap.needsUpdate = true; }
+    { const g = openMap.image.getContext('2d'); g.clearRect(0, 0, 512, 160); g.textAlign = 'center'; g.direction = RTL ? 'rtl' : 'ltr'; g.font = `500 82px ${fam()}`; g.shadowColor = '#ff9a5a'; g.shadowBlur = 26; g.strokeStyle = '#ffb27a'; g.lineWidth = 4; const s = closed ? 'مغلق' : 'مفتوح'; g.strokeText(s, 256, 108); g.shadowBlur = 0; g.strokeStyle = '#fff3e6'; g.lineWidth = 1.6; g.strokeText(s, 256, 108); openMap.needsUpdate = true; }
     front.material = backlit ? solidMat : litMat; sideMat.color.set(backlit ? letters : neon ? hexOf(tubeGlow) : '#2a2421'); if (backlit) sideMat.color.multiplyScalar(.6); { const c = accent.clone(), k = c.getHSL({}), pale = k.l > .72, warm = clamp((1 - Math.abs(k.h - .075) / .11) * 1.6) * clamp((k.s - .3) * 3); joinery.color.setHSL(k.h, Math.min(k.s, .6 + .34 * warm), pale ? .74 : clamp(k.l * (.6 + .2 * warm), .13, .25 + .16 * warm)); board.material.color.setHSL(k.h, Math.min(k.s, .64 + .3 * warm), backlit ? (pale ? .8 : clamp(k.l * (.74 + .08 * warm), .15, .32 + .1 * warm)) : pale ? .1 : .055); }; sides.forEach((m, i) => { m.visible = !neon || i > 9; });
-    const cold = pick.kind === 2; glowIn.color.set(cold ? '#fff0de' : pick.kind === 3 ? '#ffdcb4' : '#ffc58a'); roomWall.color.set(['#a8825f', '#c9b49a', '#e9e2d6', '#b9a892'][pick.kind]); awning.visible = pick.kind === 1; outside[0].visible = pick.kind === 0; outside[1].visible = pick.kind > 0; lampA.color.copy(glowIn.color); lampB.color.copy(glowIn.color); renderer.shadowMap.needsUpdate = true; sets.forEach((g, i) => { g.visible = i === pick.kind; });
+    const cold = pick.kind === 2; roomGlow.set(cold ? '#fff0de' : pick.kind === 3 ? '#ffdcb4' : '#ffc58a'); roomWall.color.set(['#a8825f', '#c9b49a', '#e9e2d6', '#b9a892'][pick.kind]); awning.visible = pick.kind === 1; outside[0].visible = pick.kind === 0; outside[1].visible = pick.kind > 0; lampA.color.copy(roomGlow); lampB.color.copy(roomGlow); renderer.shadowMap.needsUpdate = true; sets.forEach((g, i) => { g.visible = i === pick.kind; });
   }
   paint(); lateFonts.push(paint);
 
@@ -2201,28 +2230,30 @@ const shop = (() => {
   function draw(time, frameSize) {
     clock = time; const [w, h] = frameSize || [vw, vh], narrow = !frameSize && portrait, dt = clamp(time - was, 0, .1); was = time;
     if (!power) { power = true; roomAt = time + .25; signAt = time + .9; signer.classList.add('is-on'); }
-    pointer.x += (pointer.tx - pointer.x) * .06; pointer.y += (pointer.ty - pointer.y) * .06; if (narrow && wordsH !== signer.offsetHeight) { wordsH = signer.offsetHeight; stage5.style.setProperty('--words', wordsH + 'px'); } if (view5) return view5.draw(time, w, h, frameSize); if (mode === 2 && !frameSize && !held5) { hour = Math.min(24, hour + dt * 16 / 22); if (hour >= 24) held5 = true; tellHour(); } const [t5] = sunlight(sunAt), shut = mode === 2 ? bump(t5, 22, 22.6) : 0, dark5 = 1 - day;
-    const room = (frameSize || calm ? 1 : ease(clamp((time - roomAt) / .9))) * (1 - .86 * shut) * mix(1, .55, day), on = (frameSize ? 1 : strike(time - signAt, pending)) * (mode === 2 ? .06 + .94 * bump(t5, 17.3, 17.7) : 1), hum = calm || frameSize ? 1 : 1 + .012 * Math.sin(time * 37) + .01 * Math.sin(time * 5.3), neon = pick.style === 2, backlit = pick.style === 1, lit = on * hum;
+    pointer.x += (pointer.tx - pointer.x) * .06; pointer.y += (pointer.ty - pointer.y) * .06; if (narrow && wordsH !== signer.offsetHeight) { wordsH = signer.offsetHeight; stage5.style.setProperty('--words', wordsH + 'px'); }
+    if (!frameSize) tellStory(dt); const q = frameSize ? 1 : wake; WAVE.value = view5 || q >= 1 ? 99 : mix(-4.4, 5.6, clamp(q / .62)); { const k = view5 ? 1 : ease(clamp((q - .44) / .3)) * (1 - .82 * shutK); branded.forEach((m) => m.material.color.copy(tubeGlow).multiplyScalar(mix(.16, 1.25, k))); } if (view5) return view5.draw(time, w, h, frameSize);
+    const [, day5] = sunlight(sunAt), dull = 1 - ease(clamp(q / .72)), dark5 = 1 - day5; shutK = frameSize ? 0 : calm ? +(act === 4) : mix(shutK, +(act === 4), 1 - Math.exp(-dt * 2.6)); const shut = shutK; wear5(q, dull);
+    const room = (frameSize || calm ? 1 : ease(clamp((time - roomAt) / .9))) * ease(clamp((q - .44) / .3)) * (1 - .9 * shut) * mix(1, .55, day), on = (frameSize ? 1 : q < .7 ? 0 : q < 1 ? strike((q - .7) * 1.4, true) : strike(time - signAt, pending)) * (1 - .3 * shut), hum = calm || frameSize ? 1 : 1 + .012 * Math.sin(time * 37) + .01 * Math.sin(time * 5.3), neon = pick.style === 2, backlit = pick.style === 1, lit = on * hum;
     litMat.color.copy(neon ? A2.set('#ffffff') : tubeGlow).multiplyScalar((neon ? 1.5 : 1.5) * mix(.06, 1, lit)); glowMat.color.copy(backlit ? HALO : tubeGlow).multiplyScalar((backlit ? 1.5 : neon ? 1.15 : .5) * lit); wash.material.color.copy(tubeGlow).multiplyScalar((backlit ? .05 : .085) * lit);
-    signA.color.copy(backlit ? HALO : tubeGlow); if (!backlit) signA.color.lerp(WHITE, .22); signB.color.copy(signA.color); signA.intensity = signB.intensity = (backlit ? 2.9 : 3.4) * lit; glowIn.intensity = (pick.kind === 2 ? 6 : 3.6) * room; lampA.intensity = lampB.intensity = (pick.kind === 2 ? 20 : 24) * room; shelfGlow.color.set('#a86a34').multiplyScalar(room); beamMat.color.set('#a06c3c').multiplyScalar(room); solidMat.emissiveIntensity = .5 * lit; const lamps = (backlit ? 1 : .1) * lit; neckMat.color.set('#ffdca8').multiplyScalar(1.9 * lamps + .02); pools.color.set('#ffc27e').multiplyScalar(.34 * lamps); const g = mix(.05, 1, room); lampMat.color.set('#ffd9a0').multiplyScalar(1.7 * g); tubeMat.color.set('#fff1dc').multiplyScalar(1.5 * g); badgeMat.color.setScalar(.92 * mix(.05, 1, on)); openSign.material.color.setScalar(1.3 * room * (1 - shut)); wash.material.color.multiplyScalar(dark5); beamMat.color.multiplyScalar(dark5);
+    signA.color.copy(backlit ? HALO : tubeGlow); if (!backlit) signA.color.lerp(WHITE, .22); signB.color.copy(signA.color); signA.intensity = signB.intensity = (backlit ? 2.9 : 3.4) * lit; glowIn.intensity = (pick.kind === 2 ? 6 : 3.6) * room; lampA.intensity = lampB.intensity = (pick.kind === 2 ? 20 : 24) * room; shelfGlow.color.set('#a86a34').multiplyScalar(room); beamMat.color.set('#a06c3c').multiplyScalar(room); solidMat.emissiveIntensity = .5 * lit; const lamps = (backlit ? 1 : .1) * lit; neckMat.color.set('#ffdca8').multiplyScalar(1.9 * lamps + .02); pools.color.set('#ffc27e').multiplyScalar(.34 * lamps); const g = mix(.05, 1, room); lampMat.color.set('#ffd9a0').multiplyScalar(1.7 * g); tubeMat.color.set('#fff1dc').multiplyScalar(1.5 * g); badgeMat.color.setScalar(.92 * mix(.05, 1, on)); openSign.material.color.setScalar(1.3 * Math.max(room, shut * .8)); if (shut > .02) { const beat = .72 + .28 * Math.sin(time * 2.2) + (talking > 0 ? .7 : 0); glowIn.color.copy(roomGlow).lerp(EMBER, shut); glowIn.intensity = mix(glowIn.intensity, 1.25 * beat, shut); ember.scale.setScalar(.2 + .8 * shut); emberMat.color.copy(EMBER).multiplyScalar(2.2 * beat * shut); emberGlow.material.color.copy(EMBER).multiplyScalar(.5 * beat * shut); } else glowIn.color.copy(roomGlow); ember.visible = emberGlow.visible = shut > .02; wash.material.color.multiplyScalar(dark5); beamMat.color.multiplyScalar(dark5);
     const near = frameSize || calm ? 1 : out(clamp((time - roomAt + .25) / 2.6)), U = wet.material.uniforms; U.t.value = rain.material.uniforms.t.value = frameSize ? 3.7 : time; U.car.value = calm || frameSize ? 99 : day > .2 ? 99 : -15 + (time % 13) * 4.4;  wet.material.uniforms.warm.value.set(pick.kind === 2 ? '#fff0de' : '#ffb872').multiplyScalar(1.5 * room); wet.material.uniforms.sign.value.copy(signA.color).multiplyScalar(.95 * lit);
     // the shop stands beside the words on wide windows, above them on narrow ones
-    const push5 = doorAt < 0 ? 0 : ease(clamp((time - doorAt) / .75)), roomH = h - (narrow ? signer.offsetHeight + 110 : 0), unit = frameSize ? w / 7.7 : narrow ? Math.min(w / 5.75, roomH / 4.3) : Math.min(w * .63 / 7.3, h / 5.6), d = h / (2 * Math.tan(cam.fov * Math.PI / 360) * unit) * (1.2 - .2 * near) * (1 - .72 * push5), yaw = -DIR * .3 + (frameSize ? 0 : pointer.x * .1 - hand.y * .75), ty = narrow ? 2.0 : 1.86;
+    const push5 = doorAt < 0 ? 0 : ease(clamp((time - doorAt) / .75)), roomH = h - (narrow ? signer.offsetHeight + 110 : 0), unit = frameSize ? w / 7.7 : narrow ? Math.min(w / 5.75, roomH / 4.3) : Math.min(w * .63 / 7.3, h / 5.6), d = h / (2 * Math.tan(cam.fov * Math.PI / 360) * unit) * (1.2 - .2 * near) * (frameSize ? 1 : stance.near) * (1 - .72 * push5), yaw = -DIR * .3 * (frameSize ? 1 : stance.yaw) + (frameSize ? 0 : pointer.x * .1 - hand.y * .75), ty = narrow ? 2.0 : 1.86;
     // no room beside the shop on a phone, so the round sign moves onto the door
-    [badge, badgeFace, badgeGlow].forEach((m, i) => { m.position.x = narrow ? 1.77 : -DIR * 3.3; m.position.y = narrow ? 1.62 : 2.5; if (i < 2) m.position.z = (i ? .172 : .1) - (narrow ? .05 : 0); }); badgeGlow.visible = openSign.visible = !narrow;
+    [badge, badgeFace, badgeGlow].forEach((m, i) => { m.position.x = narrow ? 1.77 : -DIR * 3.3; m.position.y = narrow ? 1.62 : 2.5; if (i < 2) m.position.z = (i ? .172 : .1) - (narrow ? .05 : 0); m.scale.setScalar(Math.max(.001, ease(clamp((q - .5) / .2)))); }); badgeGlow.visible = openSign.visible = !narrow;
     cam.aspect = w / h; cam.position.set(Math.sin(yaw) * d, 1.62 - (frameSize ? 0 : pointer.y * .16), Math.cos(yaw) * d); cam.position.x += 1.8 * push5; cam.lookAt(1.8 * push5, mix(ty, 1.3, push5), 0);
-    if (frameSize) cam.clearViewOffset(); else { const oy = narrow ? .5 - (108 + roomH * .53) / h : .02; cam.setViewOffset(w, h, narrow ? 0 : DIR * .168 * w, oy * h, w, h); } cam.updateProjectionMatrix(); cam.updateMatrixWorld(); if (!frameSize) { spot5.set(1.8, narrow ? .82 : 1.02, .12).project(cam); door.style.transform = `translate(${(spot5.x * .5 + .5) * w}px,${(.5 - spot5.y * .5) * h}px)`; }
+    if (frameSize) cam.clearViewOffset(); else { const oy = narrow ? .5 - (108 + roomH * .53) / h : .02; cam.setViewOffset(w, h, narrow ? 0 : DIR * stance.aside * w, oy * h, w, h); } cam.updateProjectionMatrix(); cam.updateMatrixWorld(); if (!frameSize) { spot5.set(1.8, narrow ? .82 : 1.02, .12).project(cam); door.style.transform = `translate(${(spot5.x * .5 + .5) * w}px,${(.5 - spot5.y * .5) * h}px)`; door.style.opacity = q < .98 || turning ? 0 : ''; } placeHeld(time, w, h, narrow, roomH, frameSize);
     const pr = renderer.getPixelRatio(), rw = Math.max(2, Math.round(w * pr * .42)), rh = Math.max(2, Math.round(h * pr * .42)); if (under.width !== rw || under.height !== rh) under.setSize(rw, rh); wet.material.uniforms.res.value.set(Math.floor(w * pr), Math.floor(h * pr));
     mirrorPane.map.offset.x = yaw * .22; rain.material.uniforms.warm.value.copy(U.warm.value); rain.material.uniforms.sign.value.copy(U.sign.value);
     // the same view from under the ground, looking up, is the reflection
     below.position.set(cam.position.x, -cam.position.y, cam.position.z); below.lookAt(1.8 * push5, -mix(ty, 1.3, push5), 0); below.updateMatrixWorld(); below.projectionMatrix.copy(cam.projectionMatrix); below.projectionMatrix.elements[9] *= -1; below.projectionMatrixInverse.copy(below.projectionMatrix).invert(); below.layers.mask = 1;
-    wet.visible = rain.visible = false; renderer.setRenderTarget(under); renderer.clear(); renderer.render(street, below); renderer.setRenderTarget(null); wet.visible = true; rain.visible = !calm && (mode !== 2 || t5 > 20.4) && dark5 > .5;
+    const shown5 = held.g.visible; held.g.visible = false; wet.visible = rain.visible = false; renderer.setRenderTarget(under); renderer.clear(); renderer.render(street, below); renderer.setRenderTarget(null); wet.visible = true; held.g.visible = shown5; rain.visible = !calm && dark5 > .5 && dull < .5;
     view.scene = street; view.camera = cam; composer.render(); view.scene = scene; view.camera = camera;
   }
   const A2 = new THREE.Color(), WHITE = new THREE.Color('#fff'), HALO = new THREE.Color('#ffe2bd');
 
-  /* ---------- five views of one business: the front, inside, a whole day, its things, and the visitor's own wall ---------- */
-  let mode = 0, view5 = null, modeAt = 0, turning = false, dirty = true, doorAt = -1; const views = $$('#views button'), hush = $('#hush'), show5 = (n) => { signer.dataset.view = n; };
+  /* ---------- four places: the street, inside, the things a customer holds, and the visitor's own wall ---------- */
+  let mode = 0, view5 = null, modeAt = 0, turning = false, dirty = true, doorAt = -1; const hush = $('#hush'), show5 = (n) => { signer.dataset.view = n; };
   const aim = (c, w, h, frameSize, W, H, x, y, z, yaw, pitch, near = 1) => { // fit W by H metres into the room the words leave free
     const narrow = !frameSize && portrait, roomH = h - (narrow ? signer.offsetHeight + 130 : 0), unit = frameSize ? Math.min(w / W, h / H) : narrow ? Math.min(w / W, roomH / H) : Math.min(w * .62 / W, (h - 130) / H), d = h / (2 * Math.tan(c.fov * Math.PI / 360) * unit) * near;
     c.aspect = w / h; c.position.set(x + Math.sin(yaw) * Math.cos(pitch) * d, y + Math.sin(pitch) * d, z + Math.cos(yaw) * Math.cos(pitch) * d); c.lookAt(x, y, z);
@@ -2244,7 +2275,7 @@ const shop = (() => {
   ];
   const SEP = RTL ? '، ' : ' · ', Live = window.KodeaLive, lang5 = RTL ? 'ar' : 'en', trade = () => pick.trade ?? [1, 0, 2, 4][pick.kind], voice = () => Live.words(trade(), lang5);
   const tale = () => { const s = STORY[pick.kind], v = voice(); return live.on || pick.trade === 3 || pick.trade === 5 ? { ...s, items: v.items, cta: v.cta, list: v.list, ask: `${v.one}${live.last ? ' ' + digits(live.last.no) : ''}`, done: v.done } : s; };
-  const TURN = [0, 1, 2, 0, 3], STEP = 3.6, steps = $$('#signSteps button'), ink = () => T.inkOn(pick.color);
+  const TURN = [0, 1, 2, 0, 3], STEP = 2.4, steps = $$('#signSteps button'), ink = () => T.inkOn(pick.color);
   const screens = {
     phone(g, w, h, step, k) {
       g.fillStyle = '#f3efe8'; g.fillRect(0, 0, w, h);
@@ -2334,25 +2365,82 @@ const shop = (() => {
     } };
   }
 
-  /* a whole day outside: the sun crosses the street, and the system keeps working */
-  const DAY = [
-    [['الطلبات على ورق، والصباح مزدحم.', 'الطلب يصل من الهاتف إلى الباريستا مباشرة.'], ['الحليب نفد، والفريق عرف متأخرًا.', 'النظام نبّهك قبل أن ينفد الحليب.'], ['الهاتف يرن، ولا أحد يرد على حجز الطاولات.', 'الزبون يحجز طاولته بنفسه، وواتساب يؤكّد.'], ['تجمع الفواتير بيدك حتى آخر الليل.', 'تقرير اليوم على هاتفك لحظة الإغلاق.']],
-    [['تنقل طلبات الليل من الرسائل واحدًا واحدًا.', 'طلبات الليل مسجّلة وجاهزة للتجهيز.'], ['العميل يسأل: أين شحنتي؟ وأنت تبحث.', 'العميل يتابع شحنته بنفسه.'], ['بعت قطعة، ثم اكتشفت أنها نفدت.', 'المخزون يتحدّث مع كل عملية بيع.'], ['المحل مغلق، والبيع متوقف.', 'المحل مغلق، والمتجر الإلكتروني ما زال يبيع.']],
-    [['مريضان في الموعد نفسه، والانتظار ممتلئ.', 'لكل مريض موعده، ولا تتكرّر المواعيد.'], ['ملف المريض ورقي، والبحث عنه يطول.', 'الطبيب يفتح ملف المريض قبل دخوله.'], ['مواعيد ضاعت لأن أصحابها نسوها.', 'واتساب ذكّر كل مريض بموعده.'], ['من يريد حجزًا ينتظر حتى الصباح.', 'العيادة مغلقة، والحجز مفتوح.']],
-    [['تسأل كل موظف: أين وصلت؟', 'لكل مهمة مسؤول وموعد واضح.'], ['طلب العميل ضاع بين الرسائل.', 'لكل طلب ملف واحد يراه الفريق.'], ['الفاتورة تأخّرت لأن أحدًا لم يتذكّرها.', 'الفاتورة تصدر مع نهاية العمل.'], ['رسالة العميل تنتظر إلى الغد.', 'المساعد الذكي يرد، ويترك لك المهم.']],
-  ];
-  const clockIn = $('#dayTime'), clockOut = $('#dayHour'), SKY = { night: street.background.clone(), day: new THREE.Color('#a9c0d6'), dusk: new THREE.Color('#c9845c') }, SUN = { noon: new THREE.Color('#fff0da'), low: new THREE.Color('#ff9d57'), moon: new THREE.Color('#9fb6e6') };
-  let hour = 23, held5 = true, said5 = '', day = 0, dusk = 0, cast = 99; const bump = (x, a, b) => ease(clamp((x - a) / (b - a)));
-  const tellHour = () => { const i = hour < 12 ? 0 : hour < 17 ? 1 : hour < 22 ? 2 : 3, key5 = `${i}${pick.kind}`; clockOut.textContent = new Date(2026, 0, 1, Math.floor(hour) % 24, Math.floor(hour * 4) % 4 * 15).toLocaleTimeString(RTL ? 'ar-EG' : 'en-GB', { hour: 'numeric', minute: '2-digit', hour12: true }); clockIn.value = hour; clockIn.style.setProperty('--at', `${(hour - 8) / 16 * 100}%`); clockIn.setAttribute('aria-valuetext', clockOut.textContent); if (key5 !== said5) { said5 = key5; const [a, b] = DAY[pick.kind][i]; $('#dayOld').textContent = a; $('#dayNew').textContent = b; const box5 = $('#dayTalk'); box5.classList.remove('is-new'); void box5.offsetWidth; box5.classList.add('is-new'); } };
-  clockIn.addEventListener('input', () => { held5 = true; hour = +clockIn.value; tellHour(); });
+  /* light in the street: night, or an afternoon for the sample photo */
+  const SKY = { night: street.background.clone(), day: new THREE.Color('#a9c0d6'), dusk: new THREE.Color('#c9845c'), dull: new THREE.Color('#565c62') }, SUN = { noon: new THREE.Color('#fff0da'), low: new THREE.Color('#ff9d57'), moon: new THREE.Color('#9fb6e6'), dull: new THREE.Color('#b8bfc6') };
+  let day = 0, dusk = 0; const bump = (x, a, b) => ease(clamp((x - a) / (b - a)));
   function sunlight(h) { // called by draw() for every outdoor frame
-    day = mode === 2 || h ? bump(h || hour, 5, 7.5) * (1 - bump(h || hour, 17.2, 19.2)) : 0; const t = h || hour; dusk = mode === 2 || h ? Math.exp(-Math.pow((t - 17.9) / 1.05, 2)) : 0; const U = wet.material.uniforms;
-    street.background.copy(SKY.night).lerp(SKY.day, day * .62).lerp(SKY.dusk, dusk * .4); street.environmentIntensity = mix(.3, 1.05, day) + dusk * .12; if (moon.castShadow !== (mode === 2)) { moon.castShadow = mode === 2; renderer.shadowMap.needsUpdate = true; }
-    const a = clamp((t - 6) / 12.4), up = Math.sin(a * Math.PI); if (day > .01 || dusk > .05) { moon.color.copy(SUN.noon).lerp(SUN.low, clamp(1 - up * 1.7)); moon.intensity = 3.1 * day + .7 * dusk; moon.position.set(mix(8, -8, a), 1.6 + 7.5 * up, 7.5); } else { moon.color.copy(SUN.moon); moon.intensity = .55; moon.position.set(5, 8, 6); }
-    if (mode === 2 && Math.abs(cast - t) > .12) { cast = t; renderer.shadowMap.needsUpdate = true; } U.day.value.copy(moon.color).multiplyScalar(day * mix(1.5, 4.2, up)).add(A2.set('#7f97b5').multiplyScalar(day * 1.3)); U.dry.value = day; mirrorPane.color.setScalar(mix(.144, .02, day));
-    return [t, day];
+    day = h ? bump(h, 5, 7.5) * (1 - bump(h, 17.2, 19.2)) : 0; dusk = h ? Math.exp(-Math.pow((h - 17.9) / 1.05, 2)) : 0; const U = wet.material.uniforms;
+    street.background.copy(SKY.night).lerp(SKY.day, day * .62).lerp(SKY.dusk, dusk * .4); street.environmentIntensity = mix(.3, 1.05, day) + dusk * .12;
+    const a = clamp((h - 6) / 12.4), up = Math.sin(a * Math.PI); if (day > .01 || dusk > .05) { moon.color.copy(SUN.noon).lerp(SUN.low, clamp(1 - up * 1.7)); moon.intensity = 3.1 * day + .7 * dusk; moon.position.set(mix(8, -8, a), 1.6 + 7.5 * up, 7.5); } else { moon.color.copy(SUN.moon); moon.intensity = .55; moon.position.set(5, 8, 6); }
+    U.day.value.copy(moon.color).multiplyScalar(day * mix(1.5, 4.2, up)).add(A2.set('#7f97b5').multiplyScalar(day * 1.3)); U.dry.value = day; mirrorPane.color.setScalar(mix(.144, .02, day));
+    return [h, day];
   }
-  { moon.shadow.mapSize.set(2048, 2048); Object.assign(moon.shadow.camera, { left: -7, right: 7, top: 6, bottom: -4, near: .5, far: 26 }); moon.shadow.bias = -.0006; moon.shadow.normalBias = .03; moon.shadow.radius = 3; }
+
+  /* the worn shop: grey light, bare pavement, thin trees; q goes from 0, before, to 1, after */
+  const dry5 = new THREE.Color('#a08a5e'); let wornAt = -1;
+  function wear5(q, dull) {
+    if (dull > 0) { const U = wet.material.uniforms; street.background.lerp(SKY.dull, dull); street.environmentIntensity = mix(street.environmentIntensity, 1.05, dull); moon.color.lerp(SUN.dull, dull); moon.intensity = mix(moon.intensity, 2.7, dull); U.day.value.add(A2.copy(SUN.dull).multiplyScalar(2.1 * dull)); U.dry.value = Math.max(U.dry.value, dull); }
+    if (q === wornAt) return; wornAt = q; const grown = ease(clamp((q - .3) / .4)), out5 = 1 - out(clamp((q - .42) / .34)); leaves.count = Math.round(LEAVES * mix(.2, 1, grown)); leafMat.color.copy(dry5).lerp(WHITE, grown);
+    outside.forEach((g) => { g.position.y = -1.3 * out5; }); awning.scale.z = Math.max(.02, 1 - out5); awning.position.z = .06 * out5; oldSign.visible = dust.visible = q < 1; if (!touch || q === 0 || q === 1 || (wornAt * 60 | 0) % 3 === 0) renderer.shadowMap.needsUpdate = true;
+  }
+
+  /* a phone held up in the street: someone searching, then someone writing at two in the morning */
+  const FIND = ['مقهى قريب مني', 'متجر قريب مني', 'عيادة قريبة مني', 'مكتب استشارات قريب مني'];
+  const CHAT = [
+    ['مساء الخير، هل لديكم طاولة لأربعة أشخاص غدًا؟', 'أهلًا بك. نعم، الثامنة مساءً متاحة. هل أحجزها لك؟', 'نعم، من فضلك', 'تم الحجز', 'غدًا، الثامنة مساءً'],
+    ['هل حقيبة اليد السوداء متوفرة؟', 'أهلًا بك. نعم، متوفرة. هل أسجّل لك الطلب؟', 'نعم، من فضلك', 'تم تسجيل الطلب', 'حقيبة يد سوداء'],
+    ['أريد موعد متابعة هذا الأسبوع.', 'أهلًا بك. الأربعاء، الخامسة مساءً متاح. هل يناسبك؟', 'نعم، مناسب', 'تم حجز الموعد', 'الأربعاء، الخامسة مساءً'],
+    ['أحتاج إلى عرض سعر لمشروع جديد.', 'أهلًا بك. هل يناسبك اتصال غدًا، العاشرة صباحًا؟', 'نعم، مناسب', 'تم تحديد الموعد', 'غدًا، العاشرة صباحًا'],
+  ];
+  const held = standing(.36, .74, .05, .03), glassT = plate(540, 1110); held.set(glassT.t); held.g.visible = false; street.add(held.g); let heldK = 0, heldTick = -1, talking = 0;
+  const lines5 = (g, s, max, size, w) => { type(g, '', 0, 0, size, w); const rows = ['']; s.split(' ').forEach((word) => { const next = rows.at(-1) ? `${rows.at(-1)} ${word}` : word; if (rows.at(-1) && g.measureText(next).width > max) rows.push(word); else rows[rows.length - 1] = next; }); return rows; };
+  const pinAt = (g, x, y, k, f) => { g.fillStyle = f; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x - 10 * k, y - 22 * k, x - 30 * k, y - 34 * k, x - 30 * k, y - 58 * k); g.arc(x, y - 58 * k, 30 * k, Math.PI, 0); g.bezierCurveTo(x + 30 * k, y - 34 * k, x + 10 * k, y - 22 * k, x, y); g.fill(); disc(g, x, y - 58 * k, 11 * k, '#fff'); };
+  const drawFind = (g, w, h, s) => {
+    g.fillStyle = '#f5f1ea'; g.fillRect(0, 0, w, h); const found = out(clamp((s - 1.9) * 2)), tap = s > 4.3, way = ease(clamp((s - 4.5) / 1.8));
+    g.save(); g.beginPath(); g.rect(0, 0, w, 640); g.clip(); g.fillStyle = '#e9e2d5'; g.fillRect(0, 0, w, 640); box(g, 30, 420, 170, 260, 26, '#cfdcc4'); box(g, 400, 190, 190, 130, 22, '#cfdcc4'); g.strokeStyle = '#fffdf8'; g.lineCap = 'round'; [[[-20, 250, 560, 400], 34], [[-20, 560, 560, 470], 26], [[150, 100, 250, 700], 30], [[420, 100, 370, 700], 24], [[-20, 380, 300, 330], 14], [[300, 640, 560, 600], 14]].forEach(([[a, b, c, d], q]) => { g.lineWidth = q; g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); });
+    if (way > 0) { const pts = [[462, 660], [385, 560], [392, 498], [232, 524], [205, 400], [196, 344]], seg = way * (pts.length - 1); g.strokeStyle = FIRE; g.lineWidth = 15; g.lineJoin = 'round'; g.beginPath(); g.moveTo(...pts[0]); for (let i = 1; i < pts.length; i++) { const k = clamp(seg - i + 1); if (k <= 0) break; g.lineTo(mix(pts[i - 1][0], pts[i][0], k), mix(pts[i - 1][1], pts[i][1], k)); } g.stroke(); }
+    if (found > 0) { [[84, 590, .8], [330, 320, .8], [470, 480, .8]].forEach(([a, b, k]) => pinAt(g, a, b, k * found, '#9a9084')); pinAt(g, 196, 340 - 46 * (1 - found), 1.75 * found, FIRE); } g.restore();
+    box(g, 28, 72, w - 56, 104, 52, '#fff'); ring(g, w - 84, 120, 17, 6, '#8b8378'); g.strokeStyle = '#8b8378'; g.lineWidth = 6; g.beginPath(); g.moveTo(w - 97, 134); g.lineTo(w - 108, 146); g.stroke();
+    const word = [...(pick.kind === 0 && /\u0645\u0637\u0639\u0645|restaurant|kitchen/i.test(pick.name) ? 'مطعم قريب مني' : FIND[pick.kind])].slice(0, Math.max(0, Math.floor((s - .35) * 12))).join(''); if (word) fit(g, word, w - 128, 136, 330, 38, 600, INK); if (s < 1.9 && Math.floor(s * 2.4) % 2 === 0) { type(g, '', 0, 0, 38, 600); box(g, w - 134 - Math.min(330, g.measureText(word).width), 100, 4, 46, 2, FIRE); }
+    box(g, 0, 612, w, h, 40, '#f5f1ea'); if (found <= 0) { [0, 1, 2].forEach((i) => box(g, 32, 660 + i * 138, w - 64, 116, 28, '#ebe5da')); return; }
+    g.save(); g.translate(0, 60 * (1 - found)); g.globalAlpha = found; box(g, 26, 648, w - 52, 214, 34, '#fff'); disc(g, w - 92, 720, 40, pick.color); fit(g, initial(), w - 92, 736, 54, 42, 700, ink(), 'center'); fit(g, named(), w - 152, 716, 320, 42, 700, INK); fit(g, 'مفتوح اليوم', w - 152, 762, 220, 28, 600, '#1c7a4c');
+    box(g, 50, 788, w - 100, 56, 28, tap ? INK : FIRE); fit(g, tap ? 'في الطريق إليك' : 'الاتجاهات', w / 2, 826, 300, 28, 700, tap ? IVORY : INK, 'center'); [0, 1].forEach((i) => { const y = 886 + i * 112; box(g, 26, y, w - 52, 94, 26, '#ece6db'); disc(g, w - 78, y + 47, 24, '#d8cfc1'); box(g, w - 330, y + 28, 210, 14, 7, '#cfc6b8'); box(g, w - 250, y + 54, 130, 11, 5, '#ddd5c8'); }); g.restore(); g.globalAlpha = 1;
+  };
+  const drawChat = (g, w, h, s) => {
+    g.fillStyle = '#ece4d8'; g.fillRect(0, 0, w, h); const [ask, reply, yes, done, what] = CHAT[pick.kind]; let y = 262;
+    const bubble = (at, text, mine) => { const p = calm ? 1 : out(clamp((s - at) * 3)); if (p <= 0) return; const rows = lines5(g, text, 330, 34, 500), wide = Math.max(...rows.map((l) => g.measureText(l).width)) + 52, tall = rows.length * 52 + 34, bx = mine ? 28 : w - 28 - wide; g.globalAlpha = p; g.save(); g.translate(0, 26 * (1 - p)); box(g, bx, y, wide, tall, 28, mine ? '#d6efc7' : '#fff'); rows.forEach((l, i) => type(g, l, bx + wide - 26, y + 52 + i * 52, 34, 500, INK)); g.restore(); g.globalAlpha = 1; y += tall + 20; };
+    const dots5 = (a, b) => { if (s < a || s > b) return; box(g, w - 168, y, 140, 74, 37, '#fff'); [0, 1, 2].forEach((i) => disc(g, w - 60 - i * 38, y + 37, 9, `rgba(17,17,17,${.25 + .5 * Math.max(0, Math.sin(s * 7 - i * .9))})`)); };
+    bubble(.5, ask, true); dots5(1.5, 2.5); bubble(2.5, reply, false); bubble(4.4, yes, true); dots5(5.2, 6); const p = calm ? 1 : out(clamp((s - 6) * 2.4));
+    if (p > 0) { g.globalAlpha = p; g.save(); g.translate(0, 40 * (1 - p)); box(g, 74, y, w - 102, 202, 32, pick.color); disc(g, w - 88, y + 62, 32, ink()); g.strokeStyle = pick.color; g.lineWidth = 7; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(w - 75, y + 51); g.lineTo(w - 92, y + 74); g.lineTo(w - 102, y + 63); g.stroke(); fit(g, done, w - 138, y + 75, 280, 38, 700, ink()); fit(g, what, w - 58, y + 152, 350, 33, 600, ink()); g.restore(); y += 228; g.globalAlpha = calm ? 1 : clamp((s - 7.2) * 2); fit(g, 'مسجّل في نظامك', w / 2, y + 26, 400, 28, 600, '#6d6459', 'center'); g.globalAlpha = 1; }
+    g.fillStyle = '#0f6b52'; g.fillRect(0, 0, w, 178); disc(g, w - 84, 112, 44, '#fff'); fit(g, initial(), w - 84, 130, 60, 46, 700, '#0f6b52', 'center'); fit(g, named(), w - 148, 106, 300, 38, 700, '#fff'); fit(g, 'المساعد الذكي', w - 148, 150, 300, 27, 500, '#cfe9df'); box(g, w / 2 - 74, 196, 148, 44, 22, 'rgba(17,17,17,.12)'); fit(g, `${digits('2:14')}${' ص'}`, w / 2, 227, 130, 25, 600, '#5d554c', 'center');
+    talking = (s > 1.5 && s < 3) || (s > 5.2 && s < 6.6) ? 1 : 0;
+  };
+  const pin = new THREE.Group(); { const m = new THREE.MeshPhysicalMaterial({ color: FIRE, emissive: FIRE, emissiveIntensity: .42, roughness: .22, clearcoat: 1, envMapIntensity: 1.1 }), prof = [[0, 0]]; for (let i = 1; i <= 26; i++) { const a = -Math.PI / 2 + .62 + (Math.PI - .62) * i / 26; prof.push([.27 * Math.cos(a), .72 + .27 * Math.sin(a)]); } prof[prof.length - 1][0] = 0; pin.add(new THREE.Mesh(spin(prof, 48), m)); const eye5 = new THREE.Mesh(new THREE.SphereGeometry(.125, 32, 24), new THREE.MeshBasicMaterial({ color: '#f7f5f0' })); eye5.position.set(0, .72, .185); pin.add(eye5); } pin.visible = false; world.add(pin);
+  function placeHeld(time, w, h, narrow, roomH, frameSize) { // in the hand of whoever is looking at the shop
+    const U = wet.material.uniforms, on = !frameSize && (act === 2 || act === 4) && !turning; heldK = calm || frameSize ? +on : mix(heldK, +on, clamp(on ? .085 : .16)); const fresh = act === 2 ? (calm ? 99 : played) : 0, drop = act === 2 ? clamp((fresh - 5.9) / .55) : 0;
+    U.trail.value = act === 2 ? ease(clamp((fresh - 4.6) / 1.5)) * 1.1 : 0; pin.visible = !frameSize && drop > 0; if (pin.visible) { const fall = drop < 1 ? Math.pow(1 - drop, 2) * 2.6 : 0, after = fresh - 6.45, hop = after > 0 && after < 1.1 ? Math.abs(Math.sin(after * 5.7)) * .16 * (1 - after / 1.1) : 0; pin.position.set(1.8, .06 + fall + hop + (after > 1.1 && !calm ? .02 * Math.sin(time * 2) : 0), .78); pin.rotation.y = -DIR * .3 + (calm ? 0 : Math.sin(time * .9) * .25); U.ring5.value = after > 0 && !calm ? clamp(1 - after / 1.2) : 0; } else U.ring5.value = 0;
+    held.g.visible = heldK > .01; if (!held.g.visible) { heldTick = -1; return; }
+    const tick = Math.floor(played * (touch ? 10 : 14)) + act * 1e4; if (on && (tick !== heldTick || dirty)) { heldTick = tick; dirty = false; glassT.go((g, a, b) => (act === 2 ? drawFind : drawChat)(g, a, b, calm ? 99 : played)); }
+    const tall = narrow ? Math.min(roomH * .88, w * .84) : Math.min(h * .61, w * .36), sx = narrow ? .235 * w : DIR > 0 ? w * .128 : w * .478, sy = narrow ? 128 + roomH * .52 : h * .47, far5 = 3.2, px = 2 * far5 * Math.tan(cam.fov * Math.PI / 360) / h; // metres in one pixel at that distance
+    V.set(sx / w * 2 - 1, 1 - (sy + (1 - ease(heldK)) * h * .9) / h * 2, .5).unproject(cam).sub(cam.position); A2v.set(0, 0, -1).applyQuaternion(cam.quaternion); V.multiplyScalar(far5 / V.dot(A2v)); held.g.position.copy(cam.position).add(V); held.g.quaternion.copy(cam.quaternion); held.g.rotateY((DIR > 0 ? 1 : -1) * (narrow ? .12 : .2) + pointer.x * .12); held.g.rotateX(-.05 - pointer.y * .06); held.g.rotateZ(Math.sin(time * .8) * (calm ? 0 : .008)); held.g.scale.setScalar(tall * px / .77); held.mat.emissiveIntensity = .92;
+  }
+  const A2v = new THREE.Vector3();
+
+  /* the story: the visitor writes a name, presses once, and the shop is put right in four steps */
+  const acts = $$('#acts .act'), LEN = [1e9, 4.6, 8.4, STEP * 5, 9, 1e9, 1e9], SCENE = [0, 0, 0, 1, 0, 0, 4], STAND = [[1, .97], [.8, 1], [.55, 1.03], [1, 1], [.7, .93], [.25, 1.02], [1, 1]], stance = { yaw: 1, near: 1, aside: .168 }, bar5 = $('#wakeBar'), brandOn = $$('#brandOn button'), holdBtn = $('#holdActs');
+  let act = 0, wake = 0, played = 0, auto = false, shutK = 0, filled = '';
+  const hold = (v) => { auto = !v && !calm; holdBtn.setAttribute('aria-pressed', String(!auto)); holdBtn.setAttribute('aria-label', auto ? 'إيقاف العرض' : 'متابعة العرض'); };
+  const land = (v) => { act = v; played = 0; show5(v); note.textContent = ''; if (v > 1) wake = 1; if (v === 5) { bar5.value = 1; hold(true); } acts.forEach((b, i) => { if (i === v - 1) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); brandOn.forEach((b, i) => b.setAttribute('aria-pressed', String(i === 0))); if (closed !== (v === 4)) { closed = v === 4; paint(); } dirty = true; signer.classList.remove('on-things'); };
+  function to(v) { if (turning) return; if (SCENE[v] === mode) land(v); else go(SCENE[v], () => land(v)); }
+  function tellStory(dt) {
+    const k = 1 - Math.exp(-dt * 2.4), [yaw, near] = STAND[act]; stance.yaw = calm ? yaw : mix(stance.yaw, yaw, k); stance.near = calm ? near : mix(stance.near, near, k); const aside = act === 2 || act === 4 ? (RTL ? .098 : .25) : .168; stance.aside = calm ? aside : mix(stance.aside, aside, k);
+    if (act === 0) wake = calm ? 0 : Math.max(0, wake - dt * 1.4); else if (act === 5) wake = calm ? +bar5.value : mix(wake, +bar5.value, 1 - Math.exp(-dt * 14)); else wake = calm ? 1 : Math.min(1, wake + dt / 3.2); if (wake > .9995) wake = 1; if (wake < .0005) wake = 0;
+    if (turning || (act === 1 && wake < 1)) return; played += dt; const f = act > 4 ? 4 : act - 1 + clamp(played / LEN[act]), key = act ? f.toFixed(3) + auto : ''; if (key !== filled) { filled = key; acts.forEach((b, i) => b.style.setProperty('--p', act && !auto && i === act - 1 ? 1 : clamp(f - i).toFixed(3))); }
+    if (auto && !live.on && !document.querySelector('dialog[open]') && played > LEN[act]) to(act + 1);
+  }
+  acts.forEach((b, i) => b.addEventListener('click', () => { hold(true); if (act !== i + 1 || mode === 3) to(i + 1); })); holdBtn.addEventListener('click', () => { const run = !auto; hold(!run); if (run && act === 5) to(1); }); $('#nextStep').addEventListener('click', () => to(act + 1));
+  brandOn.forEach((b, i) => b.addEventListener('click', () => { hold(true); if (turning || (mode === 3) === !!i) return; go(i ? 3 : 0, () => { brandOn.forEach((o, n) => o.setAttribute('aria-pressed', String(n === i))); signer.classList.toggle('on-things', i === 1); }); }));
+  $('#rename').addEventListener('click', () => { hold(true); to(0); field.focus({ preventScroll: true }); }); $('#toPhoto').addEventListener('click', () => to(6)); $('#fromPhoto').addEventListener('click', () => to(5));
 
   /* the sign on a photo of the visitor's own shop; the photo never leaves their device */
   const fitBox = $('#fitBox'), poly = $('#fitBox polygon'), grips = $$('#fitBox button'), dim5 = $('#fitNight');
@@ -2411,37 +2499,39 @@ const shop = (() => {
       Object.assign(live, { on, room: Live.random(8), key: Live.random(16) }); Live.chime(true);
       live.link = Live.line({ room: live.room, key: live.key, me: 'shop', state(s) { live.near = s.near; tellLive(); }, on(m) {
         if (m.t === 'hi') { goods5(); (Array.isArray(m.ids) ? m.ids : []).forEach((id) => { const o = live.orders.find((x) => x.id === id); if (o) live.link.send('state', { id, s: o.s, no: o.no }); }); }
-        if (m.t === 'order') { const o = Live.order(m.o); if (!o?.id || !o.items.length || live.orders.some((x) => x.id === o.id) || live.orders.length > 60) return; o.no = live.orders.length + 1; o.s = 0; live.orders.unshift(o); live.link.sure('state', { id: o.id, s: 0, no: o.no }); live.queue.push({ step: 0, a: .55, b: 1, d: 1.5, o }, { step: 1, a: 0, b: .78, d: 1.7, o }); if (live.queue.length > 6) live.queue.splice(0, live.queue.length - 4); listLive(); tellLive(); Live.chime(true); navigator.vibrate?.(60); if (mode !== 1) go(1); }
+        if (m.t === 'order') { const o = Live.order(m.o); if (!o?.id || !o.items.length || live.orders.some((x) => x.id === o.id) || live.orders.length > 60) return; o.no = live.orders.length + 1; o.s = 0; live.orders.unshift(o); live.link.sure('state', { id: o.id, s: 0, no: o.no }); live.queue.push({ step: 0, a: .55, b: 1, d: 1.5, o }, { step: 1, a: 0, b: .78, d: 1.7, o }); if (live.queue.length > 6) live.queue.splice(0, live.queue.length - 4); listLive(); tellLive(); Live.chime(true); navigator.vibrate?.(60); if (act !== 3) to(3); }
       } });
     }
     $('#signForm').classList.toggle('is-live', on); board5.hidden = !on; $('#liveOff').hidden = !on; modeAt = clock; dirty = true; poster(); tellLive(); listLive();
   }
-  $('#liveOn').addEventListener('click', () => goLive(true)); $('#liveOff').addEventListener('click', () => goLive(false)); addEventListener('pagehide', (e) => { if (!e.persisted) live.link?.stop(); });
+  $('#liveOn').addEventListener('click', () => { hold(true); goLive(true); }); $('#liveOff').addEventListener('click', () => goLive(false)); addEventListener('pagehide', (e) => { if (!e.persisted) live.link?.stop(); });
   $('#liveOpen').addEventListener('click', (e) => { if (touch) return; e.preventDefault(); if (!window.open(live.url(), 'kodea-guest', 'width=430,height=860')) location.href = live.url(); });
   $('#liveSend').addEventListener('click', async (e) => { const b = e.currentTarget, url = live.url(); if (touch && navigator.share) { try { await navigator.share({ title: named(), url }); } catch {} return; } T.copy(url, b); });
 
   window.kodeaPack = (front) => ({ typed: pick.name, name: named(), kind: front ? trade() : kit.kind, color: front || !worn ? pick.color : worn[0], parts: front ? [] : [...kit.on].sort() });
 
   const MAKERS = [null, makeInside, null, makeThings, makeWall], made = [];
-  function go(n) { // a short fade hides the building of a view the first time it is opened
-    if (n === mode || turning) return; turning = true; views.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n))); { const bar5 = views[n].parentNode; if (bar5.scrollWidth > bar5.clientWidth) bar5.scrollBy({ left: views[n].getBoundingClientRect().left + views[n].offsetWidth / 2 - innerWidth / 2, behavior: calm ? 'instant' : 'smooth' }); } if (n === 1 && mode === 0 && !calm) doorAt = clock;
+  function go(n, then) { // a short fade hides the building of a place the first time it is opened
+    if (n === mode || turning) return; turning = true; if (n === 1 && mode === 0 && !calm) doorAt = clock;
     setTimeout(() => hush.classList.add('is-on'), doorAt >= 0 ? 420 : 0); setTimeout(() => {
-      view5?.leave(); mode = n; dirty = true; doorAt = -1; show5(n); note.textContent = ''; if (MAKERS[n] && !made[n]) made[n] = MAKERS[n](); view5 = made[n] || null; view5?.enter(); hand.y = hand.v = 0; sets.forEach((g, i) => { g.visible = i === pick.kind; }); modeAt = clock + .15; roomAt = clock - 9; signAt = clock + .35; cast = 99; if (n === 2) { hour = 8; held5 = calm; said5 = ''; if (calm) hour = 13; tellHour(); } renderer.shadowMap.needsUpdate = true; order();
+      view5?.leave(); mode = n; dirty = true; doorAt = -1; if (MAKERS[n] && !made[n]) made[n] = MAKERS[n](); view5 = made[n] || null; then?.(); view5?.enter(); hand.y = hand.v = 0; sets.forEach((g, i) => { g.visible = i === pick.kind; }); modeAt = clock + .15; roomAt = clock - 9; signAt = clock - 9; renderer.shadowMap.needsUpdate = true; order();
       setTimeout(() => { hush.classList.remove('is-on'); turning = false; }, 90);
     }, (doorAt >= 0 ? 420 : 0) + (calm ? 0 : 300));
   }
-  views.forEach((b, i) => b.addEventListener('click', () => go(i))); $('#door').addEventListener('click', () => go(1)); steps.forEach((b, i) => b.addEventListener('click', () => made[1]?.step(i)));
-  $('#fitPhoto').addEventListener('change', (e) => { const f = e.target.files[0]; if (f) made[4]?.take(f); e.target.value = ''; }); $('#fitOut').addEventListener('click', () => { const k = trade(); kit.kind = k; kit.on = new Set([[1, 2, 3, 5], [0, 1, 3, 5], [0, 3, 5, 7], [0, 2, 3, 5], [0, 3, 5, 7], [0, 1, 3, 5]][k]); kit.mine = kit.own = true; builder.label(); refresh(); wear([pick.color], pick.logo); builder.sleep(); jump($('#build')); });
+  $('#door').addEventListener('click', () => { hold(true); to(3); }); steps.forEach((b, i) => b.addEventListener('click', () => { hold(true); made[1]?.step(i); }));
+  $('#fitPhoto').addEventListener('change', (e) => { const f = e.target.files[0]; if (f) made[4]?.take(f); e.target.value = ''; });
+  const asKit = () => { const k = trade(); kit.kind = k; kit.on = new Set([[1, 2, 3, 5, 7], [0, 1, 3, 5, 7], [0, 1, 3, 5, 7], [0, 2, 3, 5, 7], [0, 3, 5, 7], [0, 1, 3, 5, 7]][k]); kit.mine = kit.own = true; builder.label(); refresh(); wear([pick.color], pick.logo); builder.sleep(); };
+  $('#fitOut').addEventListener('click', () => { asKit(); jump($('#build')); }); $('#startThis').addEventListener('click', () => { fromShop.name = pick.name; asKit(); }); // the link itself goes to the sentence
 
   /* the choices */
   const press = () => { kinds.forEach((b, i) => b.setAttribute('aria-pressed', String(i === pick.kind))); styles.forEach((b, i) => b.setAttribute('aria-pressed', String(i === pick.style))); dots.forEach((b) => b.setAttribute('aria-pressed', String(!pick.logo && b.dataset.c === pick.color))); };
-  const order = () => { if (mode === 4) { $('#signSend').textContent = 'اطلب تنفيذ لافتتك'; $('#signSend').href = T.hello('جرّبت لافتة على صورة محلي، وسأرسل لكم الصورة.', `${pick.name ? pick.name + ' · ' : ''}${styles[pick.style].textContent} · ${pick.color.toUpperCase()}`); return; } $('#signSend').textContent = 'اطلب هوية لنشاطك'; const kind = kinds[pick.kind].textContent, look = styles[pick.style].textContent; $('#signSend').href = T.hello(pick.name ? `${'أريد هوية ولافتة لنشاطي: '}${pick.name}` : 'أريد هوية ولافتة لنشاطي.', `${kind} · ${look} · ${pick.color.toUpperCase()}`); };
-  const again = (quick = true) => { paint(); dirty = true; if (mode === 2) tellHour(); press(); order(); if (live.on) { poster(); goods5(); } pending = quick; signAt = clock + (quick ? .02 : .3); };
-  let typing = 0; field.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => { pick.name = field.value.trim().replace(/\s+/g, ' '); again(); }, 90); }); $('#signForm').addEventListener('submit', (e) => { e.preventDefault(); field.blur(); });
-  kinds.forEach((b, i) => b.addEventListener('click', () => { if (i === pick.kind && pick.trade == null) return; if (live.on) goLive(false); pick.trade = null; pick.kind = i; roomAt = clock + .08; again(false); })); styles.forEach((b, i) => b.addEventListener('click', () => { pick.style = i; again(); })); dots.forEach((b) => b.addEventListener('click', () => { pick.color = b.dataset.c; pick.logo = null; found = []; $('#hueBuild').hidden = true; note.textContent = ''; again(); }));
+  const order = () => { $('#signSend').href = T.hello('جرّبت لافتة على صورة محلي، وسأرسل لكم الصورة.', `${pick.name ? pick.name + ' · ' : ''}${styles[pick.style].textContent} · ${pick.color.toUpperCase()}`); };
+  const again = (quick = true) => { paint(); dirty = true; press(); order(); if (live.on) { poster(); goods5(); } pending = quick; signAt = clock + (quick ? .02 : .3); };
+  let typing = 0; field.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => { pick.name = field.value.trim().replace(/\s+/g, ' '); again(); }, 90); }); $('#signForm').addEventListener('submit', (e) => { e.preventDefault(); field.blur(); if (act === 0) { clearTimeout(typing); pick.name = field.value.trim().replace(/\s+/g, ' '); again(); signAt = -9; hold(false); to(1); } });
+  kinds.forEach((b, i) => b.addEventListener('click', () => { if (i === pick.kind && pick.trade == null) return; if (live.on) goLive(false); pick.trade = null; pick.kind = i; roomAt = clock + .08; again(false); })); styles.forEach((b, i) => b.addEventListener('click', () => { pick.style = i; hold(true); again(); })); dots.forEach((b) => b.addEventListener('click', () => { hold(true); pick.color = b.dataset.c; pick.logo = null; found = []; $('#hueBuild').hidden = true; note.textContent = ''; again(); }));
   let found = []; const input = $('#logo'), take = (file) => {
     if (!file) return; if (!file.type.startsWith('image/')) { note.textContent = 'اختر صورة، مثل PNG أو JPG أو SVG.'; return; }
-    const img = new Image(); img.onload = () => { let c = []; try { c = T.hues.read(img); } catch {} if (!c.length) { note.textContent = 'لم نجد ألوانًا واضحة في هذه الصورة. جرّب نسخة أخرى من الشعار.'; return; } found = c; pick.logo = img; pick.pale = c.every((x) => T.lum(x) > .6); pick.color = c[0]; $('#hueBuild').hidden = false; note.textContent = 'شعارك على الواجهة، واللافتة بلونه.'; again(); }; img.onerror = () => { note.textContent = 'تعذّر فتح هذه الصورة. جرّب PNG أو JPG.'; }; img.src = URL.createObjectURL(file);
+    const img = new Image(); img.onload = () => { let c = []; try { c = T.hues.read(img); } catch {} if (!c.length) { note.textContent = 'لم نجد ألوانًا واضحة في هذه الصورة. جرّب نسخة أخرى من الشعار.'; return; } hold(true); found = c; pick.logo = img; pick.pale = c.every((x) => T.lum(x) > .6); pick.color = c[0]; $('#hueBuild').hidden = false; note.textContent = 'شعارك على الواجهة، واللافتة بلونه.'; again(); }; img.onerror = () => { note.textContent = 'تعذّر فتح هذه الصورة. جرّب PNG أو JPG.'; }; img.src = URL.createObjectURL(file);
   }; input.addEventListener('change', () => { take(input.files[0]); input.value = ''; }); ['dragover', 'drop'].forEach((n) => stage5.addEventListener(n, (e) => { e.preventDefault(); if (n === 'drop') take(e.dataTransfer.files[0]); })); $('#hueBuild').addEventListener('click', () => window.kodeaBrand(found, pick.logo));
   $('#signDomain').addEventListener('click', () => { const latin = pick.name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, ''); if (latin.length > 1) { const f = $('#dom'); f.domain.value = latin; f.requestSubmit(); } });
   function shoot(w, h, at = 0) { // one frame of any view, at its own size
@@ -2451,9 +2541,9 @@ const shop = (() => {
     const [w, h] = mode === 4 ? made[4].size : [1600, 1200], c = shoot(w, h), g = c.getContext('2d'); g.font = '500 24px Inter, sans-serif'; g.textAlign = 'center'; g.fillStyle = 'rgba(247,245,240,.62)'; g.fillText('kodeaa.com', w / 2, h - 34); return c;
   }
   $('#signSave').addEventListener('click', () => picture().toBlob(async (b) => { const file = new File([b], 'kodea-shop.jpg', { type: 'image/jpeg' }); if (touch && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); } catch {} return; } const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }, 'image/jpeg', .92));
-  if (window.kodeaFor) { const b = window.kodeaFor; pick.name = field.value = b.name; pick.trade = b.kind; pick.kind = [1, 0, 2, 3, 3, 3][b.kind]; pick.color = b.color; pick.style = b.style; if (b.kind > 2) kinds[3].textContent = voice().type; paint(); }
-  views[0].setAttribute('aria-pressed', 'true'); show5(0); press(); order(); turnable(stage5, () => true, false);
-  return { draw, strike, street, cam, pick, again, picture, take, go, goLive, live, get view() { return view5; }, get mode() { return mode; }, set hour(v) { hour = v; held5 = true; tellHour(); } };
+  if (window.kodeaFor) { const b = window.kodeaFor; pick.name = field.value = b.name; pick.trade = b.kind; pick.kind = [1, 0, 2, 3, 3, 3][b.kind]; pick.color = b.color; pick.style = b.style; if (b.kind > 2) kinds[3].textContent = voice().type; wake = 1; land(5); paint(); }
+  if (!window.kodeaFor) land(0); press(); order(); turnable(stage5, () => true, false);
+  return { draw, strike, street, cam, pick, again, picture, take, go, goLive, live, get view() { return view5; }, get mode() { return mode; }, get act() { return act; }, to, hold, jumpTo(v, s, w = 1) { hold(true); land(v); played = s; wake = w; bar5.value = w; stance.yaw = STAND[v][0]; stance.near = STAND[v][1]; stance.aside = v === 2 || v === 4 ? (RTL ? .098 : .25) : .168; shutK = +(v === 4); heldK = +(v === 2 || v === 4); } };
 })();
 
 /* ================= more projects: a tilted wall of whole pages ================= */
@@ -2668,16 +2758,17 @@ const folder = (() => {
 /* ---------- the brief: a sentence the visitor completes ---------- */
 const form = $('#brief'), said = () => {
   const f = new FormData(form), name = (f.get('name') || '').trim(), more = (f.get('more') || '').trim();
-  const mine = kit.mine ? kitLine() : '';
-  if (!RTL) return [`Hello KODEA,${name ? ` I’m ${name}.` : ''}`, mine && `I put this together on your website: ${mine}.`, `I need ${f.get('need')}, and I’d like to launch ${f.get('when')}.`, more].filter(Boolean).join('\n');
-  return ['أهلًا كوديا،' + (name ? ` أنا ${name}.` : ''), mine && `${'ركّبت هذا على موقعكم: '}${mine}.`, `أحتاج إلى ${f.get('need')}، وأرغب في الإطلاق ${f.get('when')}.`, more].filter(Boolean).join('\n');
+  const mine = kit.mine ? kitLine() : '', pain = kit.mine && told;
+  if (!RTL) return [`Hello KODEA,${name ? ` I’m ${name}.` : ''}`, fromShop.name && kit.mine && `My business: ${fromShop.name}.`, mine && `I put this together on your website: ${mine}.`, pain && `The problem: ${pain}`, `I need ${f.get('need')}, and I’d like to launch ${f.get('when')}.`, more].filter(Boolean).join('\n');
+  return ['أهلًا كوديا،' + (name ? ` أنا ${name}.` : ''), fromShop.name && kit.mine && `${'نشاطي: '}${fromShop.name}.`, mine && `${'ركّبت هذا على موقعكم: '}${mine}.`, pain && `${'المشكلة: '}${pain}`, `أحتاج إلى ${f.get('need')}، وأرغب في الإطلاق ${f.get('when')}.`, more].filter(Boolean).join('\n');
 };
 let needed = false; form.need.addEventListener('change', () => { needed = true; });
 const refresh = () => {
   if (kit.mine && !needed) form.need.selectedIndex = 3; // a system to run the work
-  $('#kit').hidden = !kit.mine; $('#kit b').textContent = kitLine(); const own = encodeURIComponent(kitMessage()); $$('[data-kit]').forEach((a) => { a.href = `https://wa.me/${a.dataset.kit}?text=${own}`; });
-  const s = encodeURIComponent(said()); $$('[data-wa]').forEach((a) => { a.href = `https://wa.me/${a.dataset.wa}?text=${s}`; }); $('#byMail').href = `mailto:hello@kodeaa.com?subject=${encodeURIComponent('مشروع جديد')}&body=${s}`; form.querySelectorAll('.blank').forEach((el) => { const m = refresh.m || (refresh.m = document.createElement('canvas').getContext('2d')); m.font = getComputedStyle(el).font; m.letterSpacing = getComputedStyle(el).letterSpacing === 'normal' ? '0px' : getComputedStyle(el).letterSpacing; const s2 = el.tagName === 'SELECT' ? el.options[el.selectedIndex].text : el.value || el.placeholder; el.style.width = Math.ceil(m.measureText(s2).width + (el.tagName === 'SELECT' ? parseFloat(getComputedStyle(el).fontSize) * 1.25 : 18)) + 'px'; }); };
-$('#kit button').addEventListener('click', () => { kit.mine = false; if (!needed) form.need.selectedIndex = 0; refresh(); form.name.focus(); });
+  $('#kit').hidden = !kit.mine; $('#kit b').textContent = (fromShop.name ? fromShop.name + (RTL ? '، ' : ', ') : '') + kitLine();
+  const s = encodeURIComponent(said()); const { HOME, UAE, EGYPT } = window.kodeaTools, other = HOME === UAE ? EGYPT : UAE; $('#sendIt').href = `https://wa.me/${HOME}?text=${s}`; $('#sendOther').href = `https://wa.me/${other}?text=${s}`; $('#sendOther').textContent = other === UAE ? 'واتساب الإمارات' : 'واتساب مصر'; $('#byMail').href = `mailto:hello@kodeaa.com?subject=${encodeURIComponent('مشروع جديد')}&body=${s}`; form.querySelectorAll('.blank').forEach((el) => { const m = refresh.m || (refresh.m = document.createElement('canvas').getContext('2d')); m.font = getComputedStyle(el).font; m.letterSpacing = getComputedStyle(el).letterSpacing === 'normal' ? '0px' : getComputedStyle(el).letterSpacing; const s2 = el.tagName === 'SELECT' ? el.options[el.selectedIndex].text : el.value || el.placeholder; el.style.width = Math.ceil(m.measureText(s2).width + (el.tagName === 'SELECT' ? parseFloat(getComputedStyle(el).fontSize) * 1.25 : 18)) + 'px'; }); };
+$('#useKit').addEventListener('click', () => { kit.mine = true; refresh(); }); // the link itself goes to the sentence
+$('#kit button').addEventListener('click', () => { kit.mine = false; fromShop.name = ''; if (!needed) form.need.selectedIndex = 0; refresh(); form.name.focus(); });
 form.addEventListener('input', refresh); form.addEventListener('submit', (e) => e.preventDefault()); addEventListener('resize', refresh); refresh(); typeReady.then(refresh); document.fonts.ready.then(refresh);
 
 /* ---------- a problem in plain words becomes the parts that solve it ---------- */
@@ -2778,6 +2869,7 @@ function jump(to, hash) {
   setTimeout(() => { scrollTo({ top: to === film ? 0 : to.getBoundingClientRect().top + scrollY + (to === contactEl ? innerWidth * .07 - 16 : to === toolsEl ? -innerHeight * .12 : 2), behavior: 'instant' }); snap = true; if (hash) history.replaceState(null, '', hash); to.tabIndex = -1; to.focus({ preventScroll: true }); setTimeout(() => veil.classList.remove('is-on'), 120); }, calm ? 0 : 240);
 }
 $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => { const to = $(a.getAttribute('href')); if (!to || e.metaKey || e.ctrlKey) return; e.preventDefault(); jump(to, a.getAttribute('href')); }));
+$$('[data-set]').forEach((a) => a.addEventListener('click', () => setTimeout(() => pageWall.go(+a.dataset.set), calm ? 0 : 260))); // an example that lives on the wall of pages
 window.kodeaBrand = (colors, img) => { wear(colors, img); jump($('#build')); };
 worksWords(wv); draw(p, 0, skip ? 9 : 0); stage.classList.add('is-ready'); requestAnimationFrame(frame);
 window.kodeaStage = { camera, shop, wall: pageWall, folder, builder, kit, build(q, time = 9, choose) { held = true; playing = null; stage4.prepend(canvas); stage4.classList.add('is-ready'); builder.wake(true); choose?.(builder); builder.draw(q, time); builder.draw(q, time + .02); builder.wake(false); }, service, serve(v, time = 1) { held = true; playing = null; stage3.prepend(canvas); stage3.classList.add('is-ready'); setTone(service.words(v)); service.draw(v, time); }, drawWorks, works(v, time = 1) { held = true; WORKS.forEach((_, i) => loadWork(i)); playing = null; stage2.prepend(canvas); stage2.classList.add('is-ready'); worksWords(v); drawWorks(v, time); }, draw, composer, glass, hold(at, time = 0, born = 9, sys = 0, next = sys, w = 0) { held = true; words(at); settle(sys); if (next !== sys) { slots.forEach((s) => { s.paint(s.b, next); s.u.uWipe.value = w; }); coming = next; wipes = [w, w, w, w]; } draw(at, time, born); }, play() { held = false; settle(current); } };

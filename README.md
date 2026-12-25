@@ -22,13 +22,12 @@ Sections: the glass system (five systems, four layers), a dive through its scree
 The dive works because the last frame of the glass system and the first frame of the projects show the same crop of the same picture (`fill()` and `ASIDE`). Change the first project's screen and both ends follow.
 `assets/js/work-images.js` holds embedded copies of the pictures so the page also works when opened straight from the folder. `build.py` regenerates it.
 
-**Build your system.** Businesses are in `KINDS` and parts in `PARTS` (each part has one name per business, in the same order). The choices go to WhatsApp, travel with the contact sentence, print as a summary, or open from a link: `#build=<business>.<parts>.<colour>.<second colour>`.
+**Build your system.** Businesses are in `KINDS` and parts in `PARTS` (each part has one name per business, in the same order). The button takes the choices into the contact sentence, which sends them to WhatsApp; they also print as a summary, or open from a link: `#build=<business>.<parts>.<colour>.<second colour>`.
 
 **The shop front.** The visitor's name on a lit sign, in 3D (`shop` in the script): a painted timber front in the visitor's colour, rain, and wet paving that reflects the street. Shadows are drawn only when the shop changes, so the scene costs about the same as the first screen. Four businesses, three signs, six colours or the colour of an uploaded logo, which stays on the visitor's device. The picture can be saved, and the logo colours can be tried on "build your system".
 
-**Five views of the shop.** Tabs over the same scene; the name, business, colour and logo are typed once and used in all of them. Each extra view is built only when it is first opened.
+**One story in four steps.** The shop starts worn and grey with the visitor's name on an old sign (`wear5`). One press sends a wave of paint across it (`waved`, `WAVE`), then four steps follow: identity, marketing, system, AI. `LEN` holds the seconds of each step, `STAND` the camera, `SCENE` the place it happens in; the texts on the held phone are in `FIND` and `CHAT`. The steps play by themselves until the visitor presses pause, a step, a colour or a sign. At the end a slider moves between before and after, and *start with this* puts the business and its system in the contact sentence.
 - *Step inside*: one order goes from the customer's phone to the till, the team, WhatsApp and the owner (`makeInside`, texts in `STORY`).
-- *A full day*: a clock from 8 am to midnight changes the light, with one line without a system and one with it (`sunlight`, texts in `DAY`).
 - *Your brand*: name and colour on a van, bag, cards, phone and a cup, box or bottle (`makeThings`).
 - *On your photo*: the visitor's own photo with the lit sign set by four corners (`makeWall`). The photo is never uploaded.
 
