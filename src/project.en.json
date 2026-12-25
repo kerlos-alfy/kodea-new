@@ -1,0 +1,36 @@
+{
+ "strings": {
+  "كوديا، الصفحة الرئيسية": "KODEA, home page",
+  "أقسام الموقع": "Site sections",
+  "ابنِ نظامك": "Build your system",
+  "أدوات مجانية": "Free tools",
+  "تواصل معنا": "Contact us",
+  "القائمة": "Menu",
+  "زيارة الموقع": "Visit the website",
+  "كل الأعمال": "All work",
+  "لغة الصفحة المعروضة": "Language of the page shown",
+  "الصفحة نفسها باللغة الأخرى": "The same page in the other language",
+  "ثلاث شاشات من نسخة الموبايل": "Three screens from the phone version",
+  "البداية": "Opening",
+  "اللغات": "Languages",
+  "العربية والإنجليزية": "Arabic and English",
+  "الصفحات": "Pages",
+  "عمل كوديا": "KODEA’s work",
+  "واتساب الإمارات": "WhatsApp UAE",
+  "واتساب مصر": "WhatsApp Egypt",
+  "بالبريد الإلكتروني": "By email",
+  "© كوديا. جميع الحقوق محفوظة.": "© KODEA. All rights reserved.",
+  "المشروع التالي": "Next project",
+  "الشاشة الأولى من الموقع": "The first screen of the website",
+  "الشاشة الأولى على الموبايل": "The first screen on the phone",
+  "وهل تتحدثون لغتي؟": "Do you speak my language?",
+  "من أنتم؟": "Who are you?",
+  "الأعمال": "Work",
+  "الخدمات": "Services"
+ },
+ "blocks": {
+  "<p class=\"motto\">نفكر<b>.</b> نبني<b>.</b> ننمّي<b>.</b></p>": "<p class=\"motto\">Think<b>.</b> Build<b>.</b> Grow<b>.</b></p>",
+  ">الإمارات <span": ">UAE <span",
+  ">مصر <span": ">Egypt <span"
+ }
+}

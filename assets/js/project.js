@@ -10,10 +10,10 @@ const btn = $('.menu-btn'), openMenu = (v) => { document.body.classList.toggle('
 btn.addEventListener('click', () => openMenu(btn.getAttribute('aria-expanded') !== 'true')); $('#menu').addEventListener('click', (e) => { if (e.target.closest('a')) openMenu(false); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { openMenu(false); btn.focus(); } });
 
-const top = $('.top'), zones = [['#walk', 'light'], ['#hands', 'gold'], ['#files', 'dark'], ['#start', 'light'], ['#contact', 'fire'], ['.end', 'dark']].map(([s, t]) => [$(s), t]);
+const top = $('.top'), zones = [['#walk', 'light'], ['#hands', 'gold'], ['#files', 'files'], ['#start', 'light'], ['#contact', 'fire'], ['#next', 'dark'], ['.end', 'dark']].map(([s, t]) => [$(s), t]);
 const rolls = $$('.roll'), hands = $('#hands'), files = $('#files'), lay = $('.lay');
 function sections() {
-  const line = 42, edge = innerWidth * .07; let tone = 'light', zone = null, joint = false; zones.forEach(([el, t], i) => { const y = el.getBoundingClientRect().top, cut = el.id === 'walk' || el.className === 'end' ? 0 : edge; if (y + cut / 2 <= line) { tone = t; zone = el; } if (i && y < 84 && y + cut * .55 > 0) joint = true; });
+  const line = 42, edge = innerWidth * .07; let tone = 'light', zone = null, joint = false; zones.forEach(([el, t], i) => { const y = el.getBoundingClientRect().top, cut = el.id === 'walk' || el.id === 'next' || el.className === 'end' ? 0 : edge; if (y + cut / 2 <= line) { tone = t; zone = el; } if (i && y < 84 && y + cut * .55 > 0) joint = true; });
   if (document.body.dataset.tone !== tone) document.body.dataset.tone = tone; top.classList.toggle('has-back', !joint && !!zone && (zone.id !== 'walk' || !root.classList.contains('has-3d')) && scrollY > 30);
   const go = (el) => { const r = el.getBoundingClientRect(); return clamp((innerHeight - r.top) / (innerHeight + r.height)); };
   if (!calm) { const h = smooth(clamp((go(hands) - .22) / .6)); rolls.forEach((r, i) => { const free = r.scrollHeight - r.parentElement.clientHeight; if (free > 0) r.style.transform = `translateY(${-(free * h * [.62, .8, .9][i]).toFixed(1)}px)`; });
@@ -63,8 +63,8 @@ let set = null, strips = [], queue = [];
 function lay3(small) {
   strips.flat().forEach((s) => { world.remove(s.m); s.m.geometry.dispose(); s.m.material.dispose(); if (s.map.value !== blank) s.map.value.dispose(); }); queue = []; set = small;
   strips = [lang, lang === 'ar' ? 'en' : 'ar'].map((l, side) => { const key = l + (small ? '-m' : ''), d = P.sets[key], parts = d.cuts.slice(0, -1).map((y, i) => ({ n: `${key}-${i}`, at: y / d.w, tall: (d.cuts[i + 1] - y) / d.w }));
-    parts.unshift({ at: -3, tall: 3, plain: P.leader }); parts.push({ at: d.cuts.at(-1) / d.w, tall: 3, plain: [.045, .043, .043] });
-    return parts.map((t) => { const map = { value: blank }, have = { value: 0 }, m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, 2, Math.ceil(t.tall * 46)), paper(side ? Math.PI : 0, { map, have, base: { value: new THREE.Vector3(...(t.plain || [.047, .043, .043])) }, at: { value: t.at }, tall: { value: t.tall } })); m.frustumCulled = false; world.add(m); return { ...t, m, map, have, side }; }); });
+    parts.unshift({ at: -3, tall: 3, plain: P.leader }); parts.push({ at: d.cuts.at(-1) / d.w, tall: 3, plain: P.tail || [.045, .043, .043] });
+    return parts.map((t) => { const map = { value: blank }, have = { value: 0 }, m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, 2, Math.ceil(t.tall * 46)), paper(side ? Math.PI : 0, { map, have, base: { value: new THREE.Vector3(...(t.plain || P.tail || [.047, .043, .043])) }, at: { value: t.at }, tall: { value: t.tall } })); m.frustumCulled = false; world.add(m); return { ...t, m, map, have, side }; }); });
   stops = [lang, lang === 'ar' ? 'en' : 'ar'].map((l) => { const d = P.sets[l + (small ? '-m' : '')]; return d.stops.map((y) => y / d.w); });
 }
 let stops = [[], []], spare = null;

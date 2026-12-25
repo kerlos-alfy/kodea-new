@@ -32,14 +32,26 @@ PAGES = {
     },
 }
 
-# one page for one project: written in Arabic in src/<name>.html, English text in src/<name>.en.json
+# one page for one project. src/project.html is the frame they share; src/projects/<name>.html holds a project's own part,
+# in Arabic, with its English text in <name>.en.json. The order here is the order of "next project".
 PROJECTS = {
     "novyx": {
-        "ar": {"title": "مشروع NOVYX | موقع استوديو لبناء العلامات | كوديا", "desc": "كيف يجيب موقع NOVYX عن أسئلة العميل الجديد: من المنهج إلى المشاريع إلى أول رسالة، بالعربية والإنجليزية وعلى الموبايل.", "say": "أهلًا كوديا، شاهدت مشروع NOVYX وأريد أن أتحدث معكم عن موقع لنشاطي.",
+        "ar": {"name": "NOVYX", "lead": "كيف يقدّم استوديو إبداعي منهجه لعميل جديد؟", "title": "مشروع NOVYX | موقع استوديو لبناء العلامات | كوديا", "desc": "كيف يجيب موقع NOVYX عن أسئلة العميل الجديد: من المنهج إلى المشاريع إلى أول رسالة، بالعربية والإنجليزية وعلى الموبايل.", "say": "أهلًا كوديا، شاهدت مشروع NOVYX وأريد أن أتحدث معكم عن موقع لنشاطي.",
                "tokens": {"FIRST": "855", "OTHERFIRST": "958", "NOVYX": "ar"}},
-        "en": {"title": "NOVYX | Website for a branding studio | KODEA", "desc": "How the NOVYX website answers a new client's questions, from the studio's approach to its projects and the first message, in Arabic and English and on the phone.", "say": "Hello KODEA, I saw the NOVYX project and would like to talk about a website for my business.",
+        "en": {"name": "NOVYX", "lead": "How does a creative studio show a new client the way it thinks?", "title": "NOVYX | Website for a branding studio | KODEA", "desc": "How the NOVYX website answers a new client's questions, from the studio's approach to its projects and the first message, in Arabic and English and on the phone.", "say": "Hello KODEA, I saw the NOVYX project and would like to talk about a website for my business.",
                "tokens": {"FIRST": "958", "OTHERFIRST": "855", "NOVYX": ""}},
-        "copies": ["ar-[0-9].webp", "en-[0-9].webp"],
+    },
+    "hq-coating": {
+        "ar": {"name": "HQ Coating", "lead": "ماذا يحدث للمعدن قبل أن يغادر المصنع؟", "title": "مشروع HQ Coating | موقع مصنع لطلاء المعادن في دبي | كوديا", "desc": "كيف يجيب موقع HQ Coating عن أسئلة المقاول: من تحضير المعدن إلى المقاسات وطلب السعر، بالعربية والإنجليزية وعلى الموبايل.", "say": "أهلًا كوديا، شاهدت مشروع HQ Coating وأريد أن أتحدث معكم عن موقع لمصنعي.", "tokens": {}},
+        "en": {"name": "HQ Coating", "lead": "What happens to the metal before it leaves the factory?", "title": "HQ Coating | Website for a metal coating factory in Dubai | KODEA", "desc": "How the HQ Coating website answers a contractor's questions, from preparing the metal to sizes and asking for a price, in Arabic and English and on the phone.", "say": "Hello KODEA, I saw the HQ Coating project and would like to talk about a website for my factory.", "tokens": {}},
+    },
+    "optimomania": {
+        "ar": {"name": "OptimoMania", "lead": "رحلة بموعد محدّد أم برنامج خاص؟", "title": "مشروع OptimoMania | موقع شركة سياحة في مصر | كوديا", "desc": "كيف يساعد موقع OptimoMania المسافر على الاختيار بين رحلة بموعد محدّد وبرنامج خاص، من المواعيد والأسعار إلى برنامج كل يوم.", "say": "أهلًا كوديا، شاهدت مشروع OptimoMania وأريد أن أتحدث معكم عن موقع لشركة سياحة.", "tokens": {"BUILDER": "7"}},
+        "en": {"name": "OptimoMania", "lead": "A scheduled departure or a private itinerary?", "title": "OptimoMania | Website for a travel company in Egypt | KODEA", "desc": "How the OptimoMania website helps travellers choose between a scheduled departure and a private itinerary, from dates and prices to the daily programme.", "say": "Hello KODEA, I saw the OptimoMania project and would like to talk about a website for a travel company.", "tokens": {"BUILDER": "8"}},
+    },
+    "control-oil": {
+        "ar": {"name": "كنترول أويل", "lead": "عطل طارئ أم تجهيز شبكة لمكتب؟", "title": "مشروع كنترول أويل | موقع خدمات للمنازل والشركات في أبوظبي | كوديا", "desc": "كيف يخدم موقع كنترول أويل صاحب العطل الطارئ ومن يجهّز مكتبه: صفحة لكل خدمة، وزر اتصال لا يغيب، بالعربية والإنجليزية.", "say": "أهلًا كوديا، شاهدت مشروع كنترول أويل وأريد أن أتحدث معكم عن موقع لخدماتي.", "tokens": {"PREP": "6", "FAQ": "7", "CLIENTLANG": ""}},
+        "en": {"name": "Control Oil", "lead": "An urgent fault, or a network for an office?", "title": "Control Oil | Website for home and business services in Abu Dhabi | KODEA", "desc": "How the Control Oil website serves both an urgent fault and a planned office network: a page for every service and a call button that never leaves, in Arabic and English.", "say": "Hello KODEA, I saw the Control Oil project and would like to talk about a website for my services.", "tokens": {"PREP": "5", "FAQ": "6", "CLIENTLANG": "en/"}},
     },
 }
 
@@ -70,8 +82,12 @@ def head(p, pages=PAGES):
 <title>{e(p['title'])}</title>"""
 
 
-def english(text, name="home"):
-    data = json.loads((ROOT / "src" / f"{name}.en.json").read_text(encoding="utf-8"))
+def english(text, *names):
+    data = {"strings": {}, "blocks": {}}
+    for name in names or ("home",):
+        part = json.loads((ROOT / "src" / f"{name}.en.json").read_text(encoding="utf-8"))
+        data["strings"].update(part["strings"])
+        data["blocks"].update(part["blocks"])
     for ar, en in data["blocks"].items():
         if ar not in text:
             raise SystemExit(f"English block no longer matches the page: {ar[:70]}")
@@ -150,17 +166,40 @@ def project_pages(name):
                    "other": f"../en/work/{name}.html" if lang == "ar" else f"../../work/{name}.html", "share": f"{name}-{lang}"} for lang in PAGES}
 
 
+def webp_size(path):
+    b = path.read_bytes()[:30]
+    if b[12:16] == b"VP8 ":
+        return int.from_bytes(b[26:28], "little") & 0x3FFF, int.from_bytes(b[28:30], "little") & 0x3FFF
+    if b[12:16] == b"VP8X":
+        return int.from_bytes(b[24:27], "little") + 1, int.from_bytes(b[27:30], "little") + 1
+    raise SystemExit(f"{path.name}: unknown kind of webp")
+
+
+def next_project(name, lang):
+    order = list(PROJECTS)
+    to = order[(order.index(name) + 1) % len(order)]
+    p = PROJECTS[to][lang]
+    latin = ' dir="ltr" lang="en"' if lang == "ar" and p["name"].isascii() else ""
+    return (f'<a class="next" id="next" href="{to}.html"><span class="next-words"><span class="kind">المشروع التالي</span><strong{latin}>{p["name"]}</strong><span>{p["lead"]}</span></span>'
+            f'<span class="next-pic"><img loading="lazy" src="@@BASE@@assets/img/{to}/{lang}-0.webp" alt=""></span></a>\n')
+
+
 def write_project(name, logo):
     """work/<name>.html in both languages, and copies of its pictures for when it is opened from a folder."""
-    pages, source = project_pages(name), (ROOT / "src" / f"{name}.html").read_text(encoding="utf-8")
+    pages, shell = project_pages(name), (ROOT / "src/project.html").read_text(encoding="utf-8")
+    sets, main, ask = re.fullmatch(r"<!--sets-->\n(.*?)<!--main-->\n(.*?)<!--ask-->\n(.*)", (ROOT / "src/projects" / f"{name}.html").read_text(encoding="utf-8"), re.S).groups()
     for lang, p in pages.items():
-        text = english(source, name) if lang == "en" else source
-        trail = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "KODEA" if lang == "en" else "كوديا", "item": PAGES[lang]["url"]}, {"@type": "ListItem", "position": 2, "name": name.upper(), "item": p["url"]}]}
+        text = shell.replace("@@SETS@@", sets).replace("@@MAIN@@", main).replace("@@ASK@@", ask).replace("@@NEXT@@", next_project(name, lang))
+        if lang == "en":
+            text = english(text, "project", f"projects/{name}")
+        trail = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "KODEA" if lang == "en" else "كوديا", "item": PAGES[lang]["url"]}, {"@type": "ListItem", "position": 2, "name": p["name"], "item": p["url"]}]}
         facts_tag = '\n<script type="application/ld+json">' + json.dumps(trail, ensure_ascii=False) + "</script>"
         tokens = {"HEAD": head(p, pages) + facts_tag, "LANG": lang, "DIR": p["dir"], "OTHER": p["other"], "OTHERLANG": p["otherlang"], "OTHERNAME": p["othername"], "FONT": "alexandria-arabic" if lang == "ar" else "inter-latin",
-                  "BASE": "../" if lang == "ar" else "../../", "HOME": "../index.html", "HELLO": urllib.parse.quote(p["say"]), "SYMBOL": logo[0], "DOT": logo[1], "WORDMARK": logo[2], **p["tokens"]}
+                  "BASE": "../" if lang == "ar" else "../../", "HOME": "../index.html", "HELLO": urllib.parse.quote(p["say"]), "SYMBOL": logo[0], "DOT": logo[1], "WORDMARK": logo[2], "NAME": name, "SUBJECT": urllib.parse.quote(p["name"]), **p["tokens"]}
         for key, value in tokens.items():
             text = text.replace(f"@@{key}@@", value)
+        size = lambda m: '%s width="%d" height="%d"%s' % (m.group(1), *webp_size(ROOT / m.group(2)), m.group(3)) if " width=" not in m.group(0) else m.group(0)
+        text = re.sub(r'(<img[^>]* src="[./]*(assets/img/[^"]+\.webp)")([^>]*>)', size, text)
         if "@@" in text:
             raise SystemExit(f"{name}: a @@TOKEN@@ was left in the page")
         if lang == "en" and leftovers(text.replace(">العربية</button>", "><")):
@@ -169,7 +208,7 @@ def write_project(name, logo):
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(text, encoding="utf-8", newline="\n")
         print(f"wrote {p['file']}  ({len(text.encode('utf-8')) // 1024} KB)")
-    files = sorted(f for pattern in PROJECTS[name]["copies"] for f in (ROOT / "assets/img" / name).glob(pattern))
+    files = sorted(f for pattern in ("ar-[0-9].webp", "en-[0-9].webp") for f in (ROOT / "assets/img" / name).glob(pattern))
     data = {f.stem: "data:image/webp;base64," + base64.b64encode(f.read_bytes()).decode() for f in files}
     (ROOT / f"assets/js/{name}-images.js").write_text("/* Generated by build.py. Used only when the page is opened as a file or a picture fails to load. */\n" f"window.KODEA_PROJECT = {json.dumps(data, indent=0)};\n", encoding="utf-8", newline="\n")
 

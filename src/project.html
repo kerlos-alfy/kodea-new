@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="@@LANG@@" dir="@@DIR@@">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+@@HEAD@@
+<meta name="theme-color" content="#efece6">
+<link rel="icon" type="image/png" sizes="32x32" href="@@BASE@@assets/img/favicon_32.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="@@BASE@@assets/fonts/@@FONT@@.woff2">
+<link rel="stylesheet" href="@@BASE@@assets/css/fonts.css">
+<link rel="stylesheet" href="@@BASE@@assets/css/project.css">
+<script>
+document.documentElement.classList.add('has-3d'); // taken back by project.js, or below, where 3D cannot run
+const plain = () => document.documentElement.classList.remove('has-3d');
+@@SETS@@</script>
+<script defer src="@@BASE@@assets/js/three.js" onerror="plain()"></script>
+<script defer src="@@BASE@@assets/js/project.js" onerror="plain()"></script>
+</head>
+<body data-tone="light" data-project="@@NAME@@">
+<header class="top">
+  <a href="@@HOME@@" aria-label="كوديا، الصفحة الرئيسية"><svg viewBox="10 24 1130 306" aria-hidden="true"><path class="mark" fill-rule="evenodd" d="@@SYMBOL@@"/><path class="mark" fill-rule="evenodd" d="@@WORDMARK@@"/><path class="dot" fill="#FF4B2B" d="@@DOT@@"/></svg></a>
+  <nav class="menu" id="menu" aria-label="أقسام الموقع"><a href="@@HOME@@#work">الأعمال</a><a href="@@HOME@@#services">الخدمات</a><a href="@@HOME@@#build">ابنِ نظامك</a><a href="@@HOME@@#tools">أدوات مجانية</a><a class="only-menu" href="#contact">تواصل معنا</a><a class="lang" href="@@OTHER@@" hreflang="@@OTHERLANG@@" lang="@@OTHERLANG@@">@@OTHERNAME@@</a></nav>
+  <div class="top-end"><a class="lang" href="@@OTHER@@" hreflang="@@OTHERLANG@@" lang="@@OTHERLANG@@">@@OTHERNAME@@</a><a class="btn line" href="#contact">تواصل معنا</a><button class="menu-btn" type="button" aria-label="القائمة" aria-controls="menu" aria-expanded="false"><i></i><i></i></button></div>
+</header>
+<main>
+@@MAIN@@<section class="contact" id="contact">
+  @@ASK@@  <div class="ways"><a class="btn" href="https://wa.me/971507024241?text=@@HELLO@@" target="_blank" rel="noopener">واتساب الإمارات</a><a class="btn" href="https://wa.me/201211147966?text=@@HELLO@@" target="_blank" rel="noopener">واتساب مصر</a><a class="btn plain" href="mailto:hello@kodeaa.com?subject=@@SUBJECT@@&amp;body=@@HELLO@@">بالبريد الإلكتروني</a></div>
+</section>
+@@NEXT@@</main>
+<footer class="end">
+  <p class="motto">نفكر<b>.</b> نبني<b>.</b> ننمّي<b>.</b></p>
+  <div class="foot"><p><a href="mailto:hello@kodeaa.com">hello@kodeaa.com</a><a href="https://wa.me/971507024241" target="_blank" rel="noopener">الإمارات <span dir="ltr">+971 50 702 4241</span></a><a href="https://wa.me/201211147966" target="_blank" rel="noopener">مصر <span dir="ltr">+20 121 114 7966</span></a></p><p>© كوديا. جميع الحقوق محفوظة.</p></div>
+</footer>
+</body>
+</html>

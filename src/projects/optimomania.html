@@ -1,0 +1,70 @@
+<!--sets-->
+/* where each picture of the client's page starts, and the middle of what each question looks at */
+window.PROJECT = { name: 'optimomania', base: '@@BASE@@', leader: [.93, .918, .894], tail: [.09, .088, .086], sets: {
+  'ar': { w: 1440, cuts: [0, 1000, 1618, 2438, 3327, 4212, 5378, 7970, 8967, 9835], stops: [505, 1309, 3770, 4853, 6156, 8469, 505] },
+  'en': { w: 1440, cuts: [0, 1000, 1670, 2490, 3438, 4401, 5642, 6975, 8308, 9306, 10294], stops: [505, 1335, 3920, 5083, 6442, 8807, 505] },
+  'ar-m': { w: 430, cuts: [0, 658, 1565, 2125, 3561, 4700, 5938, 7176, 8398, 9620, 10842, 12385, 13519], stops: [300, 1112, 4131, 6062, 8276, 11614, 300] },
+  'en-m': { w: 430, cuts: [0, 821, 1926, 2486, 4028, 5301, 6583, 7864, 9147, 10430, 11713, 13417, 14664], stops: [300, 1374, 4665, 6711, 9019, 12565, 300] } } };
+<!--main-->
+<section class="walk" id="walk">
+  <div class="stage" id="stage">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="intro" id="intro">
+      <p class="kind">موقع شركة سياحة في مصر</p>
+      <h1 dir="ltr" lang="en">OptimoMania</h1>
+      <p class="lead">رحلة بموعد محدّد أم برنامج خاص؟</p>
+      <p>يصل المسافر ولم يقرّر بعد كيف يريد أن يسافر، وصفحة OptimoMania تساعده على الاختيار خطوة بعد خطوة. انزل لترى كل سؤال وأين يجد إجابته.</p>
+      <div class="pair"><a class="btn" href="https://optimomania.com/" target="_blank" rel="noopener">زيارة الموقع</a><a class="more" href="@@HOME@@#work">كل الأعمال</a></div>
+    </div>
+    <img class="cut first" src="@@BASE@@assets/img/optimomania/@@LANG@@-0.webp" alt="الشاشة الأولى من الموقع">
+    <div class="asks" id="asks">
+      <h2>ما يسأله المسافر، بالترتيب</h2>
+      <ol>
+        <li><h3><button type="button">ماذا تقدّمون؟</button></h3><div class="say"><div><p>تملأ مصر خلفية الشاشة الأولى، وأمامها زرّان: رحلات بمواعيد ثابتة، أو برنامج يصمّمه المسافر.</p></div></div></li>
+        <li><h3><button type="button">لماذا أثق بكم؟</button></h3><div class="say"><div><p>قصة الشركة في مصر منذ 1999 تأتي قبل الأسعار، ومعها من يقود الرحلات: خبراء في علم المصريات.</p></div></div><img class="cut" loading="lazy" src="@@BASE@@assets/img/optimomania/@@LANG@@-1.webp" alt="قصة الشركة في موقع OptimoMania"></li>
+        <li><h3><button type="button">ما الخيارات أمامي؟</button></h3><div class="say"><div><p>خياران جنبًا إلى جنب: الانضمام إلى مجموعة صغيرة في موعد محدّد، أو رحلة تُبنى على اختيارات المسافر.</p></div></div><img class="cut" loading="lazy" src="@@BASE@@assets/img/optimomania/@@LANG@@-4.webp" alt="خيارا السفر في موقع OptimoMania"></li>
+        <li><h3><button type="button">متى أسافر وبكم؟</button></h3><div class="say"><div><p>ثلاث رحلات، لكل منها مدتها وسعرها. وعند إضافة ليلة يتغيّر الإجمالي أمام المسافر.</p></div></div><img class="cut" loading="lazy" src="@@BASE@@assets/img/optimomania/@@LANG@@-5.webp" alt="الرحلات والأسعار في موقع OptimoMania"></li>
+        <li><h3><button type="button">ماذا سأفعل كل يوم؟</button></h3><div class="say"><div><p>يُفتح البرنامج يومًا بيوم، ومعه الوجبات وما يشمله السعر وما لا يشمله.</p></div></div><img class="cut" loading="lazy" src="@@BASE@@assets/img/optimomania/@@LANG@@-6.webp" alt="البرنامج اليومي في موقع OptimoMania"></li>
+        <li><h3><button type="button">وإن أردت رحلة تخصّني؟</button></h3><div class="say"><div><p>يختار المسافر المدة والوجهات وفئة الفندق، ويُحسب تاريخ العودة تلقائيًا.</p></div></div><img class="cut" loading="lazy" src="@@BASE@@assets/img/optimomania/@@LANG@@-@@BUILDER@@.webp" alt="نموذج الرحلة الخاصة في موقع OptimoMania"></li>
+        <li><h3><button type="button">وهل تتحدثون لغتي؟</button></h3><div class="say"><div><p>أربع لغات في قائمة واحدة: العربية والإنجليزية والإسبانية والروسية. وهنا اثنتان منها.</p><div class="flip" role="group" aria-label="لغة الصفحة المعروضة"><button type="button" data-lang="ar" lang="ar">العربية</button><button type="button" data-lang="en" lang="en">English</button></div></div></div><img class="cut" loading="lazy" src="@@BASE@@assets/img/optimomania/@@OTHERLANG@@-0.webp" alt="الصفحة نفسها باللغة الأخرى"></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="hands" id="hands">
+  <div class="words"><h2>الرحلة كاملة على الموبايل</h2><p>تأتي الرحلات بطاقة تحت أخرى، ويختار المسافر المدة والوجهات بأزرار تناسب الإصبع.</p></div>
+  <div class="trio" tabindex="0" role="group" aria-label="ثلاث شاشات من نسخة الموبايل">
+    <figure class="phone3"><div class="glass3"><div class="scr"><div class="roll"><img loading="lazy" src="@@BASE@@assets/img/optimomania/@@LANG@@-m-5.webp" alt="الرحلات والأسعار على الموبايل"></div></div><i class="isle"></i></div><figcaption>المواعيد</figcaption></figure>
+    <figure class="phone3"><div class="glass3"><div class="scr"><div class="roll"><img loading="lazy" src="@@BASE@@assets/img/optimomania/@@LANG@@-m-0.webp" alt="الشاشة الأولى على الموبايل"><img loading="lazy" src="@@BASE@@assets/img/optimomania/@@LANG@@-m-1.webp" alt=""></div></div><i class="isle"></i></div><figcaption>البداية</figcaption></figure>
+    <figure class="phone3"><div class="glass3"><div class="scr"><div class="roll"><img loading="lazy" src="@@BASE@@assets/img/optimomania/@@LANG@@-m-10.webp" alt="نموذج الرحلة الخاصة على الموبايل"></div></div><i class="isle"></i></div><figcaption>الرحلة الخاصة</figcaption></figure>
+  </div>
+</section>
+
+<section class="files" id="files">
+  <div class="words">
+    <h2>برنامج كل يوم قبل الحجز</h2>
+    <p>اختر رحلة لترى برنامجها كما يراه المسافر: المحطات والوجبات يومًا بيوم.</p>
+    <div class="names" role="group" aria-label="اختر رحلة"><button type="button" aria-pressed="true" data-pic="p-three-@@LANG@@">ثلاثية القاهرة</button><button type="button" aria-pressed="false" data-pic="p-seven-@@LANG@@">أصداء مصر</button><button type="button" aria-pressed="false" data-pic="p-nine-@@LANG@@">إرث مصر</button></div>
+    <p class="note">البرامج والأسعار من موقع OptimoMania، وقد تتغيّر.</p>
+  </div>
+  <div class="table" aria-live="polite"><div class="lay"><img id="photo" loading="lazy" src="@@BASE@@assets/img/optimomania/p-three-@@LANG@@.webp" alt="برنامج الرحلة يومًا بيوم"></div></div>
+</section>
+
+<section class="start" id="start">
+  <div class="words">
+    <h2>الرحلة الخاصة تبدأ بنموذج</h2>
+    <p>يحدّد المسافر المدة والوجهات وعدد المسافرين وفئة الفندق، ثم يرسل طلبه ليكمل معه خبير السفر البرنامج.</p>
+    <dl>
+      <div><dt>اللغات</dt><dd>العربية والإنجليزية والإسبانية والروسية</dd></div>
+      <div><dt>رحلات ثابتة</dt><dd>ثلاث رحلات من ثلاثة أيام إلى تسعة</dd></div>
+      <div><dt>رحلة خاصة</dt><dd>تسعة اختيارات للوجهات، من القاهرة إلى الصحراء البيضاء</dd></div>
+      <div><dt>عمل كوديا</dt><dd>الموقع. أما البرامج والأسعار فمن OptimoMania.</dd></div>
+    </dl>
+  </div>
+  <div class="paper3"><img loading="lazy" src="@@BASE@@assets/img/optimomania/form-@@LANG@@.webp" alt="نموذج الرحلة الخاصة في موقع OptimoMania"></div>
+</section>
+
+<!--ask-->
+<h2>كيف يختار عميلك بين عروضك؟</h2>
+  <p>أرسل لنا رابط موقعك أو قائمة برامجك، ونرتّب الاختيارات كما يفكّر فيها عميلك.</p>

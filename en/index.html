@@ -100,7 +100,7 @@ h1 span, [data-title] span { display: block; width: max-content; }
 .takes-over.is-waiting { pointer-events: none; }
 .takes-over.is-waiting .stage { visibility: hidden; }
 .anchor { position: absolute; top: 0; left: 0; width: 1px; height: 1px; }
-.works { position: relative; height: 790vh; }
+.works { position: relative; height: 905vh; }
 .works .anchor { top: 100vh; }
 .is-arriving .jump, .is-leaving .pick { opacity: 0; visibility: hidden; }
 .jump, .pick { transition: opacity .4s ease, visibility 0s; }
@@ -147,7 +147,7 @@ body.on-rest .top { color: var(--ink); } body.on-rest .top .btn:hover { backgrou
 .also b { color: var(--ivory); font-weight: 600; }
 
 @media (max-width: 899px) {
-  .works { height: 750vh; }
+  .works { height: 865vh; }
   .work { inset-inline: var(--pad); width: auto; top: auto; bottom: 88px; transform: translateY(var(--y, 26px)); }
 .work h3 { margin-bottom: .3rem;  }
 .work .d { margin-top: .4rem;  }
@@ -661,9 +661,9 @@ addEventListener('unhandledrejection', sceneFailed); addEventListener('error', (
     <article class="work"><p class="kind">Education technology</p><h3 dir="ltr" lang="en">Edu Master</h3><p class="q">The software behind a course catalogue</p><p class="d">A backend API that connects each course with its instructor, enrolled students and video lessons.</p><p class="note">Illustrated interface</p></article>
     <article class="work"><p class="kind">A WordPress plugin by KODEA</p><h3 dir="ltr" lang="en">MentionReady</h3><p class="q">Know what will change before you publish it</p><p class="d">Scan the site, prioritise work around a goal and preview proposed changes. Supported changes can be rolled back.</p><a class="go" href="https://wordpress.org/plugins/mentionready/" target="_blank" rel="noopener">See it on WordPress.org</a></article>
     <article class="work"><p class="kind">Brand strategy and identity</p><h3 dir="ltr" lang="en">NOVYX</h3><p class="q">The thinking behind a studio’s identity work</p><p class="d">The website pairs the studio’s approach to brand strategy with selected concept studies.</p><a class="go" href="work/novyx.html">See inside the project</a><a class="go also-go" href="https://novyxbrand.com/" target="_blank" rel="noopener">Visit the website</a></article>
-    <article class="work"><p class="kind">Metal coating in Dubai</p><h3 dir="ltr" lang="en">HQ Coating</h3><p class="q">What happens to the metal before it leaves the factory?</p><p class="d">Buyers go from washing, treatment and coating straight to a quote request with the factory.</p><a class="go" href="https://hq-coating.com/" target="_blank" rel="noopener">Visit the website</a></article>
-    <article class="work"><p class="kind">Travel in Egypt</p><h3 dir="ltr" lang="en">OptimoMania</h3><p class="q">A scheduled departure or a private itinerary?</p><p class="d">Travellers compare programmes, prices and inclusions. For a private trip, they choose destinations, duration and accommodation.</p><a class="go" href="https://optimomania.com/" target="_blank" rel="noopener">Visit the website</a></article>
-    <article class="work"><p class="kind">Home and business services in Abu Dhabi</p><h3 dir="ltr" lang="en">Control Oil</h3><p class="q">An urgent fault or an office network?</p><p class="d">Guidance for each service in Arabic and English, with a choice of phone or WhatsApp.</p><a class="go" href="https://oil-2030.com/" target="_blank" rel="noopener">Visit the website</a></article>
+    <article class="work"><p class="kind">Metal coating in Dubai</p><h3 dir="ltr" lang="en">HQ Coating</h3><p class="q">What happens to the metal before it leaves the factory?</p><p class="d">Buyers go from washing, treatment and coating straight to a quote request with the factory.</p><a class="go" href="work/hq-coating.html">See inside the project</a><a class="go also-go" href="https://hq-coating.com/" target="_blank" rel="noopener">Visit the website</a></article>
+    <article class="work"><p class="kind">Travel in Egypt</p><h3 dir="ltr" lang="en">OptimoMania</h3><p class="q">A scheduled departure or a private itinerary?</p><p class="d">Travellers compare programmes, prices and inclusions. For a private trip, they choose destinations, duration and accommodation.</p><a class="go" href="work/optimomania.html">See inside the project</a><a class="go also-go" href="https://optimomania.com/" target="_blank" rel="noopener">Visit the website</a></article>
+    <article class="work"><p class="kind">Home and business services in Abu Dhabi</p><h3 dir="ltr" lang="en">Control Oil</h3><p class="q">An urgent fault or an office network?</p><p class="d">Guidance for each service in Arabic and English, with a choice of phone or WhatsApp.</p><a class="go" href="work/control-oil.html">See inside the project</a><a class="go also-go" href="https://oil-2030.com/" target="_blank" rel="noopener">Visit the website</a></article>
     <nav class="jump" aria-label="Projects"><button type="button">Reporto</button><button type="button">Edu Master</button><button type="button">MentionReady</button><button type="button">NOVYX</button><button type="button">HQ Coating</button><button type="button">OptimoMania</button><button type="button">Control Oil</button></nav>
   </div>
 </section>
@@ -1732,7 +1732,9 @@ function loadWork(i) {
 const loadWorks = (at = 0) => { for (let i = -1; i < 3; i++) loadWork(Math.floor(at) + i); };
 const lastWork = WORKS.length - 1, workMark = $('#work');
 // below zero the camera is still backing out of the first screen
-const readWorks = () => { const s = -worksEl.getBoundingClientRect().top, pre = workMark.offsetTop; return s < pre ? clamp(s / pre - 1, -1, 0) : clamp((s - pre) / (worksEl.offsetHeight - stage2.clientHeight - pre)); };
+// the next section slides over the last screen of this one, so the last project is reached before that starts
+const worksRun = () => worksEl.offsetHeight - stage2.clientHeight * 2.15 - workMark.offsetTop;
+const readWorks = () => { const s = -worksEl.getBoundingClientRect().top, pre = workMark.offsetTop; return s < pre ? clamp(s / pre - 1, -1, 0) : clamp((s - pre) / worksRun()); };
 // the walk rests at each screen, then moves on
 const walk = (v) => { const x = Math.max(0, v) * lastWork, i = Math.min(lastWork - 1, Math.floor(x)); return i + ease(clamp((x - i - .24) / .52)); };
 let shown = -1;
@@ -1742,7 +1744,7 @@ function worksWords(v) {
   scenes.forEach((s, k) => { s.classList.toggle('is-on', k === near); s.classList.toggle('is-past', k < i || (k === i && x > i)); });
   jumps.forEach((b, k) => { const on = k === i; b.setAttribute('aria-current', String(on)); if (on && jumps[0].parentElement.scrollWidth > jumps[0].parentElement.clientWidth) { const bar = jumps[0].parentElement; bar.scrollTo({ left: b.offsetLeft - bar.clientWidth / 2 + b.offsetWidth / 2, behavior: calm ? 'auto' : 'smooth' }); } });
 }
-jumps.forEach((b, i) => b.addEventListener('click', () => scrollTo({ top: worksEl.offsetTop + workMark.offsetTop + 2 + (worksEl.offsetHeight - stage2.clientHeight - workMark.offsetTop) * i / lastWork, behavior: calm ? 'auto' : 'smooth' })));
+jumps.forEach((b, i) => b.addEventListener('click', () => scrollTo({ top: worksEl.offsetTop + workMark.offsetTop + 2 + worksRun() * i / lastWork, behavior: calm ? 'auto' : 'smooth' })));
 addEventListener('scroll', () => worksWords(readWorks()), { passive: true });
 
 function drawWorks(v, time) {

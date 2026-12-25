@@ -1,0 +1,70 @@
+<!--sets-->
+/* where each picture of the client's page starts, and the middle of what each question looks at */
+window.PROJECT = { name: 'control-oil', base: '@@BASE@@', leader: [.86, .82, .74], tail: [.063, .11, .19], sets: {
+  'ar': { w: 1440, cuts: [0, 688, 2145, 2779, 3019, 3271, 3853, 4262], stops: [505, 1271, 2430, 2868, 3113, 3550, 505] },
+  'en': { w: 1440, cuts: [0, 686, 1796, 2449, 2682, 2950, 3521, 3951], stops: [505, 1130, 2091, 2534, 2784, 3225, 505] },
+  'ar-m': { w: 430, cuts: [0, 584, 1668, 2751, 3835, 4935, 5208, 5633, 6176, 6859], stops: [300, 1884, 4371, 5058, 5407, 5862, 300] },
+  'en-m': { w: 430, cuts: [0, 581, 1862, 3143, 4089, 4403, 4835, 5388, 6065], stops: [300, 1606, 3602, 4232, 4606, 5083, 300] } } };
+<!--main-->
+<section class="walk" id="walk">
+  <div class="stage" id="stage">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="intro" id="intro">
+      <p class="kind">موقع خدمات للمنازل والشركات في أبوظبي</p>
+      <h1>كنترول أويل</h1>
+      <p class="lead">عطل طارئ أم تجهيز شبكة لمكتب؟</p>
+      <p>صاحب العطل يريد رقمًا يتصل به الآن، ومن يجهّز مكتبًا يريد أن يفهم قبل أن يتصل. انزل لترى كيف تجيب الصفحة عن أسئلة الاثنين.</p>
+      <div class="pair"><a class="btn" href="https://oil-2030.com/@@CLIENTLANG@@" target="_blank" rel="noopener">زيارة الموقع</a><a class="more" href="@@HOME@@#work">كل الأعمال</a></div>
+    </div>
+    <img class="cut first" src="@@BASE@@assets/img/control-oil/@@LANG@@-0.webp" alt="الشاشة الأولى من الموقع">
+    <div class="asks" id="asks">
+      <h2>ما يسأله صاحب العقار، بالترتيب</h2>
+      <ol>
+        <li><h3><button type="button">هل تصلون إليّ؟</button></h3><div class="say"><div><p>أبوظبي مكتوبة في أول الصفحة، وتحتها زرّان: طلب معاينة عبر واتساب أو اتصال مباشر.</p></div></div></li>
+        <li><h3><button type="button">هل تصلحون ما عندي؟</button></h3><div class="say"><div><p>الكهرباء والسباكة والتكييف والشبكات والكاميرات والسماعات، ولكل خدمة بطاقة تفتح صفحتها.</p></div></div><img class="cut" loading="lazy" src="@@BASE@@assets/img/control-oil/@@LANG@@-1.webp" alt="بطاقات الخدمات في موقع كنترول أويل"></li>
+        <li><h3><button type="button">من أنتم؟</button></h3><div class="say"><div><p>نطاق الخدمة في الإمارة وبيانات الشركة المسجّلة، في مكان واحد.</p></div></div><img class="cut" loading="lazy" src="@@BASE@@assets/img/control-oil/@@LANG@@-2.webp" alt="قسم عن الشركة في موقع كنترول أويل"></li>
+        <li><h3><button type="button">ما سبب العطل أصلًا؟</button></h3><div class="say"><div><p>أدلة قصيرة عن القاطع الذي يفصل باستمرار، وعلامات تسرّب المياه، وتجهيز شبكة المكتب.</p></div></div><img class="cut" loading="lazy" src="@@BASE@@assets/img/control-oil/@@LANG@@-3.webp" alt="الأدلة في موقع كنترول أويل"></li>
+        <li><h3><button type="button">ماذا أجهّز قبل الاتصال؟</button></h3><div class="say"><div><p>وصف المشكلة ونوع العقار وموقعه، حتى تبدأ المكالمة من التفاصيل.</p></div></div><img class="cut" loading="lazy" src="@@BASE@@assets/img/control-oil/@@LANG@@-4.webp" alt="قسم تجهيز الطلب في موقع كنترول أويل"></li>
+        <li><h3><button type="button">كيف أطلب الخدمة؟</button></h3><div class="say"><div><p>أسئلة شائعة قصيرة، ثم واتساب والاتصال مرة أخرى في آخر الصفحة.</p></div></div><img class="cut" loading="lazy" src="@@BASE@@assets/img/control-oil/@@LANG@@-5.webp" alt="الأسئلة الشائعة في موقع كنترول أويل"></li>
+        <li><h3><button type="button">وهل تتحدثون لغتي؟</button></h3><div class="say"><div><p>لكل لغة صفحاتها الكاملة، من الرئيسية إلى صفحة كل خدمة.</p><div class="flip" role="group" aria-label="لغة الصفحة المعروضة"><button type="button" data-lang="ar" lang="ar">العربية</button><button type="button" data-lang="en" lang="en">English</button></div></div></div><img class="cut" loading="lazy" src="@@BASE@@assets/img/control-oil/@@OTHERLANG@@-0.webp" alt="الصفحة نفسها باللغة الأخرى"></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="hands" id="hands">
+  <div class="words"><h2>زر الاتصال لا يغيب</h2><p>أسفل كل شاشة زرّان ثابتان، واتساب واتصال، فلا يبحث صاحب العطل عن الرقم.</p></div>
+  <div class="trio" tabindex="0" role="group" aria-label="ثلاث شاشات من نسخة الموبايل">
+    <figure class="phone3"><div class="glass3"><div class="scr"><div class="roll"><img loading="lazy" src="@@BASE@@assets/img/control-oil/@@LANG@@-m-2.webp" alt="الخدمات على الموبايل"></div><img class="dock" src="@@BASE@@assets/img/control-oil/dock-@@LANG@@.webp" loading="lazy" alt=""></div><i class="isle"></i></div><figcaption>الخدمات</figcaption></figure>
+    <figure class="phone3"><div class="glass3"><div class="scr"><div class="roll"><img loading="lazy" src="@@BASE@@assets/img/control-oil/@@LANG@@-m-0.webp" alt="الشاشة الأولى على الموبايل"><img loading="lazy" src="@@BASE@@assets/img/control-oil/@@LANG@@-m-1.webp" alt=""></div><img class="dock" src="@@BASE@@assets/img/control-oil/dock-@@LANG@@.webp" loading="lazy" alt=""></div><i class="isle"></i></div><figcaption>البداية</figcaption></figure>
+    <figure class="phone3"><div class="glass3"><div class="scr"><div class="roll"><img loading="lazy" src="@@BASE@@assets/img/control-oil/@@LANG@@-m-@@PREP@@.webp" alt="تجهيز الطلب على الموبايل"><img loading="lazy" src="@@BASE@@assets/img/control-oil/@@LANG@@-m-@@FAQ@@.webp" alt=""></div><img class="dock" src="@@BASE@@assets/img/control-oil/dock-@@LANG@@.webp" loading="lazy" alt=""></div><i class="isle"></i></div><figcaption>قبل الاتصال</figcaption></figure>
+  </div>
+</section>
+
+<section class="files" id="files">
+  <div class="words">
+    <h2>لكل خدمة صفحتها</h2>
+    <p>من يبحث عن كهربائي يصل إلى صفحة الكهرباء مباشرة، فيجد ما يمكن طلبه وما يجهّزه قبل الزيارة.</p>
+    <div class="names" role="group" aria-label="اختر خدمة"><button type="button" aria-pressed="true" data-pic="p-electric-@@LANG@@">الكهرباء</button><button type="button" aria-pressed="false" data-pic="p-plumb-@@LANG@@">السباكة</button><button type="button" aria-pressed="false" data-pic="p-network-@@LANG@@">الشبكات</button><button type="button" aria-pressed="false" data-pic="p-cctv-@@LANG@@">الكاميرات</button><button type="button" aria-pressed="false" data-pic="p-ac-@@LANG@@">التكييف</button><button type="button" aria-pressed="false" data-pic="p-sound-@@LANG@@">السماعات</button></div>
+    <p class="note">الصور داخل الصفحات توضيحية، كما يذكر الموقع.</p>
+  </div>
+  <div class="table" aria-live="polite"><div class="lay"><img id="photo" loading="lazy" src="@@BASE@@assets/img/control-oil/p-electric-@@LANG@@.webp" alt="صفحة الخدمة في موقع كنترول أويل"></div></div>
+</section>
+
+<section class="start" id="start">
+  <div class="words">
+    <h2>صفحة التواصل تسأل عن الخدمة</h2>
+    <p>الهاتف وواتساب في أعلى الصفحة، وتحتهما ما يحتاج الفريق إلى معرفته وقائمة الخدمات.</p>
+    <dl>
+      <div><dt>اللغات</dt><dd>العربية والإنجليزية</dd></div>
+      <div><dt>الصفحات</dt><dd>الرئيسية والتواصل، وصفحة لكل خدمة</dd></div>
+      <div><dt>أدلة للقراءة</dt><dd>القاطع الكهربائي وتسرّب المياه وشبكة المكتب</dd></div>
+      <div><dt>عمل كوديا</dt><dd>الموقع بالعربية والإنجليزية</dd></div>
+    </dl>
+  </div>
+  <div class="paper3"><img loading="lazy" src="@@BASE@@assets/img/control-oil/form-@@LANG@@.webp" alt="صفحة التواصل في موقع كنترول أويل"></div>
+</section>
+
+<!--ask-->
+<h2>ماذا يريد عميلك في أول دقيقة؟</h2>
+  <p>أرسل لنا رابط موقعك أو قائمة خدماتك، ونرتّب الصفحة على ما يبحث عنه عميلك أولًا.</p>

@@ -1,0 +1,70 @@
+<!--sets-->
+/* where each picture of the client's page starts, and the middle of what each question looks at */
+window.PROJECT = { name: 'hq-coating', base: '@@BASE@@', leader: [.93, .918, .894], tail: [.02, .032, .085], sets: {
+  'ar': { w: 1440, cuts: [0, 1254, 2090, 2557, 2931, 3489, 3809, 4545, 5074], stops: [505, 1672, 2324, 3210, 3649, 4177, 505] },
+  'en': { w: 1440, cuts: [0, 1254, 2090, 2581, 2979, 3537, 3857, 4593, 5122], stops: [505, 1672, 2336, 3258, 3697, 4225, 505] },
+  'ar-m': { w: 430, cuts: [0, 1513, 2445, 3257, 3952, 4996, 5621, 6451, 6922], stops: [300, 1979, 2851, 4474, 5309, 6036, 300] },
+  'en-m': { w: 430, cuts: [0, 1512, 2490, 3322, 4017, 5061, 5686, 6516, 6987], stops: [300, 2001, 2906, 4539, 5374, 6101, 300] } } };
+<!--main-->
+<section class="walk" id="walk">
+  <div class="stage" id="stage">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="intro" id="intro">
+      <p class="kind">موقع مصنع لطلاء المعادن في دبي</p>
+      <h1 dir="ltr" lang="en">HQ Coating</h1>
+      <p class="lead">ماذا يحدث للمعدن قبل أن يغادر المصنع؟</p>
+      <p>يسأل المقاول عن التحضير والمقاسات قبل أن يطلب السعر، وصفحة HQ Coating تجيبه بهذا الترتيب. انزل لترى كل سؤال وأين يجد إجابته.</p>
+      <div class="pair"><a class="btn" href="https://hq-coating.com/" target="_blank" rel="noopener">زيارة الموقع</a><a class="more" href="@@HOME@@#work">كل الأعمال</a></div>
+    </div>
+    <img class="cut first" src="@@BASE@@assets/img/hq-coating/@@LANG@@-0.webp" alt="الشاشة الأولى من الموقع">
+    <div class="asks" id="asks">
+      <h2>ما يسأله المقاول، بالترتيب</h2>
+      <ol>
+        <li><h3><button type="button">من أنتم؟</button></h3><div class="say"><div><p>اسم المصنع ومكانه في القصيص أول ما يُقرأ، ومعه زر لبدء المشروع وآخر ينقل إلى المواصفات.</p></div></div></li>
+        <li><h3><button type="button">هل سيثبت الطلاء؟</button></h3><div class="say"><div><p>هنا يشرح المصنع كيف يحضّر المعدن: إزالة الزيوت، ثم تنشيط السطح، ثم المعالجة الحرارية في الفرن.</p></div></div><img class="cut" loading="lazy" src="@@BASE@@assets/img/hq-coating/@@LANG@@-1.webp" alt="قسم المعالجة في موقع HQ Coating"></li>
+        <li><h3><button type="button">هل تطلون قطعًا مثل قطعتي؟</button></h3><div class="say"><div><p>ثلاثة مجالات واضحة: البوابات والواجهات، والهياكل والمعدات، والعناصر الداخلية.</p></div></div><img class="cut" loading="lazy" src="@@BASE@@assets/img/hq-coating/@@LANG@@-2.webp" alt="مجالات الطلاء في موقع HQ Coating"></li>
+        <li><h3><button type="button">هل يتّسع المصنع لمقاساتي؟</button></h3><div class="say"><div><p>أقصى طول ودرجة الحرارة وسُمك الطبقة في صف واحد، وتحتها مسار القطعة داخل المصنع في خمس خطوات.</p></div></div><img class="cut" loading="lazy" src="@@BASE@@assets/img/hq-coating/@@LANG@@-4.webp" alt="المواصفات الفنية في موقع HQ Coating"></li>
+        <li><h3><button type="button">كيف نتفق؟</button></h3><div class="say"><div><p>أربع خطوات: مناقشة المخططات، ثم السعر ومدة التنفيذ، ثم الإنتاج، ثم التسليم.</p></div></div><img class="cut" loading="lazy" src="@@BASE@@assets/img/hq-coating/@@LANG@@-5.webp" alt="خطوات العمل في موقع HQ Coating"></li>
+        <li><h3><button type="button">هل أرى المصنع؟</button></h3><div class="say"><div><p>صور للقطع داخل المصنع، وبعدها دعوة لزيارته ومعها الموقع والهاتف والبريد.</p></div></div><img class="cut" loading="lazy" src="@@BASE@@assets/img/hq-coating/@@LANG@@-6.webp" alt="صور المصنع في موقع HQ Coating"></li>
+        <li><h3><button type="button">وهل تتحدثون لغتي؟</button></h3><div class="say"><div><p>الصفحة كاملة بالعربية والإنجليزية، وزر اللغة في أعلاها.</p><div class="flip" role="group" aria-label="لغة الصفحة المعروضة"><button type="button" data-lang="ar" lang="ar">العربية</button><button type="button" data-lang="en" lang="en">English</button></div></div></div><img class="cut" loading="lazy" src="@@BASE@@assets/img/hq-coating/@@OTHERLANG@@-0.webp" alt="الصفحة نفسها باللغة الأخرى"></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="hands" id="hands">
+  <div class="words"><h2>الاتصال تحت الإبهام</h2><p>أسفل شاشة الموبايل زرّان ثابتان للاتصال وواتساب، يرافقان المقاول من أول الصفحة إلى آخرها.</p></div>
+  <div class="trio" tabindex="0" role="group" aria-label="ثلاث شاشات من نسخة الموبايل">
+    <figure class="phone3"><div class="glass3"><div class="scr"><div class="roll"><img loading="lazy" src="@@BASE@@assets/img/hq-coating/@@LANG@@-m-1.webp" alt="قسم المعالجة على الموبايل"><img loading="lazy" src="@@BASE@@assets/img/hq-coating/@@LANG@@-m-2.webp" alt=""></div><img class="dock" src="@@BASE@@assets/img/hq-coating/dock-@@LANG@@.webp" loading="lazy" alt=""></div><i class="isle"></i></div><figcaption>المعالجة</figcaption></figure>
+    <figure class="phone3"><div class="glass3"><div class="scr"><div class="roll"><img loading="lazy" src="@@BASE@@assets/img/hq-coating/@@LANG@@-m-0.webp" alt="الشاشة الأولى على الموبايل"></div><img class="dock" src="@@BASE@@assets/img/hq-coating/dock-@@LANG@@.webp" loading="lazy" alt=""></div><i class="isle"></i></div><figcaption>البداية</figcaption></figure>
+    <figure class="phone3"><div class="glass3"><div class="scr"><div class="roll"><img loading="lazy" src="@@BASE@@assets/img/hq-coating/@@LANG@@-m-6.webp" alt="صور المصنع على الموبايل"><img loading="lazy" src="@@BASE@@assets/img/hq-coating/@@LANG@@-m-7.webp" alt=""></div><img class="dock" src="@@BASE@@assets/img/hq-coating/dock-@@LANG@@.webp" loading="lazy" alt=""></div><i class="isle"></i></div><figcaption>داخل المصنع</figcaption></figure>
+  </div>
+</section>
+
+<section class="files" id="files">
+  <div class="words">
+    <h2>صور من داخل المصنع</h2>
+    <p>قبل أن يتصل، يرى المقاول الأحواض والرافعة والقطع المعلّقة كما هي في مكان العمل.</p>
+    <div class="names" role="group" aria-label="اختر صورة"><button type="button" aria-pressed="true" data-pic="p-tanks">الأحواض</button><button type="button" aria-pressed="false" data-pic="p-racks">القطع المعلّقة</button><button type="button" aria-pressed="false" data-pic="p-long">المقاطع الطويلة</button><button type="button" aria-pressed="false" data-pic="p-front">من الأمام</button><button type="button" aria-pressed="false" data-pic="p-close">المعدن من قرب</button></div>
+    <p class="note">الصور من موقع HQ Coating.</p>
+  </div>
+  <div class="table" aria-live="polite"><div class="lay"><img id="photo" loading="lazy" src="@@BASE@@assets/img/hq-coating/p-tanks.webp" alt="صورة من داخل المصنع"></div></div>
+</section>
+
+<section class="start" id="start">
+  <div class="words">
+    <h2>تنتهي الصفحة عند باب المصنع</h2>
+    <p>العنوان والهاتف والبريد وواتساب في مكان واحد، مع دعوة للمهندسين والمقاولين لزيارة المصنع.</p>
+    <dl>
+      <div><dt>اللغات</dt><dd>العربية والإنجليزية</dd></div>
+      <div><dt>الصفحات</dt><dd>صفحة واحدة تجمع المعالجة والمواصفات والصور والتواصل</dd></div>
+      <div><dt>طلب السعر</dt><dd>زر في أعلى الصفحة يفتح محادثة واتساب مع المصنع</dd></div>
+      <div><dt>عمل كوديا</dt><dd>الموقع. أما الشعار وصور المصنع فمن HQ Coating.</dd></div>
+    </dl>
+  </div>
+  <div class="paper3"><img loading="lazy" src="@@BASE@@assets/img/hq-coating/form-@@LANG@@.webp" alt="قسم زيارة المصنع في موقع HQ Coating"></div>
+</section>
+
+<!--ask-->
+<h2>ما أول سؤال يطرحه من يشتري منك؟</h2>
+  <p>أرسل لنا رابط موقعك أو صورًا من مكان عملك، ونبدأ من الأسئلة التي يطرحها عملاؤك قبل طلب السعر.</p>
