@@ -265,7 +265,7 @@ def write_project(name, logo):
 
 
 # small pages that stand alone: src/<name>.html is the page, src/<name>.json its words in both languages
-SIMPLE = {"privacy": True, "excel": False}  # True: listed for search engines. The Excel page is still being tried out
+SIMPLE = {"privacy": True, "excel": True}  # True: listed for search engines
 
 
 def simple_pages(name):

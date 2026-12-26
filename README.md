@@ -45,7 +45,7 @@ The dive works because the last frame of the glass system and the first frame of
 
 **One number.** All WhatsApp messages go to `PHONE` in `src/home.html` (also written in `src/project.html`, `src/excel.html` and `app.html`), and each says which section it was sent from. The site names no country in KODEA's own words.
 
-**Excel to system** (`excel.html`, `en/excel.html`; on trial, not linked from the home page and hidden from search engines). The page is `src/excel.html`, its words `src/excel.json`. `assets/js/sheet.js` reads .xlsx and .csv on the visitor's device with no library and no network, finds the heading row and works out each column (date, phone, money, status...). It adds up quantities and amounts, but averages unit prices. When there is no clear table it says so instead of guessing. Limits: 8 MB and 20,000 records. Edits last only as long as the page is open.
+**Excel to system** (`excel.html`, `en/excel.html`; linked from the home page after the builder, and listed for search engines). The page is `src/excel.html`, its words `src/excel.json`. `assets/js/sheet.js` reads .xlsx and .csv on the visitor's device with no library and no network, finds the heading row and works out each column (date, phone, money, status...). It adds up quantities and amounts, but averages unit prices. When there is no clear table it says so instead of guessing. Limits: 8 MB and 20,000 records. Edits last only as long as the page is open.
 
 **Privacy and wrong links.** `src/privacy.json` says what each tool sends and to whom: update it whenever a tool or an outside service changes. `404.html` (from `src/404.html`) is what GitHub Pages shows for a wrong address.
 
