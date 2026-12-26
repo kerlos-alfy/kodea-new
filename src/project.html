@@ -24,12 +24,13 @@ const plain = () => document.documentElement.classList.remove('has-3d');
 </header>
 <main>
 @@MAIN@@<section class="contact" id="contact">
-  @@ASK@@  <div class="ways"><a class="btn" href="https://wa.me/971507024241?text=@@HELLO@@" target="_blank" rel="noopener">واتساب الإمارات</a><a class="btn" href="https://wa.me/201211147966?text=@@HELLO@@" target="_blank" rel="noopener">واتساب مصر</a><a class="btn plain" href="mailto:hello@kodeaa.com?subject=@@SUBJECT@@&amp;body=@@HELLO@@">بالبريد الإلكتروني</a></div>
+  @@ASK@@  <div class="ways"><a class="btn" href="https://wa.me/971507024241?text=@@HELLO@@" target="_blank" rel="noopener">أرسلها على واتساب</a><a class="btn plain" href="mailto:hello@kodeaa.com?subject=@@SUBJECT@@&amp;body=@@HELLO@@">بالبريد الإلكتروني</a></div>
 </section>
 @@NEXT@@</main>
 <footer class="end">
-  <p class="motto">نفكر<b>.</b> نبني<b>.</b> ننمّي<b>.</b></p>
-  <div class="foot"><p><a href="mailto:hello@kodeaa.com">hello@kodeaa.com</a><a href="https://wa.me/971507024241" target="_blank" rel="noopener">الإمارات <span dir="ltr">+971 50 702 4241</span></a><a href="https://wa.me/201211147966" target="_blank" rel="noopener">مصر <span dir="ltr">+20 121 114 7966</span></a></p><p>© كوديا. جميع الحقوق محفوظة.</p></div>
+  <div class="end-top"><p class="motto">نفكر<b>.</b> نبني<b>.</b> ننمّي<b>.</b></p>@@SOCIAL@@</div>
+  <div class="foot"><p><a href="https://wa.me/971507024241?text=@@HELLO@@" target="_blank" rel="noopener">واتساب</a><a href="mailto:hello@kodeaa.com">hello@kodeaa.com</a><a href="../privacy.html">الخصوصية</a></p><p>© كوديا. جميع الحقوق محفوظة.</p></div>
 </footer>
+<script>if (matchMedia('(hover: hover) and (pointer: fine)').matches) { const s = document.createElement('script'); s.src = '@@BASE@@assets/js/pointer.js'; document.head.append(s); } // KODEA's mouse pointer, only where there is a mouse</script>
 </body>
 </html>

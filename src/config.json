@@ -1,4 +1,10 @@
 {
   "pagespeed_key": "",
-  "check_url": "https://kodea-check.kodea-agency.workers.dev"
+  "check_url": "https://kodea-check.kodea-agency.workers.dev",
+  "social": {
+    "Instagram": "https://www.instagram.com/kodeaa.co",
+    "Facebook": "https://www.facebook.com/kodea.co/",
+    "LinkedIn": "https://linkedin.com/company/kodeaa",
+    "YouTube": "https://www.youtube.com/@Kodea.Agency"
+  }
 }

@@ -1,0 +1,38 @@
+{
+  "ar": {
+    "title": "الخصوصية | كوديا",
+    "desc": "ما الذي يحدث لما تكتبه أو تختاره على موقع كوديا، وأي الخدمات الخارجية تستخدمها الأدوات المجانية.",
+    "h1": "الخصوصية",
+    "lead": "الموقع لا يستخدم ملفات تتبّع ولا إعلانات ولا عدّاد زيارات. وهذا ما يحدث لما تكتبه في كل جزء منه.",
+    "back": "الرئيسية",
+    "contact": "لأي سؤال عن بياناتك، أو لطلب حذف محادثتك معنا، راسلنا على",
+    "updated": "آخر تحديث: 26 ديسمبر 2026",
+    "parts": [
+      ["عندما تراسلنا", "نستلم ما ترسله فقط. تفتح الرسالة في واتساب أو البريد لتراجعها، ولا يصلنا شيء قبل أن تضغط «إرسال» هناك. نستخدم ما ترسله للرد عليك والعمل على مشروعك."],
+      ["الصور والملفات", "الشعار وصورة المحل وملف الإكسل تُقرأ على جهازك، ولا يرفعها الموقع إلى أي مكان."],
+      ["فحص موقعك", "نرسل عنوان الموقع الذي تكتبه إلى خدمة Microlink، أو إلى Cloudflare عند انتهاء حدّ الخدمة الأولى، لتفتحه وتلتقط صورته. لا ترسل عنوانًا فيه بيانات خاصة."],
+      ["البحث عن دومين", "نسأل سجلات الدومينات وخدمة Google DNS عن الاسم الذي تكتبه."],
+      ["تجربة الطلب بالهاتف", "ينتقل الطلب التجريبي بين الهاتف والشاشة مشفّرًا عبر خدمتين عامّتين هما EMQX وHiveMQ، ومفتاح التشفير داخل الرابط نفسه. اكتب فيه بيانات تجريبية فقط."],
+      ["ما يُحفظ على جهازك", "التطبيق الصغير والطلبات التجريبية والاسم الذي تكتبه فيها تُحفظ في متصفحك وحده، وتحذفها بمسح بيانات الموقع من المتصفح. ونتيجة فحص موقعك تبقى حتى تغلق الصفحة."],
+      ["استضافة الموقع", "الموقع مستضاف على GitHub Pages، وتسجّل GitHub عنوان الإنترنت الخاص بالزائر لأغراض الأمان، كما تفعل خدمات الاستضافة عادةً."]
+    ]
+  },
+  "en": {
+    "title": "Privacy | KODEA",
+    "desc": "What happens to the things you type or choose on the KODEA website, and which outside services the free tools use.",
+    "h1": "Privacy",
+    "lead": "This website has no trackers, no adverts and no visit counter. This is what happens to what you enter in each part of it.",
+    "back": "Home",
+    "contact": "For any question about your data, or to have your conversation with us deleted, write to",
+    "updated": "Last updated: 26 December 2026",
+    "parts": [
+      ["When you write to us", "We receive only what you send. The message opens in WhatsApp or email for you to check, and nothing reaches us until you press send there. We use it to reply and to work on your project."],
+      ["Pictures and files", "Your logo, shop photo and Excel file are read on your device. The website does not upload them anywhere."],
+      ["The website check", "The address you type goes to Microlink, or to Cloudflare once Microlink’s limit is used up, so that the page can be opened and photographed. Please don’t enter an address that contains private information."],
+      ["The domain search", "We ask the domain registries and Google DNS about the name you type."],
+      ["Trying an order from a phone", "The trial order travels between the phone and the screen encrypted, through two public services, EMQX and HiveMQ. The key is inside the link itself. Please use made-up details."],
+      ["What stays on your device", "The small app, its trial orders and the name you type in them are kept in your browser only. Clearing the website’s data in the browser removes them. The result of a website check stays until you close the page."],
+      ["Where the website is hosted", "The website is hosted on GitHub Pages. GitHub logs visitors’ IP addresses for security, as hosting services usually do."]
+    ]
+  }
+}

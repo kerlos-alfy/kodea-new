@@ -1,0 +1,326 @@
+[
+  {
+    "id": "hq-coating",
+    "project": "hq-coating",
+    "approved": false,
+    "ar": {
+      "name": "HQ Coating",
+      "kind": "مصنع لطلاء المعادن",
+      "line": "من مراحل الغسيل والمعالجة والطلاء إلى طلب عرض سعر من المصنع مباشرة.",
+      "text": "",
+      "by": "",
+      "role": ""
+    },
+    "en": {
+      "name": "HQ Coating",
+      "kind": "Metal coating factory",
+      "line": "From washing, treatment and coating to a price request sent straight to the factory.",
+      "text": "",
+      "by": "",
+      "role": ""
+    },
+    "logo": [
+      0,
+      107,
+      89
+    ]
+  },
+  {
+    "id": "novyx",
+    "project": "novyx",
+    "approved": false,
+    "ar": {
+      "name": "NOVYX",
+      "kind": "استراتيجية العلامة والهوية",
+      "line": "موقع يشرح منهج الاستوديو قبل أن يعرض نماذج مختارة من أعماله.",
+      "text": "",
+      "by": "",
+      "role": ""
+    },
+    "en": {
+      "name": "NOVYX",
+      "kind": "Brand strategy and identity",
+      "line": "A website that explains the studio’s approach before it shows selected work.",
+      "text": "",
+      "by": "",
+      "role": ""
+    },
+    "logo": [
+      243,
+      205,
+      42
+    ]
+  },
+  {
+    "id": "optimomania",
+    "project": "optimomania",
+    "approved": false,
+    "ar": {
+      "name": "OptimoMania",
+      "kind": "شركة سياحة",
+      "line": "رحلة بموعد محدّد، أو برنامج خاص يختار المسافر وجهاته ومدّته.",
+      "text": "",
+      "by": "",
+      "role": ""
+    },
+    "en": {
+      "name": "OptimoMania",
+      "kind": "Travel company",
+      "line": "A trip on a fixed date, or a private one with destinations and length the traveller chooses.",
+      "text": "",
+      "by": "",
+      "role": ""
+    },
+    "logo": [
+      572,
+      190,
+      51
+    ]
+  },
+  {
+    "id": "cozyn",
+    "approved": false,
+    "ar": {
+      "name": "COZYN",
+      "kind": "التصميم الداخلي والتشطيبات",
+      "line": "صفحة تقدّم الاستوديو قبل افتتاحه.",
+      "text": "",
+      "by": "",
+      "role": ""
+    },
+    "en": {
+      "name": "COZYN",
+      "kind": "Interior design and fit-out",
+      "line": "A page that introduces the studio before it opens.",
+      "text": "",
+      "by": "",
+      "role": ""
+    },
+    "logo": [
+      1477,
+      195,
+      49
+    ]
+  },
+  {
+    "id": "control-oil",
+    "project": "control-oil",
+    "approved": false,
+    "ar": {
+      "name": "كنترول أويل",
+      "kind": "خدمات المنازل والشركات",
+      "line": "معلومات لكل خدمة بالعربية والإنجليزية، مع إمكانية الاتصال أو المراسلة عبر واتساب.",
+      "text": "",
+      "by": "",
+      "role": ""
+    },
+    "en": {
+      "name": "Control Oil",
+      "kind": "Home and business services",
+      "line": "Information on every service in Arabic and English, with a call or a WhatsApp message in reach.",
+      "text": "",
+      "by": "",
+      "role": ""
+    },
+    "logo": [
+      770,
+      95,
+      96
+    ]
+  },
+  {
+    "id": "hango",
+    "link": "https://hango.kodeaa.com/",
+    "approved": false,
+    "ar": {
+      "name": "HanGo",
+      "kind": "أثاث حسب الطلب",
+      "line": "مكاتب استوديو ومشغولات خشبية تُفصَّل على قياسات الموسيقي وأجهزته.",
+      "text": "",
+      "by": "",
+      "role": ""
+    },
+    "en": {
+      "name": "HanGo",
+      "kind": "Bespoke furniture",
+      "line": "Studio desks and woodwork tailored to a musician’s measurements and equipment.",
+      "text": "",
+      "by": "",
+      "role": ""
+    },
+    "logo": [
+      1264,
+      205,
+      39
+    ]
+  },
+  {
+    "id": "aroos",
+    "link": "https://aroowselkhaleeg.com/",
+    "approved": false,
+    "ar": {
+      "name": "عروس الخليج",
+      "kind": "الأفراح والمناسبات",
+      "line": "تتصفّح العروس نماذج الكوش، ثم تناقش الألوان والإضاءة وتفاصيل القاعة عبر واتساب.",
+      "text": "",
+      "by": "",
+      "role": ""
+    },
+    "en": {
+      "name": "Aroos El Khaleeg",
+      "kind": "Weddings and occasions",
+      "line": "Brides browse stage designs, then discuss colours, lighting and the venue on WhatsApp.",
+      "text": "",
+      "by": "",
+      "role": ""
+    },
+    "logo": [
+      115,
+      120,
+      80
+    ]
+  },
+  {
+    "id": "soundgrace",
+    "approved": false,
+    "ar": {
+      "name": "SoundGrace",
+      "kind": "توزيع الأغذية",
+      "line": "كتالوج يجمع أصناف الدواجن وأوزانها وأحجام العبوات في مكان واحد.",
+      "text": "",
+      "by": "",
+      "role": ""
+    },
+    "en": {
+      "name": "SoundGrace",
+      "kind": "Food distribution",
+      "line": "A catalogue that keeps poultry cuts, weights and pack sizes in one place.",
+      "text": "",
+      "by": "",
+      "role": ""
+    }
+  },
+  {
+    "id": "anba",
+    "link": "https://anbamoussa.org/",
+    "approved": false,
+    "ar": {
+      "name": "جمعية الأنبا موسى الأسود",
+      "kind": "التنمية المجتمعية",
+      "line": "مدخل واضح لبرامج الصحة والتعليم والدعم الاجتماعي والبيئة والحقوق.",
+      "text": "",
+      "by": "",
+      "role": ""
+    },
+    "en": {
+      "name": "Anba Moussa Al-Aswad Association",
+      "kind": "Community development",
+      "line": "A clear way into programmes for health, education, social support, environment and rights.",
+      "text": "",
+      "by": "",
+      "role": ""
+    },
+    "logo": [
+      456,
+      108,
+      89
+    ]
+  },
+  {
+    "id": "farouk",
+    "approved": false,
+    "ar": {
+      "name": "مكتب فاروق روفائيل",
+      "kind": "المحاسبة والاستشارات",
+      "line": "",
+      "text": "",
+      "by": "",
+      "role": ""
+    },
+    "en": {
+      "name": "Farouk Rophail",
+      "kind": "Accounting and advisory services",
+      "line": "",
+      "text": "",
+      "by": "",
+      "role": ""
+    },
+    "logo": [
+      873,
+      140,
+      68
+    ]
+  },
+  {
+    "id": "holy-smokes",
+    "approved": false,
+    "ar": {
+      "name": "Holy Smokes",
+      "kind": "موقع إلكتروني",
+      "line": "",
+      "text": "",
+      "by": "",
+      "role": ""
+    },
+    "en": {
+      "name": "Holy Smokes",
+      "kind": "Website",
+      "line": "",
+      "text": "",
+      "by": "",
+      "role": ""
+    }
+  },
+  {
+    "id": "stars",
+    "link": "https://kw-stars.com/",
+    "approved": false,
+    "ar": {
+      "name": "نجوم الكويت",
+      "kind": "الإعلانات المحلية",
+      "line": "يتعرّف الزائر على الأنشطة المحلية، ويطلب صاحب النشاط استشارة تسويقية.",
+      "text": "",
+      "by": "",
+      "role": ""
+    },
+    "en": {
+      "name": "Kuwait Stars",
+      "kind": "Local advertising",
+      "line": "Visitors discover local businesses, and owners request a marketing consultation.",
+      "text": "",
+      "by": "",
+      "role": ""
+    },
+    "logo": [
+      1021,
+      131,
+      73
+    ]
+  },
+  {
+    "id": "scanme",
+    "link": "https://scanme.kodeaa.com/",
+    "approved": false,
+    "ar": {
+      "name": "SCAN ME",
+      "kind": "بطاقات تعريف برمز QR",
+      "line": "بطاقة تساعد في الوصول إلى جهة اتصال في حالات الطوارئ.",
+      "text": "",
+      "by": "",
+      "role": ""
+    },
+    "en": {
+      "name": "SCAN ME",
+      "kind": "QR identification",
+      "line": "A tag that helps someone reach an emergency contact.",
+      "text": "",
+      "by": "",
+      "role": ""
+    },
+    "logo": [
+      1160,
+      96,
+      96
+    ]
+  }
+]

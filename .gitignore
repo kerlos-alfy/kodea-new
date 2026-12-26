@@ -10,3 +10,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .env*
+
+# sample client opinions, for looking at the design only
+src/clients.samples.json

@@ -1,5 +1,5 @@
 /* Keeps the pocket app (app.html) working without internet. It answers for that page only. */
-const NAME = 'kodea-pocket-2', OWN = ['app.html', 'assets/js/live.js', 'assets/css/pocket.css', 'assets/css/fonts.css', 'assets/fonts/alexandria-arabic.woff2', 'assets/fonts/alexandria-latin.woff2', 'assets/fonts/inter-latin.woff2', 'assets/img/favicon_192.png'];
+const NAME = 'kodea-pocket-3', OWN = ['app.html', 'assets/js/live.js', 'assets/css/pocket.css', 'assets/css/fonts.css', 'assets/fonts/alexandria-arabic.woff2', 'assets/fonts/alexandria-latin.woff2', 'assets/fonts/inter-latin.woff2', 'assets/img/favicon_192.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(NAME).then((c) => c.addAll(OWN)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((all) => Promise.all(all.filter((n) => n.startsWith('kodea-pocket-') && n !== NAME).map((n) => caches.delete(n)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
